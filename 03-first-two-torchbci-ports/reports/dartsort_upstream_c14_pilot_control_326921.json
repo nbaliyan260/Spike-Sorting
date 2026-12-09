@@ -1,0 +1,22 @@
+{
+  "dataset": "C14",
+  "window": "first30s",
+  "implementation": "Unmodified upstream DARTsort 0.5.33",
+  "accuracy": [
+    {
+      "matched_unit": 99,
+      "tp": 94,
+      "fp": 0,
+      "fn": 9,
+      "accuracy": 0.912621359223301
+    },
+    {
+      "matched_unit": 100,
+      "tp": 94,
+      "fp": 0,
+      "fn": 9,
+      "accuracy": 0.912621359223301
+    }
+  ],
+  "repeatability": 0.9939099652685127
+}

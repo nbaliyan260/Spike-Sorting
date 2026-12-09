@@ -10,15 +10,20 @@ For example, SpyKING CIRCUS 1.1.0 and HerdingSpikes2 both repeated their outputs
 
 [Week 2](02-twelve-sorter-benchmark/README.md) expands the C14 benchmark to 12 sorters. It lists all 24 reported run scores and links each of the five additions to its source, run script, setup and results.
 
+[Week 3](03-first-two-torchbci-ports/README.md) shows how SpyKING CIRCUS 2 and DARTsort were adapted for TorchBCI. It links the module code, stage checks and results from 16 port runs on C14 and C46.
+
 ## Reports and results
 
 | Benchmark | Report date |
 |---|---|
 | [Seven sorters on C14](01-seven-sorter-baseline/README.md) | 12 November 2026 |
 | [Twelve sorters on C14](02-twelve-sorter-benchmark/README.md) | 19 November 2026 |
+| [First two TorchBCI ports](03-first-two-torchbci-ports/README.md) | 26 November 2026 |
 
 ## Methods, code and data
 
 The [Week 1 methods and sources](01-seven-sorter-baseline/implementation/THESIS_IMPLEMENTATION_GUIDE.md) link the C14 dataset, the seven implementations, their run scripts and the scoring tests. The [file index](file-index.tsv) lists the files in each update and their SHA-256 checksums. The raw recording is available through the dataset reference.
 
 The numbered folders contain each phase’s additions. To use shared scripts, combine the folders in order in a separate working directory. Check the paths, dependencies and scheduler settings in the run script for the experiment.
+
+For the TorchBCI ports, start from the lab checkout at `29b5064` and apply the phase’s files under `repos/torchbci-official/` in order. The saved run records identify the software used for each experiment.

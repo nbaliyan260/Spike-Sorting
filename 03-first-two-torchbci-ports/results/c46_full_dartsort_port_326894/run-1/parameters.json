@@ -1,0 +1,6 @@
+{
+  "seed": 42,
+  "workers": 4,
+  "device": "cuda:0",
+  "tmpdir": "/tmp/dart-port-326894-0"
+}

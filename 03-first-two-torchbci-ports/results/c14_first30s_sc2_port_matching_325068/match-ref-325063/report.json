@@ -1,0 +1,13 @@
+{
+  "templates": 180,
+  "events": 27991,
+  "template_sha256": "7dcc4b17851325ea25e34b3599ffba92312e1bff06a7d5f9630fb12ba5d4bc00",
+  "spike_sha256": "9bc8e0a0c0acf3cdbf05a71a604789ec3ce8d9d28df0ccde603524a2a0858a0b",
+  "archive_job": 293022,
+  "passed": true,
+  "job": "325063",
+  "recording": "C14 first 30 seconds",
+  "seed": 42,
+  "sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "spikeinterface": "0.105.4"
+}

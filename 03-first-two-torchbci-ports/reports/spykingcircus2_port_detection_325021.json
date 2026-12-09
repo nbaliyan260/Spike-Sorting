@@ -1,0 +1,56 @@
+{
+  "port_prototype_calibration": "independent on the corrected TorchBCI recording, seed 42",
+  "stage": "matched_filter_detection",
+  "job": "325021",
+  "spikeinterface": "0.105.4",
+  "torch": "2.6.0+cpu",
+  "reference_peaks": 19231,
+  "preprocessing_and_calibration": {
+    "recording_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+    "frames": 900000,
+    "channels": 374,
+    "field": "motion-324989.fit",
+    "seed": 42,
+    "reference_job": 293022,
+    "archived_detector": {
+      "shape": [
+        19231
+      ],
+      "dtype": "[('sample_index', '<i8'), ('channel_index', '<i8'), ('amplitude', '<f8'), ('segment_index', '<i8'), ('z', '<f4')]",
+      "sha256": "d229466db8b7744f90e49be6480865e3776d2e5378cce85fdd867d34466f5746"
+    },
+    "reference_reproduces_archive": true,
+    "inputs": {
+      "reference": {
+        "coarse_count": 12997,
+        "coarse_sha256": "d877479f3d182a79d3d375bbd71d13e4b008ef3294a446b293b2d8765e6ecdbe",
+        "prototype_sha256": "2465f4a6f9e8ad0cfc010dff19ae54912adefc3a77a726caa3553239a02cad42",
+        "count": 19231,
+        "sha256": "d229466db8b7744f90e49be6480865e3776d2e5378cce85fdd867d34466f5746"
+      }
+    }
+  },
+  "amplitude_atol": 0.0001,
+  "amplitude_rtol": 1e-05,
+  "checks": {
+    "same_stage_input": {
+      "peaks": 19231,
+      "reference_only": 0,
+      "port_only": 0,
+      "same_frames_channels": true,
+      "same_depth_indices_and_segments": true,
+      "max_amplitude_error": 0.0,
+      "amplitudes_pass": true
+    },
+    "torchbci_signal_path": {
+      "peaks": 19231,
+      "reference_only": 0,
+      "port_only": 0,
+      "same_frames_channels": true,
+      "same_depth_indices_and_segments": true,
+      "max_amplitude_error": 4.57763671875e-05,
+      "amplitudes_pass": true
+    }
+  },
+  "passed": true
+}

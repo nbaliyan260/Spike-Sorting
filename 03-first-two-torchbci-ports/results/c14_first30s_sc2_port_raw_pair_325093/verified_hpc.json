@@ -1,0 +1,37 @@
+{
+  "job": "325093",
+  "window": "first30s",
+  "verified": true,
+  "runs": [
+    {
+      "run": 1,
+      "units": 180,
+      "spikes": 27908,
+      "score": {
+        "matched_unit": 157,
+        "tp": 89,
+        "fp": 140,
+        "fn": 14,
+        "accuracy": 0.3662551440329218
+      },
+      "exactly_matches_stage_pilot": true
+    },
+    {
+      "run": 2,
+      "units": 180,
+      "spikes": 27908,
+      "score": {
+        "matched_unit": 157,
+        "tp": 89,
+        "fp": 140,
+        "fn": 14,
+        "accuracy": 0.3662551440329218
+      },
+      "exactly_matches_stage_pilot": true
+    }
+  ],
+  "exact_spike_times_and_ids": true,
+  "repeatability": 1.0,
+  "accuracy_tolerance_samples": 30,
+  "repeatability_tolerance_samples": 1
+}

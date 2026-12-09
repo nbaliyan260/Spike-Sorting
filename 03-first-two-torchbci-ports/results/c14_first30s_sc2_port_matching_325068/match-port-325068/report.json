@@ -1,0 +1,35 @@
+{
+  "paths": {
+    "same_stage_input": {
+      "templates": 180,
+      "events": 27991,
+      "identities_match": true,
+      "same_unit_ids": true,
+      "same_support": true,
+      "waveforms_match": true,
+      "maximum_amplitude_error": 0.0,
+      "amplitudes_match": true,
+      "passed": true
+    },
+    "torchbci_signal_path": {
+      "templates": 180,
+      "events": 27908,
+      "identities_match": false,
+      "same_unit_ids": true,
+      "same_support": true,
+      "waveforms_match": true,
+      "maximum_amplitude_error": null,
+      "amplitudes_match": false,
+      "passed": false
+    }
+  },
+  "passed": false,
+  "reference_job": "325063",
+  "absolute_tolerance": 0.0001,
+  "relative_tolerance": 1e-05,
+  "job": "325068",
+  "recording": "C14 first 30 seconds",
+  "seed": 42,
+  "sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "spikeinterface": "0.105.4"
+}

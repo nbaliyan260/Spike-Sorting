@@ -1,0 +1,34 @@
+{
+  "dataset": "C14",
+  "window": "first30s",
+  "implementation": "TorchBCI DARTsort",
+  "job": "326889",
+  "accuracy": [
+    {
+      "matched_unit": 106,
+      "tp": 96,
+      "fp": 143,
+      "fn": 7,
+      "accuracy": 0.3902439024390244
+    },
+    {
+      "matched_unit": 94,
+      "tp": 96,
+      "fp": 120,
+      "fn": 7,
+      "accuracy": 0.4304932735426009
+    }
+  ],
+  "repeatability": 0.6319558740004732,
+  "units": [
+    121,
+    112
+  ],
+  "spikes": [
+    25907,
+    26010
+  ],
+  "accuracy_tolerance_ms": 1,
+  "repeatability_tolerance_samples": 1,
+  "verified_local_and_hpc": true
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "run": 1,
+    "verified": true,
+    "source_sha256": "14888da56e6e7ca29d5486cc2d7e9be140fb581498819be95a2642893436b8bc",
+    "excluded_negative_labels": 9502,
+    "units": 700
+  },
+  {
+    "run": 2,
+    "verified": true,
+    "source_sha256": "bbd4235e2b7c638b27026ce16297b3ff44ddc0de8a4d349b5b9b75e9d3090698",
+    "excluded_negative_labels": 8450,
+    "units": 700
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "templates": 180,
+  "events": 27908,
+  "template_sha256": "77c78fe914c02961dfdc859a1d8f2e4bf9cfcd9cfef4e76ce6869396ad73a4e0",
+  "spike_sha256": "776fac930fac1d5d9ae6f7a5dda00bb4622ba613cbdafd5f8e15370f0cd8ae25",
+  "archive_job": 293022,
+  "matches_archived_input_result": false,
+  "input": "TorchBCI corrected signal and clustering checkpoint",
+  "job": "325073",
+  "recording": "C14 first 30 seconds",
+  "seed": 42,
+  "sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "spikeinterface": "0.105.4"
+}

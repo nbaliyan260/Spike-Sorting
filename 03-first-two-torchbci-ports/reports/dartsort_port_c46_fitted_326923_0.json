@@ -1,0 +1,21 @@
+{
+  "dataset": "C46",
+  "window": "first30s",
+  "source": "c46_first30s_326890_0/run-1/sorter",
+  "stages": {
+    "subtraction": {
+      "reference": 30720,
+      "port": 30720,
+      "identical_events": 30720,
+      "exact": true,
+      "event_f1": 1.0
+    },
+    "matching1": {
+      "reference": 37009,
+      "port": 37009,
+      "identical_events": 37009,
+      "exact": true,
+      "event_f1": 1.0
+    }
+  }
+}

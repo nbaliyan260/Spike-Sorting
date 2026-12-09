@@ -1,0 +1,8 @@
+{
+  "source": "sorter/dartsort_sorting.npz",
+  "exclude_labels_below": 0,
+  "drop_doubles": false,
+  "output_sample_clock_hz": 30000,
+  "excluded_spikes": 91336,
+  "gpu": "NVIDIA RTX 5000 Ada Generation"
+}

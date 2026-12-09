@@ -1,0 +1,18 @@
+{
+  "stage_counts": {
+    "detected": 22356,
+    "selected": 22356,
+    "clusters": 256,
+    "assigned": 19535,
+    "templates": 226,
+    "matched": 38211,
+    "merge_groups": 0
+  },
+  "units": 225,
+  "spikes": 38211,
+  "seconds_sort_and_export": 330.03919368598145,
+  "pid": 442413,
+  "torch": "2.6.0+cpu",
+  "spikeinterface": "0.105.4",
+  "node": "compute-node-02"
+}

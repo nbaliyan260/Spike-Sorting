@@ -1,0 +1,74 @@
+{
+  "general": {
+    "ms_before": 0.5,
+    "ms_after": 1.5,
+    "radius_um": 100.0
+  },
+  "filtering": {
+    "freq_min": 150,
+    "freq_max": 7000,
+    "ftype": "bessel",
+    "filter_order": 2
+  },
+  "whitening": {
+    "mode": "local",
+    "regularize": false
+  },
+  "detection": {
+    "method": "matched_filtering",
+    "method_kwargs": {
+      "peak_sign": "neg",
+      "detect_threshold": 5
+    },
+    "pipeline_kwargs": {}
+  },
+  "selection": {
+    "method": "uniform",
+    "method_kwargs": {
+      "n_peaks_per_channel": 5000,
+      "min_n_peaks": 100000,
+      "select_per_channel": false
+    }
+  },
+  "apply_motion_correction": true,
+  "motion_correction": {
+    "preset": "dredge_fast"
+  },
+  "merging": {
+    "max_distance_um": 50
+  },
+  "clustering": {
+    "method": "iterative-hdbscan",
+    "method_kwargs": {}
+  },
+  "cleaning": {
+    "min_snr": 5,
+    "max_jitter_ms": 0.2,
+    "sparsify_threshold": 1,
+    "mean_sd_ratio_threshold": 3
+  },
+  "min_firing_rate": 0.1,
+  "matching": {
+    "method": "circus-omp",
+    "method_kwargs": {},
+    "pipeline_kwargs": {}
+  },
+  "apply_preprocessing": true,
+  "apply_whitening": true,
+  "cache_preprocessing": {
+    "mode": "folder",
+    "folder": "/tmp/c46_sc2_original-330391/run-2-attempt-0/cache"
+  },
+  "chunk_preprocessing": {
+    "memory_limit": null
+  },
+  "multi_units_only": false,
+  "job_kwargs": {
+    "n_jobs": 4,
+    "chunk_duration": "1s",
+    "max_threads_per_worker": 1
+  },
+  "seed": 42,
+  "deterministic_peaks_detection": false,
+  "debug": false
+}

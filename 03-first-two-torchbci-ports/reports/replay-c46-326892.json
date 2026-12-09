@@ -1,0 +1,22 @@
+{
+  "dataset": "C46",
+  "window": "first30s",
+  "source_job": "326890",
+  "verified": true,
+  "full_displacement_shape": [
+    30,
+    9
+  ],
+  "max_drift_error_um": 0.0,
+  "upstream_final_labels_exact": true,
+  "final_events": 37009,
+  "first_vs_second_upstream_peak_difference": {
+    "times": 0.0,
+    "template_inds": 0.0,
+    "up_inds": 0.0,
+    "time_shifts": 0.0,
+    "scores": 0.001953125,
+    "scalings": 0.0
+  },
+  "steady_reference_vs_port_exact": true
+}

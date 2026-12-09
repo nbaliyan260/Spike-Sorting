@@ -1,0 +1,21 @@
+{
+  "dataset": "C14",
+  "window": "first30s",
+  "source": "c14_first30s_326889_0/run-1/sorter",
+  "stages": {
+    "subtraction": {
+      "reference": 20481,
+      "port": 20481,
+      "identical_events": 20481,
+      "exact": true,
+      "event_f1": 1.0
+    },
+    "matching1": {
+      "reference": 26830,
+      "port": 26830,
+      "identical_events": 26830,
+      "exact": true,
+      "event_f1": 1.0
+    }
+  }
+}

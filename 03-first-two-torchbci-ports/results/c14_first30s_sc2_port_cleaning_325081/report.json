@@ -1,0 +1,58 @@
+{
+  "job": "325081",
+  "spikeinterface": "0.105.4",
+  "recording": "C14 first 30 seconds",
+  "input_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "accuracy_tolerance_samples": 30,
+  "paths": {
+    "reference": {
+      "input_templates": 180,
+      "input_events": 27991,
+      "input_active_units": 180,
+      "final_events": 27991,
+      "final_units": 180,
+      "equal_to_si": true,
+      "equal_to_archive": true,
+      "paired_accuracy": {
+        "matched_unit": 157,
+        "tp": 89,
+        "fp": 140,
+        "fn": 14,
+        "accuracy": 0.3662551440329218,
+        "precision": 0.388646288209607,
+        "recall": 0.8640776699029126,
+        "f1": 0.536144578313253,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 27991,
+        "total_sorted_units": 180
+      },
+      "max_motion_um": 0.45605540937939865,
+      "merges": []
+    },
+    "port": {
+      "input_templates": 180,
+      "input_events": 27908,
+      "input_active_units": 180,
+      "final_events": 27908,
+      "final_units": 180,
+      "equal_to_si": true,
+      "equal_to_archive": false,
+      "paired_accuracy": {
+        "matched_unit": 157,
+        "tp": 89,
+        "fp": 140,
+        "fn": 14,
+        "accuracy": 0.3662551440329218,
+        "precision": 0.388646288209607,
+        "recall": 0.8640776699029126,
+        "f1": 0.536144578313253,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 27908,
+        "total_sorted_units": 180
+      },
+      "max_motion_um": 0.4560554093793138,
+      "merges": []
+    }
+  },
+  "passed": true
+}
