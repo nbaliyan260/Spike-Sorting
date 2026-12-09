@@ -1,0 +1,35 @@
+{
+  "algorithm": "DARTsort",
+  "window": "full",
+  "job_id": "295622",
+  "node": "compute-node-05",
+  "seed": 42,
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+  "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+  "status": "completed_and_independently_verified",
+  "result": "results/c14_full_dartsort_295622",
+  "accuracy": [
+    0.797945205479452,
+    0.7067778180500182
+  ],
+  "process_seconds": [
+    1819.8588663290138,
+    1856.1028097990202
+  ],
+  "repeatability": {
+    "R_units": 0.26638176638176636,
+    "R_F1": 0.6243997812271118,
+    "R_spikes": 0.8076234691774506,
+    "reproducibility_score": 0.5178373128790414,
+    "verified": true,
+    "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+    "identical_parameters": true,
+    "identical_input_mapping": true,
+    "tolerance_samples": 1
+  },
+  "exact_spike_times": false,
+  "exact_labels": false,
+  "original_baseline_preserved": true,
+  "locally_verified": true
+}

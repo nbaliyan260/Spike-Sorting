@@ -1,0 +1,16 @@
+[
+  {
+    "run": 1,
+    "verified": true,
+    "mda_sha256": "789d3d30faba6cf792892456f9bd706a17afa307e7151e33ce2453f87a5c4a97",
+    "sample_offset": -1,
+    "units": 142
+  },
+  {
+    "run": 2,
+    "verified": true,
+    "mda_sha256": "789d3d30faba6cf792892456f9bd706a17afa307e7151e33ce2453f87a5c4a97",
+    "sample_offset": -1,
+    "units": 142
+  }
+]

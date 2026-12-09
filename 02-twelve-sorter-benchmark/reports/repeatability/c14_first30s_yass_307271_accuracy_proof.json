@@ -1,0 +1,76 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "~/frontier_lab_yass/.venv-yass/bin/python",
+  "benchmark_file": "~/frontier_lab_yass/results/c14_first30s_yass_307271/benchmark.json",
+  "benchmark_sha256": "f3c2eae58fd0b502cf36166eab21c6e0937f071bcf9b3d1e29a19c0fd50233d4",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "first30s",
+  "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "ground_truth_spikes": 103,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "~/frontier_lab_yass/results/c14_first30s_yass_307271/run-1",
+      "independent_score": {
+        "matched_unit": 4,
+        "tp": 7,
+        "fp": 167,
+        "fn": 96,
+        "accuracy": 0.025925925925925925
+      },
+      "sorted_spikes": 43208,
+      "sorted_units": 9,
+      "sample_range": [
+        17,
+        899976
+      ],
+      "spikes_per_time_decile": [
+        4292,
+        4301,
+        4405,
+        4350,
+        4350,
+        4291,
+        4288,
+        4293,
+        4321,
+        4317
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "~/frontier_lab_yass/results/c14_first30s_yass_307271/run-2",
+      "independent_score": {
+        "matched_unit": 5,
+        "tp": 88,
+        "fp": 1923,
+        "fn": 15,
+        "accuracy": 0.04343534057255676
+      },
+      "sorted_spikes": 23659,
+      "sorted_units": 13,
+      "sample_range": [
+        20,
+        899996
+      ],
+      "spikes_per_time_decile": [
+        2079,
+        2228,
+        2594,
+        2380,
+        2564,
+        2187,
+        2404,
+        2179,
+        2560,
+        2484
+      ]
+    }
+  ],
+  "exact_spike_times": false,
+  "exact_labels": false
+}

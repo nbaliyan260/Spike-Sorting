@@ -1,0 +1,7 @@
+{
+  "verified": true,
+  "units": 376,
+  "spikes": 528562,
+  "native_sha256": "4548636f58f93fbd16ebc0ab6c3aebd9ac810d404c807639ecb36ad14e25e91a",
+  "method": "Direct NumPy parsing of final upstream sorting; every spike and unit mapping checked; zero-based sample clock"
+}

@@ -1,0 +1,34 @@
+{
+  "algorithm": "YASS",
+  "window": "first30s",
+  "job_id": "307271",
+  "node": "compute-node-12",
+  "seed": 42,
+  "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "accuracy_scope": "Best matching cluster for one paired neuron",
+  "timing_scope": "Worker wall time including imports and export, excluding input conversion and scoring",
+  "status": "completed_and_independently_verified",
+  "result": "results/c14_first30s_yass_307271",
+  "accuracy": [
+    0.025925925925925925,
+    0.04343534057255676
+  ],
+  "process_seconds": [
+    803.8036067279754,
+    737.7708060099976
+  ],
+  "repeatability": {
+    "R_units": 0.0,
+    "R_F1": 0.008898276835680008,
+    "R_spikes": 0.048274933823859306,
+    "reproducibility_score": 0.013214297499043865,
+    "verified": true,
+    "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+    "identical_parameters": true,
+    "identical_input_mapping": true,
+    "tolerance_samples": 1
+  },
+  "exact_spike_times": false,
+  "exact_labels": false,
+  "original_baseline_preserved": true
+}

@@ -1,0 +1,41 @@
+{
+  "hpc_job": 309041,
+  "dataset": "full C14",
+  "scope": "Consensus recomputation from archived upstream pairs; no fresh upstream sorter runs",
+  "variants": {
+    "original": {
+      "matches_previous_scores_and_output_sha256": true,
+      "run_accuracy": [
+        0.8584637268847796,
+        0.8478964401294499
+      ],
+      "repeatability": 0.510051272633314
+    },
+    "stable_anchor": {
+      "matches_previous_scores_and_output_sha256": true,
+      "run_accuracy": [
+        0.8150437918598661,
+        0.8129829984544049
+      ],
+      "repeatability": 0.9925595385857782
+    }
+  },
+  "dartsort": {
+    "run_accuracy": [
+      0.8267309064953604,
+      0.7970413133682122
+    ],
+    "repeatability": 0.49930505026216054
+  },
+  "tests": {
+    "recovery_tests": 2,
+    "scoring_tests": 7,
+    "all_passed": true
+  },
+  "c27": {
+    "full_recording_available": false,
+    "acquisition_job": 309036,
+    "retry_eligible_dubai": "2026-11-20T14:47:36+04:00",
+    "sorting_started": false
+  }
+}

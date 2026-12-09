@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "all_samples_verified": true,
+  "frames": 900000,
+  "channels": 374,
+  "sampling_rate": 30000,
+  "clock": "zero-based input frame_numbers"
+}

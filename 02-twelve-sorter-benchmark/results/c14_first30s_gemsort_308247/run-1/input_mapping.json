@@ -1,0 +1,18 @@
+{
+  "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "excluded": [
+    36,
+    75,
+    112,
+    151,
+    188,
+    227,
+    264,
+    303,
+    340,
+    379
+  ],
+  "channels": 384,
+  "sampling_rate": 30000,
+  "time_unit": "zero-based native sample"
+}

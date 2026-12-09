@@ -1,0 +1,66 @@
+{
+  "signals_medians": {
+    "equal": true,
+    "hashes": [
+      "e4d198f2b5f8f99da79bf8073be9f57ae2ec22df659359f5cacec5b891665c99",
+      "e4d198f2b5f8f99da79bf8073be9f57ae2ec22df659359f5cacec5b891665c99"
+    ]
+  },
+  "signals_mads": {
+    "equal": true,
+    "hashes": [
+      "7e8e1538d47dcbffa0acd456cb958b82512743b0627b3d2d8da2c3d54874b5da",
+      "7e8e1538d47dcbffa0acd456cb958b82512743b0627b3d2d8da2c3d54874b5da"
+    ]
+  },
+  "some_peaks_index": {
+    "equal": true,
+    "hashes": [
+      "e07ababc1b534094728707d4bee768b535aa64c8c5510b5507318508ff12f344",
+      "e07ababc1b534094728707d4bee768b535aa64c8c5510b5507318508ff12f344"
+    ]
+  },
+  "some_noise_index": {
+    "equal": true,
+    "hashes": [
+      "94fbcec15122bad6a291be08b060dd30d9fcf9a8226ed322d1feec9b21695579",
+      "94fbcec15122bad6a291be08b060dd30d9fcf9a8226ed322d1feec9b21695579"
+    ]
+  },
+  "some_features": {
+    "equal": true,
+    "hashes": [
+      "81b8459854b963f152ae4108ba721bba4b95ab6d54941b387b1278910ac9165c",
+      "81b8459854b963f152ae4108ba721bba4b95ab6d54941b387b1278910ac9165c"
+    ]
+  },
+  "some_noise_features": {
+    "equal": true,
+    "hashes": [
+      "670f52d3b50ed772100d18bb29a234424d9bc5149fe2e63d697647039c733ecc",
+      "670f52d3b50ed772100d18bb29a234424d9bc5149fe2e63d697647039c733ecc"
+    ]
+  },
+  "channel_to_features": {
+    "equal": true,
+    "hashes": [
+      "e961a474aeb533054f2eab80f74962bf352a968b61b2425dc0686ae90adbd0f1",
+      "e961a474aeb533054f2eab80f74962bf352a968b61b2425dc0686ae90adbd0f1"
+    ]
+  },
+  "centroids_median": {
+    "equal": false,
+    "hashes": [
+      "dd52d9f0ba6dae65c6ef1851a27e28971e47af3b804c795e6c2b35a7edb2f709",
+      "2feec6185221a9fdf94e794a40588ef0acc30f6a4485a8b28265c5cd90028145"
+    ]
+  },
+  "all_peaks_fields": {
+    "index": true,
+    "cluster_label": false,
+    "channel": true,
+    "segment": true,
+    "extremum_amplitude": true
+  },
+  "dip_worker_source": "def _compute_one_dip_test(cc, dirname, chan_grp, label, n_components_local_pca, adjacency_radius_um):\n    # compute dip test to try to over split\n    from .dataio import DataIO\n    from .catalogueconstructor import CatalogueConstructor\n    \n    if cc is None:\n        # reload because parralel jobs\n        dataio = DataIO(dirname)\n        cc = CatalogueConstructor(dataio=dataio, chan_grp=chan_grp)\n\n    peak_sign = cc.info['peak_detector']['peak_sign']\n    dense_mode = cc.info['mode'] == 'dense'\n    n_left = cc.info['extract_waveforms']['n_left']\n    n_right = cc.info['extract_waveforms']['n_right']\n    peak_width = n_right - n_left\n    nb_channel = cc.nb_channel\n    \n    if dense_mode:\n        channel_adjacency = {c: np.arange(nb_channel) for c in range(nb_channel)}\n    else:\n        channel_adjacency = {}\n        for c in range(nb_channel):\n            nearest, = np.nonzero(cc.channel_distances[c, :] < adjacency_radius_um)\n            channel_adjacency[c] = nearest\n\n    #~ waveforms, wf_flat, peak_index = _get_sparse_waveforms_flatten(cc, dense_mode, label, channel_adjacency)\n    waveforms = cc.get_cached_waveforms(label)\n    centroid = cc.get_one_centroid(label)\n    #~ print('label', label, waveforms.shape, centroid.shape)\n    if not dense_mode:\n        # TODO by sparsity level threhold and not radius\n        if peak_sign == '-':\n            extremum_channel = np.argmin(centroid[-n_left,:], axis=0)\n        elif peak_sign == '+':\n            extremum_channel = np.argmax(centroid[-n_left,:], axis=0)\n        adjacency = channel_adjacency[extremum_channel]\n        waveforms = waveforms.take(adjacency, axis=2)\n    wf_flat = waveforms.swapaxes(1,2).reshape(waveforms.shape[0], -1)\n    \n    \n    \n    \n    #~ pca =  sklearn.decomposition.IncrementalPCA(n_components=n_components_local_pca, whiten=True)\n    \n    n_components = min(wf_flat.shape[1]-1, n_components_local_pca)\n    pca =  sklearn.decomposition.TruncatedSVD(n_components=n_components)\n    \n    try:\n        feats = pca.fit_transform(wf_flat)\n    except ValueError:\n        print('Erreur in diptest TruncatedSVD for label {}'.format(label))\n        return None\n        \n    pval = diptest(np.sort(feats[:, 0]), numt=200)\n    \n    return pval\n"
+}

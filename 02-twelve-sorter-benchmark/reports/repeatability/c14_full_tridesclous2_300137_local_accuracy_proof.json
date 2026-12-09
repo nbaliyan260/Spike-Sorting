@@ -1,0 +1,76 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "/opt/anaconda3/bin/python3",
+  "benchmark_file": "results/c14_full_tridesclous2_300137/benchmark.json",
+  "benchmark_sha256": "f3bd8a5d46ad75de7ae9ba76de33136e8420c50857879139ac4cbf4c40901c2a",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "full",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "ground_truth_spikes": 5428,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "results/c14_full_tridesclous2_300137/run-1",
+      "independent_score": {
+        "matched_unit": 286,
+        "tp": 4624,
+        "fp": 1756,
+        "fn": 804,
+        "accuracy": 0.643652561247216
+      },
+      "sorted_spikes": 528562,
+      "sorted_units": 376,
+      "sample_range": [
+        270,
+        32401355
+      ],
+      "spikes_per_time_decile": [
+        53852,
+        54345,
+        50880,
+        59429,
+        54067,
+        49809,
+        49948,
+        53792,
+        50905,
+        51535
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "results/c14_full_tridesclous2_300137/run-2",
+      "independent_score": {
+        "matched_unit": 276,
+        "tp": 4722,
+        "fp": 1790,
+        "fn": 706,
+        "accuracy": 0.6541978387364921
+      },
+      "sorted_spikes": 539401,
+      "sorted_units": 370,
+      "sample_range": [
+        270,
+        32401355
+      ],
+      "spikes_per_time_decile": [
+        54878,
+        55604,
+        51929,
+        60615,
+        55162,
+        50875,
+        50981,
+        54790,
+        52000,
+        52567
+      ]
+    }
+  ],
+  "exact_spike_times": false,
+  "exact_labels": false
+}

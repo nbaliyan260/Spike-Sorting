@@ -1,0 +1,78 @@
+{
+  "job": "293005",
+  "complete": true,
+  "stages": [
+    {
+      "stage": "spikeinterface.sorters.internal.spyking_circus2.get_noise_levels",
+      "method": null,
+      "result_equal": true,
+      "input_equal": true
+    },
+    {
+      "stage": "spikeinterface.sorters.internal.spyking_circus2.get_noise_levels",
+      "method": null,
+      "result_equal": true,
+      "input_equal": true
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.peak_detection.detect_peaks",
+      "method": "locally_exclusive",
+      "result_equal": true,
+      "input_equal": true
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.peak_selection.select_peaks",
+      "method": "uniform",
+      "result_equal": true,
+      "input_equal": true
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.tools.get_prototype_and_waveforms_from_peaks",
+      "method": null,
+      "result_equal": true,
+      "input_equal": true
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.peak_detection.detect_peaks",
+      "method": "matched_filtering",
+      "result_equal": false,
+      "input_equal": true
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.peak_selection.select_peaks",
+      "method": "uniform",
+      "result_equal": false,
+      "input_equal": false
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.peak_selection.select_peaks",
+      "method": "uniform",
+      "result_equal": false,
+      "input_equal": false
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.clustering.iterative_hdbscan.extract_peaks_svd",
+      "method": null,
+      "result_equal": false,
+      "input_equal": false
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.clustering.iterative_hdbscan.split_clusters",
+      "method": "local_feature_clustering",
+      "result_equal": false,
+      "input_equal": false
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.clustering.find_clusters_from_peaks",
+      "method": "iterative-hdbscan",
+      "result_equal": false,
+      "input_equal": false
+    },
+    {
+      "stage": "spikeinterface.sortingcomponents.matching.find_spikes_from_templates",
+      "method": null,
+      "result_equal": false,
+      "input_equal": false
+    }
+  ]
+}

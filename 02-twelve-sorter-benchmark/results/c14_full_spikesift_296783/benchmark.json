@@ -1,0 +1,130 @@
+{
+  "algorithm": "SpikeSift",
+  "implementation": "original SpikeSift 0.1.1; all 374 connected channels; upstream default all-segment persistent-cluster output policy",
+  "sorter_version": "0.1.1",
+  "versions": {
+    "spikesift": "0.1.1",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "source_url": "https://github.com/vasilisgeorgiadis/spikesift",
+  "dataset": "C14",
+  "window": "full",
+  "scope": "Full 1080.045 s recording",
+  "duration_seconds": 1080.0453666666667,
+  "sampling_frequency_hz": 30000,
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "metadata_sha256": {
+    "c14_expt_meta.csv": "1ecaeed796e16d2ab25519dd336722c40bcfe96886e8090afe9fd72f7f5b3d67",
+    "c14_extracellular_spikes.npy": "1167c0f44ad9ca0d69a16edda433b59a6eb67e2e7ab2fd026f81db3ba2a48dec",
+    "chanMap.mat": "d18486b0d7634fc139fec90b10ef1aea0424ec7d70b1f9a07eeebd0848a921a1"
+  },
+  "n_raw_channels": 384,
+  "n_connected_channels": 374,
+  "ground_truth_count": 5428,
+  "ground_truth_clock": "Extracellular Neuropixels sample indices at 30,000 Hz, as documented by the dataset authors; use directly without patch-clock conversion",
+  "accuracy_tolerance_ms": 1.0,
+  "accuracy_tolerance_samples": 30,
+  "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+  "seed": 42,
+  "seed_scope": "Python and NumPy globals seeded identically in independent workers; no upstream code modification",
+  "job_id": "296783",
+  "node": "compute-node-07",
+  "compute": "CPU",
+  "python": "3.10.19",
+  "allocated_cpus": "4",
+  "timing_scope": "Independent worker process wall time including imports, input/probe setup, lossless connected-channel repacking and verification, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+  "runner_sha256": "847cd9e1daa59c4e998c2d1366d79c0d85a135b2364774700945de5f6f17688d",
+  "evaluator_sha256": "78ad911e6a2e3121cac7e495a4fc6620ef37bcee37eaa8b11cccb0991ad1ee59",
+  "status": "completed",
+  "runs": [
+    {
+      "command": [
+        "~/frontier_lab/.venv-spikesift/bin/python",
+        "~/frontier_lab/scripts/hpc_spikesift_c14.py",
+        "full",
+        "--worker",
+        "--seed",
+        "42",
+        "--output",
+        "~/frontier_lab/results/c14_full_spikesift_296783/run-1"
+      ],
+      "exit_code": 0,
+      "process_seconds": 322.0436305080002,
+      "paired_accuracy": {
+        "matched_unit": 2,
+        "tp": 279,
+        "fp": 5717,
+        "fn": 5149,
+        "accuracy": 0.02503364737550471,
+        "precision": 0.04653102068045364,
+        "recall": 0.05140014738393515,
+        "f1": 0.04884453781512605,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 10320,
+        "total_sorted_units": 3
+      },
+      "spike_times_sha256": "1a428138f1745dbb5a250dc63262c69390e26b56a1be84e4ce28b6c392b41335",
+      "spike_clusters_sha256": "447e84f14cfe472afc18804f4d913e4b8aaa2657ad0d6d4dd396cc7595c8c48f",
+      "parameters": {
+        "min_segment_length": 10,
+        "detection_sensitivity": 10,
+        "min_spikes_per_cluster": 5,
+        "merging_threshold": 0.4,
+        "max_drift": 30,
+        "detection_polarity": -1,
+        "verbose": true
+      }
+    },
+    {
+      "command": [
+        "~/frontier_lab/.venv-spikesift/bin/python",
+        "~/frontier_lab/scripts/hpc_spikesift_c14.py",
+        "full",
+        "--worker",
+        "--seed",
+        "42",
+        "--output",
+        "~/frontier_lab/results/c14_full_spikesift_296783/run-2"
+      ],
+      "exit_code": 0,
+      "process_seconds": 319.43087453599946,
+      "paired_accuracy": {
+        "matched_unit": 2,
+        "tp": 279,
+        "fp": 5717,
+        "fn": 5149,
+        "accuracy": 0.02503364737550471,
+        "precision": 0.04653102068045364,
+        "recall": 0.05140014738393515,
+        "f1": 0.04884453781512605,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 10320,
+        "total_sorted_units": 3
+      },
+      "spike_times_sha256": "1a428138f1745dbb5a250dc63262c69390e26b56a1be84e4ce28b6c392b41335",
+      "spike_clusters_sha256": "447e84f14cfe472afc18804f4d913e4b8aaa2657ad0d6d4dd396cc7595c8c48f",
+      "parameters": {
+        "min_segment_length": 10,
+        "detection_sensitivity": 10,
+        "min_spikes_per_cluster": 5,
+        "merging_threshold": 0.4,
+        "max_drift": 30,
+        "detection_polarity": -1,
+        "verbose": true
+      }
+    }
+  ],
+  "repeatability": {
+    "defined": true,
+    "reproducibility_score": 1.0,
+    "R_units": 1.0,
+    "R_F1": 1.0,
+    "R_spikes": 1.0,
+    "tolerance_samples": 1,
+    "good_unit_f1_strictly_greater_than": 0.95,
+    "exact_spike_times": true,
+    "exact_labels": true
+  },
+  "raw_unchanged": true
+}

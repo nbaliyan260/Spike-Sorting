@@ -1,0 +1,18 @@
+{
+  "verified": true,
+  "runs": [
+    {
+      "run": 1,
+      "verified": true,
+      "units": 600,
+      "spikes": 1429072
+    },
+    {
+      "run": 2,
+      "verified": true,
+      "units": 600,
+      "spikes": 1429072
+    }
+  ],
+  "method": "Independent MAT reading; recorded zero-based frame clock and explicit upstream noise filtering"
+}

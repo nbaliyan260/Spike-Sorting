@@ -1,0 +1,56 @@
+{
+  "dataset": "full C14",
+  "ground_truth_spikes": 5428,
+  "scoring_window_samples": 30,
+  "runs": [
+    {
+      "ensemble": {
+        "matched_unit": 195,
+        "tp": 4768,
+        "fp": 400,
+        "fn": 660,
+        "accuracy": 0.8181194234728895
+      },
+      "anchor": {
+        "matched_unit": 195,
+        "tp": 4579,
+        "fp": 391,
+        "fn": 849,
+        "accuracy": 0.7869049664890875
+      },
+      "spike_times_sha256": "b89a5e74a834c390fb9298db7a18155f1c0b146aff40866e916e16c41636b300",
+      "spike_clusters_sha256": "8271241584ad032947d2b320662040ebc81092c6db560b0ccb8cd804aa0a033f"
+    },
+    {
+      "ensemble": {
+        "matched_unit": 195,
+        "tp": 4743,
+        "fp": 402,
+        "fn": 685,
+        "accuracy": 0.8135506003430532
+      },
+      "anchor": {
+        "matched_unit": 195,
+        "tp": 4579,
+        "fp": 391,
+        "fn": 849,
+        "accuracy": 0.7869049664890875
+      },
+      "spike_times_sha256": "92fd2aa156af5491bb35e84e5a7d5007e49b92685ad16e061940fc8004a4fec2",
+      "spike_clusters_sha256": "0179414c8d0f704151695db02942630d633c9af9c9cf847cb5fd3c9ad7d0ef51"
+    }
+  ],
+  "repeatability": {
+    "R_units": 0.9908883826879271,
+    "R_F1": 0.9969419836997986,
+    "R_spikes": 0.9964793117763735,
+    "weighted": 0.9944280089103651
+  },
+  "anchor_repeatability": {
+    "R_units": 1.0,
+    "R_F1": 1.0,
+    "R_spikes": 1.0,
+    "weighted": 1.0
+  },
+  "method_sha256": "d6fad7416de0286f0968e1f8bf1ada589b84eb2caf9c3ce24e86e7f94b6e94a6"
+}

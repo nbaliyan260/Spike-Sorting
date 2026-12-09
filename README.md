@@ -8,12 +8,17 @@ The [Week 1 benchmark](01-seven-sorter-baseline/README.md) covers seven sorters,
 
 For example, SpyKING CIRCUS 1.1.0 and HerdingSpikes2 both repeated their outputs exactly. Their accuracy on the known neuron was 78.69% and 4.57%, respectively. The [Week 1 final report (PDF)](01-seven-sorter-baseline/presentation/Spike_Sorting_Benchmark_Prog.pdf) gives the results for all seven sorters.
 
+[Week 2](02-twelve-sorter-benchmark/README.md) expands the C14 benchmark to 12 sorters. It lists all 24 reported run scores and links each of the five additions to its source, run script, setup and results.
+
 ## Reports and results
 
 | Benchmark | Report date |
 |---|---|
 | [Seven sorters on C14](01-seven-sorter-baseline/README.md) | 12 November 2026 |
+| [Twelve sorters on C14](02-twelve-sorter-benchmark/README.md) | 19 November 2026 |
 
 ## Methods, code and data
 
 The [Week 1 methods and sources](01-seven-sorter-baseline/implementation/THESIS_IMPLEMENTATION_GUIDE.md) link the C14 dataset, the seven implementations, their run scripts and the scoring tests. The [file index](file-index.tsv) lists the files in each update and their SHA-256 checksums. The raw recording is available through the dataset reference.
+
+The numbered folders contain each phase’s additions. To use shared scripts, combine the folders in order in a separate working directory. Check the paths, dependencies and scheduler settings in the run script for the experiment.

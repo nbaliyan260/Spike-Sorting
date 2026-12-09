@@ -1,0 +1,9 @@
+{
+  "source": "sorter/sorter_output/hdsort_output/hdsort_output_results.mat",
+  "source_sha256": "35cf3a870fa1044b27c9b8526ed1d3eb7e82e92a109d828b1e84701a4fa6230c",
+  "keep_good_only": true,
+  "noise_rule": "Exclude upstream unit IDs divisible by1000",
+  "clock": "Upstream createPopulation maps MATLAB indices through recorded frame_numbers=0..N-1; extractor subtracts first frame; no extra minus1",
+  "start_frame": 0,
+  "drop_duplicates": false
+}

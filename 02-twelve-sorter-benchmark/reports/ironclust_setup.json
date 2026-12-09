@@ -1,0 +1,107 @@
+{
+  "algorithm": "IronClust",
+  "status": "completed_full_pair_independently_verified",
+  "setup_job": "296279",
+  "implementation": "Original compiled upstream sorter via pinned SpikeInterface wrapper and Singularity; not a TorchBCI port",
+  "source_url": "https://github.com/flatironinstitute/ironclust",
+  "reviewed_source_commit": "2d7b56c4a10bdca7606d7f4958d11358aaa658ee",
+  "container_repository": "spikeinterface/ironclust-compiled-base",
+  "container_digest": "sha256:125fedd6707fec4085d30de85bc58dc4669a88d8b452c5d81653f7ef6cedc25e",
+  "gpu_requested": "NVIDIA RTX 5000 Ada Generation",
+  "gpu_execution_verified": true,
+  "plan": [
+    "Two independent first30s C14 runs",
+    "Independent export, accuracy and repeatability verification",
+    "Automatically submit two full C14 runs only after short validation"
+  ],
+  "accuracy_tolerance_ms": 1,
+  "accuracy_tolerance_samples": 30,
+  "repeatability_tolerance_samples": 1,
+  "seed_policy": "Python/NumPy seed42; compiled MATLAB RNG is not externally controlled because wrapper exposes no seed parameter. Measure repeatability; do not claim seeded MATLAB determinism.",
+  "timestamp_policy": "Upstream irc2 writes one-based MATLAB viTime_spk values to firings.mda; normalize by subtracting1 before scoring against sample-zero recording clock. Exclude nonpositive unassigned labels.",
+  "full_job_marker": "reports/ironclust-full-after-296305.job",
+  "past_results_preserved": true,
+  "updated_at_utc": "2026-11-13T15:09:30.647584+00:00",
+  "short_job": "296305",
+  "short_result": "results/c14_first30s_ironclust_296305",
+  "short_status": "completed_and_independently_verified_locally_and_on_hpc",
+  "failed_short_jobs": {
+    "296292": "Stopped before sorting: external SI wrapper requires flattened job parameters. Corrected n_jobs/chunk_duration/max_threads_per_worker placement."
+  },
+  "environment": "reports/ironclust_environment.json",
+  "environment_lock": "reports/ironclust-environment-296279.txt",
+  "short_summary": {
+    "algorithm": "IronClust",
+    "window": "first30s",
+    "job_id": "296305",
+    "node": "compute-node-06",
+    "seed": 42,
+    "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+    "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+    "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+    "status": "completed_and_independently_verified",
+    "result": "results/c14_first30s_ironclust_296305",
+    "accuracy": [
+      0.029411764705882353,
+      0.029411764705882353
+    ],
+    "process_seconds": [
+      34.00210691103712,
+      33.37641615699977
+    ],
+    "repeatability": {
+      "R_units": 1.0,
+      "R_F1": 1.0,
+      "R_spikes": 1.0,
+      "reproducibility_score": 1.0,
+      "verified": true,
+      "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+      "identical_parameters": true,
+      "identical_input_mapping": true,
+      "tolerance_samples": 1
+    },
+    "exact_spike_times": true,
+    "exact_labels": true,
+    "original_baseline_preserved": true,
+    "locally_verified": true
+  },
+  "full_job": "296309",
+  "full_result": "results/c14_full_ironclust_296309",
+  "gpu_execution_evidence": "Both full-run logs report detection, clustering and merging fGpu=1; irc2 5.9.8 on RTX5000Ada.",
+  "reported_irc2_version": "5.9.8",
+  "full_summary": {
+    "algorithm": "IronClust",
+    "window": "full",
+    "job_id": "296309",
+    "node": "compute-node-06",
+    "seed": 42,
+    "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+    "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+    "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+    "status": "completed_and_independently_verified",
+    "result": "results/c14_full_ironclust_296309",
+    "accuracy": [
+      0.43498637602179835,
+      0.43498637602179835
+    ],
+    "process_seconds": [
+      696.8640822599991,
+      701.4806473329663
+    ],
+    "repeatability": {
+      "R_units": 1.0,
+      "R_F1": 1.0,
+      "R_spikes": 1.0,
+      "reproducibility_score": 1.0,
+      "verified": true,
+      "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+      "identical_parameters": true,
+      "identical_input_mapping": true,
+      "tolerance_samples": 1
+    },
+    "exact_spike_times": true,
+    "exact_labels": true,
+    "original_baseline_preserved": true,
+    "locally_verified": true
+  }
+}

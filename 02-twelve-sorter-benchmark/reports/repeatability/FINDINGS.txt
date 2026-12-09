@@ -1,0 +1,69 @@
+C14 repeatability investigation — 12 November 2026
+
+Original full-C14 results remain unchanged:
+Tridesclous: accuracy 47.5277% / 48.0641%; weighted repeatability 0.637292.
+SpyKING CIRCUS 2: accuracy 49.2385% / 44.6955%; weighted repeatability 0.584008.
+Accuracy covers the single ground-truth neuron at 1 ms (30 samples).
+Repeatability uses the original weighted unit/spike agreement at 1 sample.
+These are different measurements; repeatability is not overall sorting accuracy.
+
+TRIDESCLOUS
+Saved full-run peak times/channels/amplitudes, sampling indices, noise features,
+and spike features are identical. Final cluster labels and centroids differ.
+Upstream auto_split dispatches randomized SVD and Monte Carlo dip tests to loky
+workers without passing explicit random seeds. Seeding the parent process does
+not establish those workers' RNG state. This is a specific candidate cause, not
+yet a proven explanation for every difference.
+Control: supported nested_params.n_jobs=1, with the original parent seed42.
+First30s job292992: 16.3717% / 16.3717%; repeatability1.0, identical arrays.
+The original short baseline was already identical, so this is not evidence of
+an improvement on full C14. Full pair292996 is running. Independent verification
+job293004 will follow only if that job succeeds.
+
+SPYKING CIRCUS 2
+The sorter seed was42, but deterministic_peaks_detection wasFalse.
+Enabling it alone (short job292995) gives 35.0394% / 37.3950%, R=.530517.
+Enabling it plus one worker/numerical thread (short job293000) gives
+38.2114% / 35.0598%, R=.516540. Neither resolves variability; these small
+changes in R from a single pair should not be interpreted as established gains.
+
+Read-only stage-hash audit293005 with deterministic+serial settings:
+noise levels, initial locally-exclusive peaks, sampled peaks, prototype and
+prototype waveforms agree. The first observed divergent output is matched-filter
+peak detection despite equal recorded numerical arguments. Subsequent selected
+peaks, features, clusters and template-matched spikes differ.
+
+Installed SI0.105.4 MatchedFilteringPeakDetector samples five random data chunks
+to calibrate its convolution thresholds, with seed=None by default. The sorter
+does not forward seed42 to that sampler (a corresponding line is commented out).
+NumPy default_rng(None) is not controlled by np.random.seed(42).
+This supplies a concrete mechanism for the observed first divergent stage.
+
+Targeted control293008: retain deterministic+serial settings; explicitly forward
+seed42 ONLY to matched_filtering random_chunk_kwargs, retaining five chunks.
+Helper: scripts/seed_circus2_matched_filter.py. No global RNG monkeypatch; no edits
+to installed upstream files. A scoped call adapter is needed because the sorter's
+shared detection dictionary is also passed to the initial locally-exclusive
+detector, which does not accept random_chunk_kwargs.
+Both short runs completed with identical spike times and labels: accuracy
+36.6255% each and repeatability1.0, independently verified on HPC. This resolves
+the observed short-test variability under the tested settings. Four-worker
+control293022 also passed with identical outputs and the same36.6255% accuracy.
+Both serial and four-worker pairs are independently verified locally and on HPC.
+Two full-C14 four-worker runs are submitted as job293029, with automatic
+independent accuracy and repeatability verification. No full-C14 score yet.
+
+Evidence and continuation:
+reports/repeatability/study.json — jobs and controls
+reports/repeatability/tridesclous_baseline_audit.json — TDC stage/source evidence
+reports/repeatability/spykingcircus2_seed_audit.json — installed source evidence
+reports/repeatability/spykingcircus2_stage_comparison.json — first divergent stage
+scripts/finalize_c14_variant.py — independent accuracy and weighted agreement
+Finalizers write separate *_summary.json files; they never replace baseline rows.
+
+No full-recording improvement is claimed until both full runs and independent
+checks have finished. Two same-seed runs demonstrate agreement only under the
+checked setup, not universal reproducibility across seeds/machines/versions.
+Timing controls may reduce parallel speed and must be reported separately.
+
+The saved per-job summaries give the subsequent full-recording results.

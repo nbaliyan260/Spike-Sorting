@@ -1,0 +1,142 @@
+C14 BENCHMARK REPORT
+Recorded update: 2026-11-15T13:19:54.926663+00:00
+Status: completed_twelve_full_pairs_independently_verified
+
+Input: full C14, 1080.045 seconds at 30,000 Hz.
+Reference: 5,428 labelled spikes from ONE paired neuron.
+Accuracy window: 1 ms (30 samples).
+Accuracy = TP / (TP + FP + FN) for the best matching recovered cluster.
+
+Algorithm | Completed runs | Accuracy per run | Repeatability | Compute
+TorchBCI Kilosort4 | 2 | 71.08%, 71.08% | 1.000000; identical spike times and labels | RTX 5000 Ada GPU
+Original SpyKING CIRCUS 1.1.0 | 2 | 78.69%, 78.69% | 1.000000; identical spike times and labels | CPU, four MPI ranks
+HerdingSpikes2 Lightning 0.4.6 | 2 | 4.57%, 4.57% | 1.000000; identical spike times and labels | CPU, four allocated cores
+Klusta 3.0.16 / KlustaKwik2 0.2.7 | 2 | 41.11%, 41.11% | 1.000000; identical spike times and labels | CPU, 4 allocated cores
+Original Tridesclous 1.7.0 | 2 | 47.53%, 48.06% | 0.637292 | CPU, 4 allocated cores; SpikeInterface default job settings
+SpyKING CIRCUS 2 2025.12 | 2 | 49.24%, 44.70% | 0.584008 | CPU, 4 allocated cores and workers; 1-second chunks; folder cache
+Lupin 2026.01 | 2 | 68.77%, 74.49% | 0.620565 | CPU, four workers; one-second chunks; folder cache
+DARTsort 0.5.33 | 2 | 82.67%, 79.70% | 0.499305 | NVIDIA RTX 5000 Ada GPU + 4 CPU cores
+IronClust 5.9.8 (compiled) | 2 | 43.50%, 43.50% | 1.000000; identical spike times and labels | RTX5000Ada GPU; fGpu=1 confirmed in both run logs; four allocated CPU cores
+SpikeSift 0.1.1 | 2 | 2.50%, 2.50% | 1.000000; identical spike times and labels | CPU; upstream serial execution with BLAS/OpenMP limited to1 thread;4cores allocated
+HDSort (compiled upstream) | 2 | 47.49%, 47.49% | 1.000000; identical spike times and labels | CPU; four cores, compiled MATLAB runtime
+Tridesclous2 2026.01 | 2 | 64.37%, 65.42% | 0.722374 | CPU; four cores
+
+RUN DETAILS
+
+TorchBCI Kilosort4 (job 289506, status completed)
+  Run 1: TP=4078, FP=309, FN=1350; 787 detected clusters; diagnostic process time=801.04 seconds.
+  Run 2: TP=4078, FP=309, FN=1350; 787 detected clusters; diagnostic process time=800.29 seconds.
+  Result: reports/hpc_2026-11-10/results/c14_full_ks4_289506/benchmark.json
+  Independent check: reports/kilosort4_c14_full_verification.json
+  Verification scope: Both full-recording runs; independent event matching and exact output-array comparison
+
+Original SpyKING CIRCUS 1.1.0 (job 289589, status completed)
+  Run 1: TP=4579, FP=391, FN=849; 439 detected clusters; diagnostic process time=2974.91 seconds.
+  Run 2: TP=4579, FP=391, FN=849; 439 detected clusters; diagnostic process time=2966.74 seconds.
+  Result: reports/hpc_2026-11-10/results/c14_full_circus_pair_289589/benchmark.json
+  Independent check: reports/circus_c14_full_verification.json
+  Verification scope: Both full-recording runs; independent event matching and exact output-array comparison
+
+HerdingSpikes2 Lightning 0.4.6 (job 289512, status completed)
+  Run 1: TP=251, FP=64, FN=5177; 652 detected clusters; diagnostic process time=189.16 seconds.
+  Run 2: TP=251, FP=64, FN=5177; 652 detected clusters; diagnostic process time=194.45 seconds.
+  Result: reports/hpc_2026-11-10/results/c14_full_herdingspikes_289512/benchmark.json
+  Independent check: reports/herdingspikes_c14_full_independent.json
+  Verification scope: Both full-recording runs; independent event matching and exact output-array comparison
+
+Klusta 3.0.16 / KlustaKwik2 0.2.7 (job 290141, status completed)
+  Run 1: TP=3024, FP=1927, FN=2404; 133 detected clusters; diagnostic process time=28543.41 seconds.
+  Run 2: TP=3024, FP=1927, FN=2404; 133 detected clusters; diagnostic process time=28406.03 seconds.
+  Result: results/c14_full_klusta_290141/benchmark.json
+  Independent check: reports/klusta_c14_full_290141_independent.json
+  Verification scope: Both full-recording runs; independent spike matching, probe geometry, upstream KWIK export, and exact output-array comparison
+  Configuration: Pinned SpikeInterface detection/clustering preset, including 50 starting clusters; not all upstream defaults.
+  Configuration: All 374 connected channels in six non-overlapping spatial groups (maximum 64); 100 um adjacency, no cross-group merging.
+  Configuration: Grouping can split units at group boundaries. The earlier empty-graph diagnostic 289860 is excluded.
+
+Original Tridesclous 1.7.0 (job 292135, status completed)
+  Run 1: TP=4037, FP=3066, FN=1391; 153 detected clusters; diagnostic process time=4112.00 seconds.
+  Run 2: TP=4047, FP=2992, FN=1381; 153 detected clusters; diagnostic process time=4136.21 seconds.
+  Result: results/c14_full_tridesclous_292135/benchmark.json
+  Independent check: reports/tridesclous_c14_full_292135_local_verification.json
+  Configuration: Pinned SpikeInterface 0.105.4 defaults; all 374 connected channels in one probe group.
+  Configuration: Upstream CPU sorter via benchmark adapter; no native TorchBCI rewrite.
+
+SpyKING CIRCUS 2 2025.12 (job 292575, status completed)
+  Run 1: TP=4591, FP=3896, FN=837; 286 detected clusters; diagnostic process time=2022.80 seconds.
+  Run 2: TP=4668, FP=5016, FN=760; 275 detected clusters; diagnostic process time=1923.35 seconds.
+  Result: results/c14_full_spykingcircus2_292575/benchmark.json
+  Independent check: reports/spykingcircus2_c14_full_292575_local_verification.json
+  Configuration: Pinned SpikeInterface 0.105.4 scientific defaults; all 374 connected channels; seed 42; disk preprocessing cache, four workers and one-second chunks.
+  Configuration: Upstream CPU sorter via benchmark adapter; no native TorchBCI rewrite.
+
+Lupin 2026.01 (job 293084, status completed)
+  Run 1: TP=3979, FP=358, FN=1449; 449 detected clusters; diagnostic process time=1424.82 seconds.
+  Run 2: TP=4191, FP=198, FN=1237; 456 detected clusters; diagnostic process time=1405.75 seconds.
+  Result: results/c14_full_lupin_293084/benchmark.json
+  Independent check: reports/repeatability/c14_full_lupin_293084_local_accuracy_proof.json
+  Configuration: Pinned SpikeInterface0.105.4 Lupin2026.01 defaults with seed42 and bounded CPU workers.
+  Configuration: Upstream benchmark adapter, not a native TorchBCI port. Outputs differ between same-seed runs.
+
+DARTsort 0.5.33 (job 295687, status completed)
+  Run 1: TP=4633, FP=176, FN=795; 714 detected clusters; diagnostic process time=1863.11 seconds.
+  Run 2: TP=4418, FP=115, FN=1010; 709 detected clusters; diagnostic process time=1835.44 seconds.
+  Result: results/c14_full_dartsort_295687/benchmark.json
+  Independent check: reports/repeatability/c14_full_dartsort_295687_local_accuracy_proof.json
+  Configuration: Original DARTsort v0.5.33, commit e16ac402a0c5bbb4ca63ecbfc368905da7a1eafd; upstream integration, not a TorchBCI port.
+  Configuration: Seed42, explicit ibllikecmr preprocessing and motion estimation enabled; four CPU workers and one RTX5000Ada GPU.
+  Configuration: Both same-seed runs retained; outputs differ. Accuracy evaluates one paired neuron at1ms; repeatability uses1sample.
+
+IronClust 5.9.8 (compiled) (job 296309, status completed)
+  Run 1: TP=3991, FP=3747, FN=1437; 142 detected clusters; diagnostic process time=696.86 seconds.
+  Run 2: TP=3991, FP=3747, FN=1437; 142 detected clusters; diagnostic process time=701.48 seconds.
+  Result: results/c14_full_ironclust_296309/benchmark.json
+  Independent check: reports/repeatability/c14_full_ironclust_296309_local_accuracy_proof.json
+  Configuration: Original compiled IronClust in pinned Singularity image, not a TorchBCI port. SI0.105.4 default scientific settings; all374 connected channels.
+  Configuration: One-based MATLAB spike sample indices converted to zero-based indices; unassigned labels<=0 excluded; independently checked against final MDA.
+  Configuration: Python/NumPy seed42; compiled MATLAB RNG is not externally controlled. Two fresh processes produced identical outputs.
+
+SpikeSift 0.1.1 (job 296783, status completed)
+  Run 1: TP=279, FP=5717, FN=5149; 3 detected clusters; diagnostic process time=322.04 seconds.
+  Run 2: TP=279, FP=5717, FN=5149; 3 detected clusters; diagnostic process time=319.43 seconds.
+  Result: results/c14_full_spikesift_296783/benchmark.json
+  Independent check: reports/repeatability/c14_full_spikesift_296783_local_accuracy_proof.json
+  Configuration: Original upstream implementation, not a TorchBCI port. Scientific defaults unchanged; seed42 Python/NumPy in independent processes.
+  Configuration: All374connected channels losslessly repacked and every sample verified against source; original probe geometry and zero-based sample clock checked.
+  Configuration: Upstream public output includes only clusters tracked across every segment:3retained clusters across84segments. All segment outputs archived; transient or fragmented clusters are excluded by upstream.
+  Configuration: Process time includes repacking, input verification and archive export; not a controlled speed measurement.
+
+HDSort (compiled upstream) (job 297767, status completed)
+  Run 1: TP=3031, FP=954, FN=2397; 600 detected clusters; diagnostic process time=12043.53 seconds.
+  Run 2: TP=3031, FP=954, FN=2397; 600 detected clusters; diagnostic process time=12428.74 seconds.
+  Result: results/c14_full_hdsort_297767/benchmark.json
+  Independent check: reports/repeatability/c14_full_hdsort_297767_local_accuracy_proof.json
+  Configuration: Original compiled HDSort via SpikeInterface 0.105.4 and pinned Singularity container; not a TorchBCI port.
+  Configuration: All 374 connected channels; every input sample and geometry verified on HPC. Native MAT exports independently verified on HPC and locally.
+  Configuration: Scientific defaults with loop_mode=local; Python/NumPy seed42, compiled MATLAB RNG not externally seeded. Both observed runs produced identical outputs.
+  Configuration: Standard upstream keep_good_only policy excludes native unit IDs divisible by1000; zero-based frame clock verified.
+
+Tridesclous2 2026.01 (job 300137, status completed)
+  Run 1: TP=4624, FP=1756, FN=804; 376 detected clusters; diagnostic process time=478.67 seconds.
+  Run 2: TP=4722, FP=1790, FN=706; 370 detected clusters; diagnostic process time=483.90 seconds.
+  Result: results/c14_full_tridesclous2_300137/benchmark.json
+  Independent check: reports/repeatability/c14_full_tridesclous2_300137_local_accuracy_proof.json
+  Configuration: Original Tridesclous2 in SpikeInterface0.105.4; distinct from Tridesclous1.7, not a TorchBCI port.
+  Configuration: All374 connected channels with original geometry; upstream scientific defaults; folder preprocessing cache, four workers and one-second processing chunks.
+  Configuration: Python/NumPy/torch and exposed sorter seed42 in fresh independent processes; internal upstream sampling may remain unseeded. Observed output variability retained.
+  Configuration: Every exported event and unit mapping independently checked against final native sorting; accuracy and repeatability independently verified on HPC and locally.
+
+INTERPRETATION
+These scores evaluate the one labelled neuron, not every detected cluster or every dataset.
+The first Circus attempt (289507) exceeded 64 GiB CPU RAM during clustering. The retry uses
+the original 1.1.0 code with a documented memory_usage override targeting 30-second chunks.
+Chunk boundaries can affect sampling and outputs; this is a recorded execution setting.
+HerdingSpikes2's low score is retained as measured; it is not hidden or tuned against this ground truth.
+The process times are diagnostic. CPU/GPU resources and timer boundaries differ; no controlled
+speedup or completed 30-run timing study is claimed. The individual manifests define the timers.
+Additional upstream sorters use benchmark adapters; native TorchBCI rewrites and
+dashboard integration are separate future work.
+
+No new MountainSort, Combinato or Kilosort3 implementation was undertaken.
+Data, software and HPC access are available for these C14 experiments.
+The run records include software versions, settings and verification results.

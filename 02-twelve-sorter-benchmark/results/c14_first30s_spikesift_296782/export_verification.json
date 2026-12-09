@@ -1,0 +1,18 @@
+{
+  "verified": true,
+  "runs": [
+    {
+      "run": 1,
+      "verified": true,
+      "units": 47,
+      "spikes": 5557
+    },
+    {
+      "run": 2,
+      "verified": true,
+      "units": 47,
+      "spikes": 5557
+    }
+  ],
+  "method": "Independent traversal of all segment assignments; exact public cluster export and zero-based samples"
+}

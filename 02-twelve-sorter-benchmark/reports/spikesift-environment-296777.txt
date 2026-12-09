@@ -1,0 +1,5 @@
+Cython==3.0.12
+numpy==2.2.6
+scipy==1.15.3
+spikesift @ file:///path/to/frontier_lab/repos/spikesift
+tqdm==4.67.1

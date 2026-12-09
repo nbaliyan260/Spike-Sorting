@@ -1,0 +1,41 @@
+{
+  "registry_url": "https://hub.docker.com/v2/repositories/spikeinterface/hdsort-compiled-base/tags/latest",
+  "repository": "spikeinterface/hdsort-compiled-base",
+  "tag_at_resolution": "latest",
+  "digest": "sha256:d288f5ded82160cc1086e2b100fc0f017349b8d0426ac128e83c1eb188214822",
+  "platform": "linux/amd64",
+  "uri": "docker://spikeinterface/hdsort-compiled-base@sha256:d288f5ded82160cc1086e2b100fc0f017349b8d0426ac128e83c1eb188214822",
+  "sif": "containers/hdsort-d288f5ded821.sif",
+  "registry_metadata": {
+    "creator": 8637806,
+    "id": 235154439,
+    "images": [
+      {
+        "architecture": "amd64",
+        "features": "",
+        "variant": null,
+        "digest": "sha256:d288f5ded82160cc1086e2b100fc0f017349b8d0426ac128e83c1eb188214822",
+        "os": "linux",
+        "os_features": "",
+        "os_version": null,
+        "size": 4274965995,
+        "status": "active",
+        "last_pulled": "2026-11-12T15:54:20.411780754Z",
+        "last_pushed": "2025-10-06T10:02:22.966939608Z"
+      }
+    ],
+    "last_updated": "2025-10-06T10:02:26.041175Z",
+    "last_updater": 8637806,
+    "last_updater_username": "alejoe91",
+    "name": "latest",
+    "repository": 17374260,
+    "full_size": 4274965995,
+    "v2": true,
+    "tag_status": "active",
+    "tag_last_pulled": "2026-11-12T15:54:20.411780754Z",
+    "tag_last_pushed": "2025-10-06T10:02:26.041175Z",
+    "media_type": "application/vnd.docker.container.image.v1+json",
+    "content_type": "image",
+    "digest": "sha256:d288f5ded82160cc1086e2b100fc0f017349b8d0426ac128e83c1eb188214822"
+  }
+}

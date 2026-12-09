@@ -1,0 +1,9 @@
+{
+  "min_segment_length": 10,
+  "detection_sensitivity": 10,
+  "min_spikes_per_cluster": 5,
+  "merging_threshold": 0.4,
+  "max_drift": 30,
+  "detection_polarity": -1,
+  "verbose": true
+}

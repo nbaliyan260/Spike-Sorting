@@ -1,0 +1,69 @@
+{
+  "status": "container_and_host_environment_ready",
+  "job_id": "297729",
+  "python": "3.10.19",
+  "versions": {
+    "spikeinterface": "0.105.4",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "wrapper_sha256": "79f21e295dc4ea95c588faf4b22f9f2b9a3002ea7c13c81d9ef9cd781411507b",
+  "image": {
+    "registry_url": "https://hub.docker.com/v2/repositories/spikeinterface/hdsort-compiled-base/tags/latest",
+    "repository": "spikeinterface/hdsort-compiled-base",
+    "tag_at_resolution": "latest",
+    "digest": "sha256:d288f5ded82160cc1086e2b100fc0f017349b8d0426ac128e83c1eb188214822",
+    "platform": "linux/amd64",
+    "uri": "docker://spikeinterface/hdsort-compiled-base@sha256:d288f5ded82160cc1086e2b100fc0f017349b8d0426ac128e83c1eb188214822",
+    "sif": "containers/hdsort-d288f5ded821.sif",
+    "registry_metadata": {
+      "creator": 8637806,
+      "id": 235154439,
+      "images": [
+        {
+          "architecture": "amd64",
+          "features": "",
+          "variant": null,
+          "digest": "sha256:d288f5ded82160cc1086e2b100fc0f017349b8d0426ac128e83c1eb188214822",
+          "os": "linux",
+          "os_features": "",
+          "os_version": null,
+          "size": 4274965995,
+          "status": "active",
+          "last_pulled": "2026-11-12T15:54:20.411780754Z",
+          "last_pushed": "2025-10-06T10:02:22.966939608Z"
+        }
+      ],
+      "last_updated": "2025-10-06T10:02:26.041175Z",
+      "last_updater": 8637806,
+      "last_updater_username": "alejoe91",
+      "name": "latest",
+      "repository": 17374260,
+      "full_size": 4274965995,
+      "v2": true,
+      "tag_status": "active",
+      "tag_last_pulled": "2026-11-12T15:54:20.411780754Z",
+      "tag_last_pushed": "2025-10-06T10:02:26.041175Z",
+      "media_type": "application/vnd.docker.container.image.v1+json",
+      "content_type": "image",
+      "digest": "sha256:d288f5ded82160cc1086e2b100fc0f017349b8d0426ac128e83c1eb188214822"
+    }
+  },
+  "image_sha256": "2659b3f669e0ae628d11e40ea29aaf090aa90e6b6938a8ce58e4b80155447fc2",
+  "default_parameters": {
+    "detect_threshold": 4.2,
+    "detect_sign": -1,
+    "filter": true,
+    "parfor": true,
+    "freq_min": 300,
+    "freq_max": 7000,
+    "max_el_per_group": 9,
+    "min_el_per_group": 1,
+    "add_if_nearer_than": 20,
+    "max_distance_within_group": 52,
+    "n_pc_dims": 6,
+    "chunk_size": 500000,
+    "loop_mode": "local_parfor",
+    "chunk_memory": "500M"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "dataset": "full C14",
+  "ground_truth_spikes": 5428,
+  "scoring_window_samples": 30,
+  "runs": [
+    {
+      "ensemble": {
+        "matched_unit": 606,
+        "tp": 4947,
+        "fp": 374,
+        "fn": 481,
+        "accuracy": 0.8526370217166495
+      },
+      "anchor": {
+        "matched_unit": 606,
+        "tp": 4824,
+        "fp": 354,
+        "fn": 604,
+        "accuracy": 0.8343133863714978
+      },
+      "spike_times_sha256": "dad810f63ce997bf6ddad72ff02056a09b2448318cd0b7d19c082332caf27338",
+      "spike_clusters_sha256": "9bb7d4512b377649a8b6e4cdbbf5ad5e113a21ae5f822c5804436ae01c711809"
+    },
+    {
+      "ensemble": {
+        "matched_unit": 604,
+        "tp": 4754,
+        "fp": 668,
+        "fn": 674,
+        "accuracy": 0.7798556430446194
+      },
+      "anchor": {
+        "matched_unit": 604,
+        "tp": 4525,
+        "fp": 650,
+        "fn": 903,
+        "accuracy": 0.7444883185258309
+      },
+      "spike_times_sha256": "348d9a218b9a107d2ced43a70ec6381973d56a2d770493d40337e90a482016e4",
+      "spike_clusters_sha256": "7ac924df0d17b8d887b2df12de70f1aaad2f2e02f5aedee18276c9635691ab21"
+    }
+  ],
+  "repeatability": {
+    "R_units": 0.276792051100071,
+    "R_F1": 0.6122501492500305,
+    "R_spikes": 0.7997701024602805,
+    "weighted": 0.5155709006320968
+  },
+  "anchor_repeatability": {
+    "R_units": 0.25833924769339955,
+    "R_F1": 0.6102192997932434,
+    "R_spikes": 0.8004528680394931,
+    "weighted": 0.5075139926025558
+  },
+  "method_sha256": "d6fad7416de0286f0968e1f8bf1ada589b84eb2caf9c3ce24e86e7f94b6e94a6"
+}

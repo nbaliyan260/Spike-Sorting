@@ -1,0 +1,64 @@
+{
+  "updated_at_utc": "2026-11-15T04:26:19.724300+00:00",
+  "algorithm": "KIASORT",
+  "status": "blocked_matlab_license_and_documented_release_requirement",
+  "source_url": "https://github.com/banaiek/KIASORT",
+  "source_commit": "5df7aa089a72d5d83049d316ee6ddaca516893e9",
+  "local_source": "repos/kiasort",
+  "remote_source": "~/frontier_lab/repos/kiasort",
+  "implementation": "Original upstream MATLAB implementation; not a TorchBCI port",
+  "authorized_scope": "Setup and short C14 test; proposed two independent first-30-second runs. No full job submitted.",
+  "installation_guide": "repos/kiasort/Instructions/Installation_Guide.pdf",
+  "documented_requirements": {
+    "matlab": "R2021b or later; exact source/API compatibility still needs execution validation",
+    "required_toolboxes": [
+      "Signal Processing",
+      "Statistics and Machine Learning",
+      "Image Processing",
+      "Curve Fitting",
+      "Deep Learning"
+    ],
+    "recommended_toolboxes": [
+      "Parallel Computing"
+    ],
+    "python": "3.8\u20133.11 (guide recommends3.10); select version compatible with actual MATLAB release",
+    "python_packages": [
+      "numpy>=1.20.0",
+      "umap-learn>=0.5.0",
+      "scikit-learn>=1.0.0",
+      "numba>=0.56.0"
+    ]
+  },
+  "preflight": {
+    "job_id": "300105",
+    "node": "compute-node-11",
+    "module": "matlab2020b",
+    "installed_release": "R2020b",
+    "status": "failed_before_matlab_script_execution",
+    "error": "MATLAB license checkout failed -97,121; License Manager cannot start",
+    "log": "reports/kiasort-preflight-300105.out",
+    "script": "scripts/kiasort_matlab_preflight.sbatch",
+    "accounting_note": "sacct database connection refused; direct Slurm queue and job log inspected"
+  },
+  "sorting_executed": false,
+  "accuracy": null,
+  "repeatability": null,
+  "source_review": [
+    "No_GUI/run_kiasort_nogui.m supplies a batch entry point; SpikeInterface_wrapper contains an upstream adapter.",
+    "Wrapper must receive actual probe-equipped C14 recording; prohibit invented geometry fallback and preserve intermediate files.",
+    "Export clock requires independent verification before scoring: MATLAB sortData writes spike indices using local indices + start_sample -1, while Python wrapper directly uses them.",
+    "Confirm label/noise policy and output semantics from native HDF5 before normalization.",
+    "Upstream Python UMAP supports optional random_state but defaults unseeded; record actual random settings without promising determinism.",
+    "Inspect sample-chunk defaults for 30-second input before running. No scientific parameter tuning against C14 ground truth."
+  ],
+  "next_action": "HPC support must provide a working licensed MATLAB R2021b+ installation with documented toolboxes; then execute MATLAB/Python dependency checks, input/export validation and two short C14 runs.",
+  "benchmark_protocol": {
+    "dataset": "C14 first30s",
+    "sampling_frequency_hz": 30000,
+    "connected_channels": 374,
+    "accuracy_tolerance_samples": 30,
+    "repeatability_tolerance_samples": 1,
+    "ground_truth_neurons": 1
+  },
+  "previous_eleven_results_preserved": true
+}

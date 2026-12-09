@@ -1,0 +1,10 @@
+{
+  "source": "sorter/sorter_output/hdsort_output/hdsort_output_results.mat",
+  "source_sha256": "7e7028209c0c046383f1825074854cf1f0bca4addc080d01675dcbf091f2cd0e",
+  "keep_good_only": true,
+  "noise_rule": "Exclude upstream unit IDs divisible by1000",
+  "clock": "Upstream createPopulation maps MATLAB indices through recorded frame_numbers=0..N-1; extractor subtracts first frame; no extra minus1",
+  "start_frame": 0,
+  "drop_duplicates": false,
+  "checksum_repair": "Recorded after closing SI r+ HDF5 handle; exact before/during/after hash cycle reproduced in hdf5_checksum_audit.json; event data unchanged."
+}

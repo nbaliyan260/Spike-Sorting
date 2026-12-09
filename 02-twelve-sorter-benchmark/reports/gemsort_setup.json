@@ -1,0 +1,36 @@
+{
+  "algorithm": "GEMsort (Neuropixels notebook adapter, CPU)",
+  "project_date": "2026-11-19",
+  "status": "full_pair_running",
+  "active_remote_root": "~/frontier_lab_gemsort",
+  "source": "https://github.com/Zeinab-Mohammadi/GEMsort",
+  "revision": "3ace6a09dda5374872f44f489a50ccb1c9748141",
+  "setup_job": "308241",
+  "pilot_job": "308247",
+  "full_job": "308254",
+  "environment": "isolated CPython 3.9.23, NumPy 1.23.5, SciPy 1.10.1; see remote reports/gemsort-environment.txt",
+  "runner": "scripts/hpc_gemsort_c14.py",
+  "batch": "scripts/hpc_gemsort_c14.sbatch",
+  "source_scope": "Upstream GEMsort training function and Neuropixels example clustering/merge cells with C14 adapter; not a TorchBCI port.",
+  "settings": [
+    "Input is 384 original channel positions, reference channels excluded from clustering, raw 30 kHz clock preserved.",
+    "Retain notebook amplitude multiplier 0.195 as an algorithm input scale, not an independent C14 calibration. Filter uses the published normalized edges of 0.02 and 0.16 without downsampling.",
+    "Median reference in blocks; continuous filter state; distance 150 samples; 4.2 noise threshold; 82-sample cuts; event samples remain paired after duplicate reduction.",
+    "Per-channel deterministic seed 42 + raw channel index for independent parallel workers. Original per-channel node count round(n/50); log channels yielding fewer than two initial nodes.",
+    "Economy SVD; original merge sequence; final +3 neighbor bounded to existing channels.",
+    "Two independent short runs, followed by two full runs only after export identity, paired accuracy and weighted repeatability checks. Accuracy uses 30 samples / 1ms. Repeatability uses one sample."
+  ],
+  "short_full_marker": "reports/gemsort-full-after-308247.job",
+  "full_scores": null,
+  "previous_attempts": {
+    "308243": "Clustering completed, merge stopped on a component with zero assigned spikes. Excluded empty components only before waveform comparison on retry."
+  },
+  "full_node": "compute-node-10",
+  "pilot_summary": "reports/repeatability/c14_first30s_gemsort_308247_summary.json",
+  "pilot_accuracy": [
+    0.06733167082294264,
+    0.06733167082294264
+  ],
+  "pilot_repeatability": 1.0,
+  "pilot_verification": "HPC and local accuracy, repeatability, and native membership/timestamp checks passed for both runs."
+}

@@ -1,0 +1,27 @@
+{
+  "checked_utc": "2026-11-19T15:45:17.777172+00:00",
+  "jobs": {
+    "DARTsort": 309145,
+    "Kilosort4": 309146,
+    "SpyKING CIRCUS": 309147,
+    "consensus": 309148
+  },
+  "active": {},
+  "outcome": "completed",
+  "results": {
+    "original": {
+      "accuracy": [
+        0.8526370217166495,
+        0.7798556430446194
+      ],
+      "repeatability": 0.5155709006320968
+    },
+    "stable_anchor": {
+      "accuracy": [
+        0.8181194234728895,
+        0.8135506003430532
+      ],
+      "repeatability": 0.9944280089103651
+    }
+  }
+}

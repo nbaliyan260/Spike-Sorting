@@ -1,0 +1,162 @@
+{
+  "status": "both_full_controls_completed_and_independently_verified",
+  "dataset": "C14",
+  "baseline_preserved": true,
+  "tridesclous": {
+    "baseline_job": "292135",
+    "baseline_repeatability": 0.6372923298792875,
+    "evidence": "tridesclous_baseline_audit.json",
+    "finding": "Baseline detected peak fields, sampled indices and features match; final cluster labels and centroids differ. Upstream auto_split uses unseeded loky workers with randomized TruncatedSVD and Monte Carlo dip tests. This is a candidate mechanism, not yet a full causal proof.",
+    "control": {
+      "nested_params": {
+        "n_jobs": 1
+      }
+    },
+    "short_job": "292992",
+    "short_accuracy": [
+      0.16371681415929204,
+      0.16371681415929204
+    ],
+    "short_repeatability": 1.0,
+    "full_job": "292996",
+    "full_verification_job": "293004",
+    "full_status": "running",
+    "full_result": {
+      "algorithm": "Tridesclous",
+      "window": "full",
+      "job_id": "292996",
+      "node": "compute-node-03",
+      "seed": 42,
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+      "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+      "status": "completed_and_independently_verified",
+      "result": "results/c14_full_tridesclous_stable_292996",
+      "accuracy": [
+        0.4789945716308709,
+        0.4789945716308709
+      ],
+      "process_seconds": [
+        3948.773582122987,
+        3369.499910813989
+      ],
+      "repeatability": {
+        "R_units": 1.0,
+        "R_F1": 1.0,
+        "R_spikes": 1.0,
+        "reproducibility_score": 1.0,
+        "verified": true,
+        "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+        "identical_parameters": true,
+        "identical_input_mapping": true,
+        "tolerance_samples": 1
+      },
+      "exact_spike_times": true,
+      "exact_labels": true,
+      "original_baseline_preserved": true,
+      "locally_verified": true
+    }
+  },
+  "spykingcircus2": {
+    "baseline_job": "292575",
+    "baseline_repeatability": 0.5840075438844956,
+    "finding": "Baseline deterministic_peaks_detection=False; upstream switches between early-stopping waveform sampling and deterministic full peak detection when enabled.",
+    "control": {
+      "deterministic_peaks_detection": true
+    },
+    "short_job": "292995",
+    "full_job": "293029",
+    "failed_debug_trial": {
+      "job": "292993",
+      "reason": "Optional debug mode passes unsupported features_folder keyword; debug disabled; upstream source unchanged"
+    },
+    "short_accuracy": [
+      0.35039370078740156,
+      0.3739495798319328
+    ],
+    "short_repeatability": 0.5305167686349064,
+    "motion_audit": "Flag-only short pair: saved motion peaks, locations, displacement, bins identical; loaded preprocessed first100ms identical. Not a full trace equality proof.",
+    "serial_trial": {
+      "job": "293000",
+      "window": "first30s",
+      "accuracy": [
+        0.3821138211382114,
+        0.350597609561753
+      ],
+      "repeatability": 0.5165398339280336,
+      "control": "deterministic peaks, one worker and one numerical thread",
+      "conclusion": "Did not resolve variability; no full run submitted"
+    },
+    "stage_audit_job": "293005",
+    "seeded_trial": {
+      "short_job": "293008",
+      "control": "Deterministic peak detection + serial execution + explicit seed42 for matched-filter noise calibration, retaining five chunks",
+      "helper": "scripts/seed_circus2_matched_filter.py",
+      "status": "completed_and_independently_verified_on_hpc",
+      "hypothesis": "MatchedFilteringPeakDetector samples calibration data with seed=None; sorter seed is not forwarded. Check paired stage hashes and full outputs before claiming causal fix.",
+      "observed": "All completed stages through clustering match; final pair still pending",
+      "accuracy": [
+        0.3662551440329218,
+        0.3662551440329218
+      ],
+      "repeatability": 1.0,
+      "exact_spike_times": true,
+      "exact_labels": true,
+      "local_verified": true
+    },
+    "seeded_parallel_trial": {
+      "short_job": "293022",
+      "status": "short_completed_and_independently_verified_on_hpc",
+      "control": "Restore four workers and OMP/NUMBA4; retain deterministic peaks and explicit matched-filter calibration seed",
+      "accuracy": [
+        0.3662551440329218,
+        0.3662551440329218
+      ],
+      "repeatability": 1.0,
+      "exact_spike_times": true,
+      "exact_labels": true,
+      "full_job": "293029",
+      "local_verified": true,
+      "full_status": "queued_QOSMaxMemoryPerUser"
+    },
+    "full_result": {
+      "algorithm": "SpyKING CIRCUS 2",
+      "window": "full",
+      "job_id": "293029",
+      "node": "compute-node-13",
+      "seed": 42,
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+      "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+      "status": "completed_and_independently_verified",
+      "result": "results/c14_full_spykingcircus2_seeded_parallel_293029",
+      "accuracy": [
+        0.369666861484512,
+        0.369666861484512
+      ],
+      "process_seconds": [
+        1764.9672091169923,
+        1707.5019797699933
+      ],
+      "repeatability": {
+        "R_units": 1.0,
+        "R_F1": 1.0,
+        "R_spikes": 1.0,
+        "reproducibility_score": 1.0,
+        "verified": true,
+        "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+        "identical_parameters": true,
+        "identical_input_mapping": true,
+        "tolerance_samples": 1
+      },
+      "exact_spike_times": true,
+      "exact_labels": true,
+      "original_baseline_preserved": true,
+      "locally_verified": true
+    }
+  },
+  "short_verification_job": "293006",
+  "baseline_comparison_sha256": "77727a23c668ea936c319815d30e68b222409c158c0e7023723b4d757452a150",
+  "full_result_collector": "scripts/watch_c14_repeatability.py",
+  "updated_at_utc": "2026-11-12T02:23:58.916962+00:00"
+}

@@ -1,0 +1,109 @@
+{
+  "algorithm": "SpikeSift",
+  "status": "completed_full_pair_independently_verified",
+  "setup_job": "296777",
+  "short_job": "296782",
+  "source_url": "https://github.com/vasilisgeorgiadis/spikesift",
+  "source_commit": "d844391bba628e57d3976e0500e607556ec267d2",
+  "version": "0.1.1",
+  "implementation": "Original upstream CPU implementation; new benchmark adapter, not a TorchBCI port",
+  "environment": "reports/spikesift_environment.json",
+  "environment_lock": "reports/spikesift-environment-296777.txt",
+  "upstream_tests_passed": 12,
+  "short_result": "results/c14_first30s_spikesift_296782",
+  "full_job_marker": "reports/spikesift-full-after-296782.job",
+  "plan": [
+    "Two independent 30-second runs",
+    "Independent export, accuracy and repeatability verification",
+    "Automatically submit two full-C14 runs after short verification"
+  ],
+  "input_policy": "Lossless repacking of 374 connected channels from original384, every sample checked against original raw array before sorting; coordinates in matching order",
+  "output_policy": "Upstream all_spikes(): only clusters tracked across every segment; segment outputs including excluded transient/fragmented units preserved in upstream_segments.npz",
+  "seed_policy": "Python/NumPy globals42 in separate processes, Python hash42, single BLAS/OpenMP thread; scientific defaults unchanged",
+  "accuracy_tolerance_ms": 1,
+  "accuracy_tolerance_samples": 30,
+  "repeatability_tolerance_samples": 1,
+  "compute": "CPU;4cores allocated;serial upstream execution and BLAS/OpenMP bounded to1",
+  "timing_note": "Diagnostic process time includes raw repacking, complete input verification and export; not a controlled speed comparison",
+  "past_results_preserved": true,
+  "updated_at_utc": "2026-11-13T16:15:37.660823+00:00",
+  "failed_short_jobs": {
+    "296778": "First worker sorting completed but metadata export failed on NumPy int64 JSON serialization. Converted boundary values to Python int; no scientific parameter or algorithm changes."
+  },
+  "full_job": "296783",
+  "full_result": "results/c14_full_spikesift_296783",
+  "short_status": "completed_and_independently_verified_locally_and_on_hpc",
+  "short_summary": {
+    "algorithm": "SpikeSift",
+    "window": "first30s",
+    "job_id": "296782",
+    "node": "compute-node-07",
+    "seed": 42,
+    "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+    "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+    "timing_scope": "Independent worker process wall time including imports, input/probe setup, lossless connected-channel repacking and verification, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+    "status": "completed_and_independently_verified",
+    "result": "results/c14_first30s_spikesift_296782",
+    "accuracy": [
+      0.1888412017167382,
+      0.1888412017167382
+    ],
+    "process_seconds": [
+      8.226675393001642,
+      7.373348139000882
+    ],
+    "repeatability": {
+      "R_units": 1.0,
+      "R_F1": 1.0,
+      "R_spikes": 1.0,
+      "reproducibility_score": 1.0,
+      "verified": true,
+      "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+      "identical_parameters": true,
+      "identical_input_mapping": true,
+      "tolerance_samples": 1
+    },
+    "exact_spike_times": true,
+    "exact_labels": true,
+    "original_baseline_preserved": true
+  },
+  "full_summary": {
+    "algorithm": "SpikeSift",
+    "window": "full",
+    "job_id": "296783",
+    "node": "compute-node-07",
+    "seed": 42,
+    "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+    "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+    "timing_scope": "Independent worker process wall time including imports, input/probe setup, lossless connected-channel repacking and verification, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+    "status": "completed_and_independently_verified",
+    "result": "results/c14_full_spikesift_296783",
+    "accuracy": [
+      0.02503364737550471,
+      0.02503364737550471
+    ],
+    "process_seconds": [
+      322.0436305080002,
+      319.43087453599946
+    ],
+    "repeatability": {
+      "R_units": 1.0,
+      "R_F1": 1.0,
+      "R_spikes": 1.0,
+      "reproducibility_score": 1.0,
+      "verified": true,
+      "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+      "identical_parameters": true,
+      "identical_input_mapping": true,
+      "tolerance_samples": 1
+    },
+    "exact_spike_times": true,
+    "exact_labels": true,
+    "original_baseline_preserved": true,
+    "locally_verified": true,
+    "export_verified": true,
+    "public_cluster_count": 3,
+    "segment_count": 84
+  },
+  "output_finding": "Both runs contain84segments and3persistent public clusters,10320spikes. Segment-level clusters range38\u201375. Public all-segment persistence filter is part of upstream defaults; no proof that it alone caused low accuracy."
+}

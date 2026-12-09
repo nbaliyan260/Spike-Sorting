@@ -1,0 +1,41 @@
+{
+  "registry_url": "https://hub.docker.com/v2/repositories/spikeinterface/ironclust-compiled-base/tags/latest",
+  "repository": "spikeinterface/ironclust-compiled-base",
+  "tag_at_resolution": "latest",
+  "digest": "sha256:125fedd6707fec4085d30de85bc58dc4669a88d8b452c5d81653f7ef6cedc25e",
+  "platform": "linux/amd64",
+  "uri": "docker://spikeinterface/ironclust-compiled-base@sha256:125fedd6707fec4085d30de85bc58dc4669a88d8b452c5d81653f7ef6cedc25e",
+  "sif": "containers/ironclust-125fedd6707f.sif",
+  "registry_metadata": {
+    "creator": 8637806,
+    "id": 231251498,
+    "images": [
+      {
+        "architecture": "amd64",
+        "features": "",
+        "variant": null,
+        "digest": "sha256:125fedd6707fec4085d30de85bc58dc4669a88d8b452c5d81653f7ef6cedc25e",
+        "os": "linux",
+        "os_features": "",
+        "os_version": null,
+        "size": 4071454895,
+        "status": "active",
+        "last_pulled": "2026-11-11T23:16:58.473314896Z",
+        "last_pushed": "2025-07-23T16:55:00.739696039Z"
+      }
+    ],
+    "last_updated": "2025-07-23T16:55:02.951089Z",
+    "last_updater": 8637806,
+    "last_updater_username": "alejoe91",
+    "name": "latest",
+    "repository": 17223803,
+    "full_size": 4071454895,
+    "v2": true,
+    "tag_status": "active",
+    "tag_last_pulled": "2026-11-11T23:16:58.473314896Z",
+    "tag_last_pushed": "2025-07-23T16:55:02.951089Z",
+    "media_type": "application/vnd.docker.container.image.v1+json",
+    "content_type": "image",
+    "digest": "sha256:125fedd6707fec4085d30de85bc58dc4669a88d8b452c5d81653f7ef6cedc25e"
+  }
+}

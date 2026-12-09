@@ -1,0 +1,34 @@
+{
+  "algorithm": "GEMsort (Neuropixels notebook adapter)",
+  "window": "first30s",
+  "job_id": "308247",
+  "node": "compute-node-10",
+  "seed": 42,
+  "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "accuracy_scope": "One paired C14 neuron",
+  "timing_scope": "CPU worker wall time including preprocessing and export",
+  "status": "completed_and_independently_verified",
+  "result": "results/c14_first30s_gemsort_308247",
+  "accuracy": [
+    0.06733167082294264,
+    0.06733167082294264
+  ],
+  "process_seconds": [
+    46.80505067197373,
+    46.792633292032406
+  ],
+  "repeatability": {
+    "R_units": 1.0,
+    "R_F1": 1.0,
+    "R_spikes": 1.0,
+    "reproducibility_score": 1.0,
+    "verified": true,
+    "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+    "identical_parameters": true,
+    "identical_input_mapping": true,
+    "tolerance_samples": 1
+  },
+  "exact_spike_times": true,
+  "exact_labels": true,
+  "original_baseline_preserved": true
+}

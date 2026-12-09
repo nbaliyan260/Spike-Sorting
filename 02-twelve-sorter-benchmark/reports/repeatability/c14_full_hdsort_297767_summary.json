@@ -1,0 +1,36 @@
+{
+  "algorithm": "HDSort",
+  "window": "full",
+  "job_id": "297767",
+  "node": "compute-node-08",
+  "seed": 42,
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+  "timing_scope": "Independent worker process wall time including imports, input/probe setup, HDF5 conversion, upstream sorting, saving and input verification; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+  "status": "completed_and_independently_verified",
+  "result": "results/c14_full_hdsort_297767",
+  "accuracy": [
+    0.4749294891883422,
+    0.4749294891883422
+  ],
+  "process_seconds": [
+    12043.533909285004,
+    12428.737626241003
+  ],
+  "repeatability": {
+    "R_units": 1.0,
+    "R_F1": 1.0,
+    "R_spikes": 1.0,
+    "reproducibility_score": 1.0,
+    "verified": true,
+    "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+    "identical_parameters": true,
+    "identical_input_mapping": true,
+    "tolerance_samples": 1
+  },
+  "exact_spike_times": true,
+  "exact_labels": true,
+  "original_baseline_preserved": true,
+  "locally_verified": true,
+  "export_verified": true
+}

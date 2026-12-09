@@ -1,0 +1,92 @@
+{
+  "algorithm": "DARTsort",
+  "implementation": "Original upstream benchmark adapter, not a native TorchBCI port",
+  "status": "completed_full_pair_independently_verified",
+  "source_url": "https://github.com/cwindolf/dartsort",
+  "source_commit": "e16ac402a0c5bbb4ca63ecbfc368905da7a1eafd",
+  "source_tag": "v0.5.33",
+  "setup_job": "295616",
+  "failed_setup_jobs": {
+    "295613": "System Python3.12 lacked ensurepip. Retried with isolated virtualenv bootstrap; no existing benchmark environment modified.",
+    "295614": "Version preflight rejected dirty-build suffix because initial source sync omitted a documentation symlink. Corrected source sync with symlink preservation; git tracked files now clean; rebuild submitted."
+  },
+  "planned_windows": [
+    "first30s",
+    "full"
+  ],
+  "runs_per_window": 2,
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "accuracy_tolerance_ms": 1,
+  "accuracy_tolerance_samples": 30,
+  "repeatability_tolerance_samples": 1,
+  "seed": 42,
+  "parameters": "upstream scientific defaults; explicit raw ibllikecmr preprocessing, motion estimation enabled, bounded CPU/GPU worker counts",
+  "report_policy": "Preserve all original/controlled baseline results. No DARTsort accuracy or completion claimed until evaluated.",
+  "updated_at_utc": "2026-11-13T00:22:33.607230+00:00",
+  "full_submission_policy": "Automatically submit full pair from short batch only after final NPZ export verification, independent accuracy and repeatability checks all pass",
+  "cancelled_short_jobs": {
+    "295615": "Never ran: cancelled automatically after setup dependency failed."
+  },
+  "short_job": "295617",
+  "short_result": "results/c14_first30s_dartsort_295617",
+  "full_job_marker": "reports/dartsort-full-after-295617.job",
+  "environment": "reports/dartsort_environment.json",
+  "environment_lock": "reports/dartsort-environment-295616.txt",
+  "latest_observation": {
+    "full_job": "295622",
+    "completed_runs": 2,
+    "accuracy": [
+      0.797945205479452,
+      0.7067778180500182
+    ],
+    "repeatability": 0.5178373128790414,
+    "hpc_independently_verified": true,
+    "local_accuracy_verified": true,
+    "local_repeatability_verification": "passed"
+  },
+  "full_job": "295622",
+  "full_result": "results/c14_full_dartsort_295622",
+  "short_summary": {
+    "accuracy": [
+      0.912621359223301,
+      0.8761904761904762
+    ],
+    "repeatability": 0.6375650251230793,
+    "locally_independently_verified": true
+  },
+  "full_summary": {
+    "algorithm": "DARTsort",
+    "window": "full",
+    "job_id": "295622",
+    "node": "compute-node-05",
+    "seed": 42,
+    "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+    "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+    "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+    "status": "completed_and_independently_verified",
+    "result": "results/c14_full_dartsort_295622",
+    "accuracy": [
+      0.797945205479452,
+      0.7067778180500182
+    ],
+    "process_seconds": [
+      1819.8588663290138,
+      1856.1028097990202
+    ],
+    "repeatability": {
+      "R_units": 0.26638176638176636,
+      "R_F1": 0.6243997812271118,
+      "R_spikes": 0.8076234691774506,
+      "reproducibility_score": 0.5178373128790414,
+      "verified": true,
+      "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+      "identical_parameters": true,
+      "identical_input_mapping": true,
+      "tolerance_samples": 1
+    },
+    "exact_spike_times": false,
+    "exact_labels": false,
+    "original_baseline_preserved": true,
+    "locally_verified": true
+  }
+}

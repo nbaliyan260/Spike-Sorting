@@ -1,0 +1,16 @@
+[
+  {
+    "run": 1,
+    "recorded_open_handle_hash": "35cf3a870fa1044b27c9b8526ed1d3eb7e82e92a109d828b1e84701a4fa6230c",
+    "reproduced_open_handle_hash": "35cf3a870fa1044b27c9b8526ed1d3eb7e82e92a109d828b1e84701a4fa6230c",
+    "stable_closed_file_hash": "ec6f2b015d1e2865c640c63d9e8c9931655c3a4e993ccc74b981a43c4e2e64e0",
+    "verified": true
+  },
+  {
+    "run": 2,
+    "recorded_open_handle_hash": "9f1ece5f5e84955da58b3b4db71a9d28e09089f6477a9e99f82407b049d1e445",
+    "reproduced_open_handle_hash": "9f1ece5f5e84955da58b3b4db71a9d28e09089f6477a9e99f82407b049d1e445",
+    "stable_closed_file_hash": "7e7028209c0c046383f1825074854cf1f0bca4addc080d01675dcbf091f2cd0e",
+    "verified": true
+  }
+]

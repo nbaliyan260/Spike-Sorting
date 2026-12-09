@@ -1,0 +1,25 @@
+{
+  "dataset": "full C27",
+  "checked_at": "2026-11-19T14:47:36+04:00",
+  "state": "waiting_for_full_recording",
+  "acquisition_job": 309036,
+  "first_retry_eligible": "2026-11-20T14:47:36+04:00",
+  "retry_policy": "If the publisher explicitly returns another quota notice, retry after 25 hours, up to three scheduled attempts.",
+  "hpc_root": "~/frontier_lab_consensus_recovery/c27",
+  "recording_bytes": 18663187968,
+  "samples_per_channel": 24301026,
+  "channels": 384,
+  "reference_spikes_verified": 2262,
+  "recording_md5_from_datalad": "3e4e46080e4fc73ac17bb0d643d836a2",
+  "sources": {
+    "publisher_folder": "https://drive.google.com/drive/folders/1JBa_hihm24U8d-XNEMZayLIsQfkO5QIf",
+    "datalad_catalog": "https://datasets.datalad.org/crcns/spe-1/.git",
+    "crcns_archive": "https://portal.nersc.gov/project/crcns/download/spe-1/data/c27.tar.gz",
+    "spikeforest_asset_32_channels": "https://api.dandiarchive.org/api/assets/52313fac-be52-4add-b0e3-5d83c2207540/"
+  },
+  "method_sha256": "d6fad7416de0286f0968e1f8bf1ada589b84eb2caf9c3ce24e86e7f94b6e94a6",
+  "primary": "DARTsort anchor, original SpyKING CIRCUS and TorchBCI Kilosort4 peers, same method as full C14",
+  "secondary": "Original SpyKING CIRCUS anchor, DARTsort and TorchBCI Kilosort4 peers, same fixed thresholds",
+  "comparison": "Two fresh upstream runs each. Pair by run index. Compare the primary consensus and secondary variant to both DARTsort runs. Report all results.",
+  "scores": null
+}
