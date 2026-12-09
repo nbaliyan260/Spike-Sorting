@@ -1,0 +1,11 @@
+{
+  "R_units": 0.3719745222929936,
+  "R_F1": 0.855805516242981,
+  "R_spikes": 0.9210321312575654,
+  "reproducibility_score": 0.6753184416659029,
+  "verified": true,
+  "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+  "identical_parameters": true,
+  "identical_input_mapping": true,
+  "tolerance_samples": 1
+}

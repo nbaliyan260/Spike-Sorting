@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torchbci"
+version = "0.1.0"
+description = "A PyTorch-based BCI package"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "team torchbci" }
+]
+license = { text = "MIT" }
+# Core runtime: anything that causes ImportError at 'import torchbci' time.
+# torch is listed without a version pin to avoid fighting the cluster's
+# pre-installed CUDA wheel; pin it in requirements-vast.txt instead.
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "torch>=2.0",
+  "isosplit6>=0.1.0",
+]
+
+[project.scripts]
+torchbci-ks4 = "torchbci.kilosort4.cli:main"
+torchbci-sort = "torchbci.cli:main"
+
+[project.optional-dependencies]
+lupin = ["spikeinterface[lupin]==0.105.4"]
+tridesclous2 = ["spikeinterface[tridesclous2]==0.105.4"]
+dartsort = ["dartsort==0.5.33", "spikeinterface==0.105.4"]
+# HPO machinery (optuna lazy-imported but required for OptunaSearch;
+# pandas required by torchbci.hpo.analysis at module level).
+hpo = [
+  "optuna>=3.6",
+  "pandas>=2.0",
+]
+# Demo scripts: pulls in hpo + matplotlib (kilosort_driver.py needs it).
+demo = [
+  "torchbci[hpo]",
+  "matplotlib>=3.7",
+]
+# GPU sorter execution: cupy is lazy-imported inside kilosort_ported.py
+# only when the sorter subprocess actually runs.  Install this extra on
+# the cluster after confirming the CUDA version (cuda12x = CUDA 12.x).
+gpu = [
+  "cupy-cuda12x>=13.0",
+]
+dev = [
+  "pytest",
+  "torchbci[demo]",
+]
+docs = ["pdoc"]
+
+[tool.setuptools.packages.find]
+where = ["."]

@@ -1,0 +1,14 @@
+{
+    "class": "spikeinterface.core.sortingfolder.NumpyFolderSorting",
+    "module": "spikeinterface",
+    "version": "0.105.4",
+    "kwargs": {
+        "folder_path": ".",
+        "mmap_mode": null
+    },
+    "annotations": {},
+    "properties": {
+        "main_channel_id": null
+    },
+    "relative_paths": true
+}

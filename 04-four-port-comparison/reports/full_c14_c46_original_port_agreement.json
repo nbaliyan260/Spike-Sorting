@@ -1,0 +1,201 @@
+{
+  "scope": "Full recordings. Four original-to-port comparisons per sorter and recording from previously saved exports. Spike samples are zero-based.",
+  "tolerance_samples": 1,
+  "unit_assignment": "Optimal one-to-one matching maximizing the sum of per-pair F1, as in scripts/evaluate_spike_sorting.py. Mean across matched pairs treats each pair equally and excludes excess unpaired groups.",
+  "scorer": "scripts/evaluate_spike_sorting.py",
+  "scorer_sha256": "78ad911e6a2e3121cac7e495a4fc6620ef37bcee37eaa8b11cccb0991ad1ee59",
+  "pairs": [
+    {
+      "sorter": "SpyKING CIRCUS 2",
+      "dataset": "C14",
+      "original_exports": "results/c14_full_spykingcircus2_292575",
+      "port_exports": "results/c14_full_sc2_port_325127",
+      "repeatability_original": 0.5840075438844956,
+      "repeatability_port": 1.0,
+      "port_exact_saved_times": true,
+      "port_exact_saved_labels": true,
+      "comparisons": [
+        {
+          "original_run": 1,
+          "port_run": 1,
+          "original_unit_count": 286,
+          "port_unit_count": 273,
+          "paired_units": 273,
+          "pooled_spike_time_f1": 0.7749483738638185,
+          "mean_paired_unit_f1": 0.6853460669517517
+        },
+        {
+          "original_run": 1,
+          "port_run": 2,
+          "original_unit_count": 286,
+          "port_unit_count": 273,
+          "paired_units": 273,
+          "pooled_spike_time_f1": 0.7749483738638185,
+          "mean_paired_unit_f1": 0.6853460669517517
+        },
+        {
+          "original_run": 2,
+          "port_run": 1,
+          "original_unit_count": 275,
+          "port_unit_count": 273,
+          "paired_units": 273,
+          "pooled_spike_time_f1": 0.8313659874010015,
+          "mean_paired_unit_f1": 0.7811013460159302
+        },
+        {
+          "original_run": 2,
+          "port_run": 2,
+          "original_unit_count": 275,
+          "port_unit_count": 273,
+          "paired_units": 273,
+          "pooled_spike_time_f1": 0.8313659874010015,
+          "mean_paired_unit_f1": 0.7811013460159302
+        }
+      ]
+    },
+    {
+      "sorter": "SpyKING CIRCUS 2",
+      "dataset": "C46",
+      "original_exports": "results/c46_full_spykingcircus2_original_330391",
+      "port_exports": "results/c46_full_sc2_port_326146",
+      "repeatability_original": 0.5823857330510996,
+      "repeatability_port": 1.0,
+      "port_exact_saved_times": true,
+      "port_exact_saved_labels": true,
+      "comparisons": [
+        {
+          "original_run": 1,
+          "port_run": 1,
+          "original_unit_count": 302,
+          "port_unit_count": 282,
+          "paired_units": 282,
+          "pooled_spike_time_f1": 0.7900445875621024,
+          "mean_paired_unit_f1": 0.7569206953048706
+        },
+        {
+          "original_run": 1,
+          "port_run": 2,
+          "original_unit_count": 302,
+          "port_unit_count": 282,
+          "paired_units": 282,
+          "pooled_spike_time_f1": 0.7900445875621024,
+          "mean_paired_unit_f1": 0.7569206953048706
+        },
+        {
+          "original_run": 2,
+          "port_run": 1,
+          "original_unit_count": 302,
+          "port_unit_count": 282,
+          "paired_units": 282,
+          "pooled_spike_time_f1": 0.7993673863461404,
+          "mean_paired_unit_f1": 0.7714480757713318
+        },
+        {
+          "original_run": 2,
+          "port_run": 2,
+          "original_unit_count": 302,
+          "port_unit_count": 282,
+          "paired_units": 282,
+          "pooled_spike_time_f1": 0.7993673863461404,
+          "mean_paired_unit_f1": 0.7714480757713318
+        }
+      ]
+    },
+    {
+      "sorter": "DARTsort",
+      "dataset": "C14",
+      "original_exports": "results/c14_full_dartsort_295687",
+      "port_exports": "results/c14_full_dartsort_port_326893",
+      "repeatability_original": 0.49930505026216054,
+      "repeatability_port": 0.5044946180253836,
+      "port_exact_saved_times": false,
+      "port_exact_saved_labels": false,
+      "comparisons": [
+        {
+          "original_run": 1,
+          "port_run": 1,
+          "original_unit_count": 714,
+          "port_unit_count": 700,
+          "paired_units": 700,
+          "pooled_spike_time_f1": 0.7927900039608805,
+          "mean_paired_unit_f1": 0.6129555106163025
+        },
+        {
+          "original_run": 1,
+          "port_run": 2,
+          "original_unit_count": 714,
+          "port_unit_count": 700,
+          "paired_units": 700,
+          "pooled_spike_time_f1": 0.8085418207298172,
+          "mean_paired_unit_f1": 0.6286743879318237
+        },
+        {
+          "original_run": 2,
+          "port_run": 1,
+          "original_unit_count": 709,
+          "port_unit_count": 700,
+          "paired_units": 700,
+          "pooled_spike_time_f1": 0.7974840449714229,
+          "mean_paired_unit_f1": 0.6091279983520508
+        },
+        {
+          "original_run": 2,
+          "port_run": 2,
+          "original_unit_count": 709,
+          "port_unit_count": 700,
+          "paired_units": 700,
+          "pooled_spike_time_f1": 0.7893472157597908,
+          "mean_paired_unit_f1": 0.6137267351150513
+        }
+      ]
+    },
+    {
+      "sorter": "DARTsort",
+      "dataset": "C46",
+      "original_exports": "results/c46_full_dartsort_original_329162",
+      "port_exports": "results/c46_full_dartsort_port_326894",
+      "repeatability_original": 0.44326604586764096,
+      "repeatability_port": 0.45550829087041195,
+      "port_exact_saved_times": false,
+      "port_exact_saved_labels": false,
+      "comparisons": [
+        {
+          "original_run": 1,
+          "port_run": 1,
+          "original_unit_count": 705,
+          "port_unit_count": 700,
+          "paired_units": 700,
+          "pooled_spike_time_f1": 0.7712789089259365,
+          "mean_paired_unit_f1": 0.5555210709571838
+        },
+        {
+          "original_run": 1,
+          "port_run": 2,
+          "original_unit_count": 705,
+          "port_unit_count": 696,
+          "paired_units": 696,
+          "pooled_spike_time_f1": 0.7637918528504075,
+          "mean_paired_unit_f1": 0.5553909540176392
+        },
+        {
+          "original_run": 2,
+          "port_run": 1,
+          "original_unit_count": 705,
+          "port_unit_count": 700,
+          "paired_units": 700,
+          "pooled_spike_time_f1": 0.7861647000062434,
+          "mean_paired_unit_f1": 0.5651909708976746
+        },
+        {
+          "original_run": 2,
+          "port_run": 2,
+          "original_unit_count": 705,
+          "port_unit_count": 696,
+          "paired_units": 696,
+          "pooled_spike_time_f1": 0.7841336628152897,
+          "mean_paired_unit_f1": 0.5754401683807373
+        }
+      ]
+    }
+  ]
+}

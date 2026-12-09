@@ -1,0 +1,36 @@
+{
+  "dataset": "C14",
+  "job": "344966",
+  "window": "first30s",
+  "verified": true,
+  "runs": [
+    {
+      "run": 1,
+      "units": 241,
+      "spikes": 12853,
+      "score": {
+        "matched_unit": 442,
+        "tp": 95,
+        "fp": 46,
+        "fn": 8,
+        "accuracy": 0.6375838926174496
+      }
+    },
+    {
+      "run": 2,
+      "units": 239,
+      "spikes": 12477,
+      "score": {
+        "matched_unit": 436,
+        "tp": 93,
+        "fp": 6,
+        "fn": 10,
+        "accuracy": 0.8532110091743119
+      }
+    }
+  ],
+  "exact_spike_times_and_ids": false,
+  "repeatability": 0.6980013223170669,
+  "accuracy_tolerance_samples": 30,
+  "repeatability_tolerance_samples": 1
+}

@@ -1,0 +1,90 @@
+{
+  "dataset": "C14",
+  "window": "first30s",
+  "timing_tolerance_samples": 1,
+  "accuracy_tolerance_samples": 30,
+  "original": {
+    "job": "344817",
+    "accuracy": [
+      {
+        "matched_unit": 222,
+        "tp": 95,
+        "fp": 3,
+        "fn": 8,
+        "accuracy": 0.8962264150943396
+      },
+      {
+        "matched_unit": 233,
+        "tp": 89,
+        "fp": 121,
+        "fn": 14,
+        "accuracy": 0.39732142857142855
+      }
+    ],
+    "agreement": {
+      "pooled_f1": 0.9087559080349275,
+      "paired_f1": 0.8264287114143372,
+      "recovery": 0.3881856540084388,
+      "repeatability": 0.6675969277760959
+    }
+  },
+  "port": {
+    "job": "344966",
+    "accuracy": [
+      {
+        "matched_unit": 442,
+        "tp": 95,
+        "fp": 46,
+        "fn": 8,
+        "accuracy": 0.6375838926174496
+      },
+      {
+        "matched_unit": 436,
+        "tp": 93,
+        "fp": 6,
+        "fn": 10,
+        "accuracy": 0.8532110091743119
+      }
+    ],
+    "agreement": {
+      "pooled_f1": 0.9290959336754836,
+      "paired_f1": 0.8554553389549255,
+      "recovery": 0.425,
+      "repeatability": 0.6980013223170669
+    }
+  },
+  "original_vs_port": [
+    {
+      "original_run": 1,
+      "port_run": 1,
+      "pooled_f1": 0.9049377759935768,
+      "paired_f1": 0.8091334700584412,
+      "recovery": 0.33264033264033266,
+      "repeatability": 0.6376970762782249
+    },
+    {
+      "original_run": 1,
+      "port_run": 2,
+      "pooled_f1": 0.9248389989402462,
+      "paired_f1": 0.8200408816337585,
+      "recovery": 0.35908141962421714,
+      "repeatability": 0.6566167202912395
+    },
+    {
+      "original_run": 2,
+      "port_run": 1,
+      "pooled_f1": 0.9291980436301529,
+      "paired_f1": 0.870322048664093,
+      "recovery": 0.5010526315789474,
+      "repeatability": 0.7343894808232467
+    },
+    {
+      "original_run": 2,
+      "port_run": 2,
+      "pooled_f1": 0.9311431497675884,
+      "paired_f1": 0.8824850916862488,
+      "recovery": 0.47357293868921774,
+      "repeatability": 0.7286518421037043
+    }
+  ]
+}

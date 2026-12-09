@@ -1,0 +1,36 @@
+{
+  "dataset": "C46",
+  "job": "344319",
+  "window": "full",
+  "verified": true,
+  "runs": [
+    {
+      "run": 1,
+      "units": 467,
+      "spikes": 1615954,
+      "score": {
+        "matched_unit": 696,
+        "tp": 6657,
+        "fp": 17,
+        "fn": 146,
+        "accuracy": 0.976099706744868
+      }
+    },
+    {
+      "run": 2,
+      "units": 432,
+      "spikes": 1746499,
+      "score": {
+        "matched_unit": 847,
+        "tp": 6672,
+        "fp": 22,
+        "fn": 131,
+        "accuracy": 0.9775824175824176
+      }
+    }
+  ],
+  "exact_spike_times_and_ids": false,
+  "repeatability": 0.5591516921963788,
+  "accuracy_tolerance_samples": 30,
+  "repeatability_tolerance_samples": 1
+}

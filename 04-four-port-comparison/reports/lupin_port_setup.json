@@ -1,0 +1,150 @@
+{
+  "implementation": "TorchBCI Lupin",
+  "architecture": "Garcia et al., Figure 1B, Lupin row",
+  "spikeinterface": "0.105.4",
+  "torch": "2.6.0+cpu",
+  "reference_lupin_source_sha256": "a3302f1ad3d0c16040ac4d72c9ce3ec1655f1874d02f9f3579d9676de949828d",
+  "reference_wobble_source_sha256": "a6692881ffcfe1f78bf824384fa6080f5c156da80e781bcc98f69f612ffdd75f",
+  "motion_correction": false,
+  "seed": 42,
+  "cpus_per_worker_process": 4,
+  "independent_runs_per_window": 2,
+  "original_jobs": {
+    "C14 short": 293080,
+    "C14 full": 293084,
+    "C46 short and full": 344220
+  },
+  "port_jobs": {
+    "C14 short": 344314,
+    "C46 short": 344315,
+    "C14 full": 344318,
+    "C46 full": 344319
+  },
+  "short_gate": "Both short jobs must exit successfully with native-export verification and exact Wobble output on a shared one-second chunk in each pilot run. No accuracy threshold.",
+  "source_sha256": {
+    "scripts/hpc_sc2_port_pair.py": "167904f255bdc4ab837443e8b228cf6cee959480ec11da9ab85629570dace87e",
+    "scripts/verify_sc2_port_pair.py": "f4404ab54f24a8b317b237d2630c977e0a58945c8e707bf5433f2431187c3186",
+    "scripts/hpc_herdingspikes_c14.py": "88e86aa7ebe445830a5ea076dbc8bef4995ae2b063e3bee75ac527602980b0cc",
+    "scripts/evaluate_spike_sorting.py": "78ad911e6a2e3121cac7e495a4fc6620ef37bcee37eaa8b11cccb0991ad1ee59",
+    "scripts/hpc_c14_ks4_baseline.py": "9c753629b97dc405b11663ff236f0b1b365f20dbee36e145b2780e50becd686b",
+    "scripts/verify_c14_benchmark.py": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+    "torchbci/block/block.py": "a52590679ae4afaa2fbee67a14f9a9b556631227eff5ef69fb7afd207a5480f5",
+    "torchbci/spykingcircus2/detection.py": "25e38d0422362c98379ba3423778f912c4c842e1bd11c61af3f6ef932180d17a",
+    "torchbci/spykingcircus2/clustering.py": "7ae1fd3e92f6f4e39644bd3c3c236e72d1c8f9ee6ae18b4b6b737a8b440e4ea0",
+    "torchbci/spykingcircus2/recording.py": "745e26de4aa7a757b6607684e6e319827d95e7bad46d54ae26dfbf694f269141",
+    "torchbci/spykingcircus2/__init__.py": "2e291146b229a666fd6142a35fde0cebea3d93340317a43685b8b44290c98a6d",
+    "torchbci/spykingcircus2/matching.py": "f8d8fea382c7d03614c782f509acda7608573b13c0b09bcb3d7ea0331c67a2db",
+    "torchbci/spykingcircus2/sorter.py": "4b35aad733353c4672fb136f6b59b5922bf2735556d17f9f192c713690a221e5",
+    "torchbci/spykingcircus2/motion.py": "d18b7629611cddc3b7960d62157eb60a82c9c2dee50e1c44c2a15dcbe827d606",
+    "torchbci/spykingcircus2/preprocessing.py": "7970d83b87d7aa8b2548ce2443aa303ab05af0149e4d25f3da4180effe023777",
+    "torchbci/spykingcircus2/cleaning.py": "3143a695af1a7a32335d24dfb858d2ccaadde87e8452c01eae3fc1df46546a09",
+    "torchbci/spykingcircus2/whitening.py": "48ef30a81c3cc2a6dc0e4e9c866e7610e232d4a46ece8d6cd947d61c00f9c03c",
+    "torchbci/lupin/clustering.py": "ea04914ba1526d65a17cf6c534b8620bf77910b2f739c6e671b8f5b721851f70",
+    "torchbci/lupin/__init__.py": "4e1eb434b6d77c3fdba7f1ba9479b16c6a3fb0dd5e9696448adc07af1e04095e",
+    "torchbci/lupin/matching.py": "41ddc34c7ddeb996e50e5e4bd220a84bbd6ec988d2812d76a3d8bd2bc15ba227",
+    "torchbci/lupin/sorter.py": "b6b73fcf45c84e0258009e71e0876ebd7c64de2bbfbf5c566ce2a873335e34e6"
+  },
+  "status": "eight_port_runs_completed_and_verified",
+  "results": [
+    {
+      "dataset": "C14",
+      "window": "first30s",
+      "comparison": "reports/lupin_c14_first30s_original_vs_port_344314.json",
+      "hpc_verification": "results/c14-first30s-344314-a0/verified_hpc.json",
+      "port_pair_exact": false,
+      "original_accuracy": [
+        0.6037735849056604,
+        0.518918918918919
+      ],
+      "port_accuracy": [
+        0.7205882352941176,
+        0.66
+      ],
+      "original_repeatability": 0.5212324415193983,
+      "port_repeatability": 0.5534017729468133,
+      "pooled_f1_range": [
+        0.8186372368074127,
+        0.8516564057461156
+      ],
+      "paired_f1_range": [
+        0.7106481194496155,
+        0.7608134150505066
+      ]
+    },
+    {
+      "dataset": "C46",
+      "window": "first30s",
+      "comparison": "reports/lupin_c46_first30s_original_vs_port_344315.json",
+      "hpc_verification": "results/c46-first30s-344315-a0/verified_hpc.json",
+      "port_pair_exact": false,
+      "original_accuracy": [
+        0.9955947136563876,
+        0.9955947136563876
+      ],
+      "port_accuracy": [
+        0.9955947136563876,
+        0.9955947136563876
+      ],
+      "original_repeatability": 0.5555599703466831,
+      "port_repeatability": 0.5717724063797709,
+      "pooled_f1_range": [
+        0.8213960526822012,
+        0.8834319977641708
+      ],
+      "paired_f1_range": [
+        0.6910302042961121,
+        0.8176145553588867
+      ]
+    },
+    {
+      "dataset": "C14",
+      "window": "full",
+      "comparison": "reports/lupin_c14_full_original_vs_port_344318.json",
+      "hpc_verification": "results/c14-full-344318-a0/verified_hpc.json",
+      "port_pair_exact": false,
+      "original_accuracy": [
+        0.6876944348427239,
+        0.7449342339139708
+      ],
+      "port_accuracy": [
+        0.5942879499217527,
+        0.6108190370780299
+      ],
+      "original_repeatability": 0.6205645006574219,
+      "port_repeatability": 0.5848309042684974,
+      "pooled_f1_range": [
+        0.83328388203878,
+        0.8757886137523814
+      ],
+      "paired_f1_range": [
+        0.7532504200935364,
+        0.7930422425270081
+      ]
+    },
+    {
+      "dataset": "C46",
+      "window": "full",
+      "comparison": "reports/lupin_c46_full_original_vs_port_344319.json",
+      "hpc_verification": "results/c46-full-344319-a0/verified_hpc.json",
+      "port_pair_exact": false,
+      "original_accuracy": [
+        0.9780058651026393,
+        0.977758267486099
+      ],
+      "port_accuracy": [
+        0.976099706744868,
+        0.9775824175824176
+      ],
+      "original_repeatability": 0.538059096600188,
+      "port_repeatability": 0.5591516921963788,
+      "pooled_f1_range": [
+        0.7598542349888912,
+        0.8643989886645997
+      ],
+      "paired_f1_range": [
+        0.6759381890296936,
+        0.8022735714912415
+      ]
+    }
+  ]
+}

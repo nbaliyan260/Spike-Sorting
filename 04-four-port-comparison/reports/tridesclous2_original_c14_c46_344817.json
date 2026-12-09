@@ -1,0 +1,101 @@
+{
+  "jobs": {
+    "C14": "344817",
+    "C46": "344885"
+  },
+  "complete": true,
+  "results": [
+    {
+      "dataset": "C14",
+      "window": "first30s",
+      "verified": true,
+      "accuracy": [
+        {
+          "matched_unit": 222,
+          "tp": 95,
+          "fp": 3,
+          "fn": 8,
+          "accuracy": 0.8962264150943396
+        },
+        {
+          "matched_unit": 233,
+          "tp": 89,
+          "fp": 121,
+          "fn": 14,
+          "accuracy": 0.39732142857142855
+        }
+      ],
+      "repeatability": 0.6675969277760959,
+      "evidence": "results/c14_first30s_tridesclous2_344817/benchmark.json"
+    },
+    {
+      "dataset": "C14",
+      "window": "full",
+      "verified": true,
+      "accuracy": [
+        {
+          "matched_unit": 362,
+          "tp": 4701,
+          "fp": 1772,
+          "fn": 727,
+          "accuracy": 0.6529166666666667
+        },
+        {
+          "matched_unit": 284,
+          "tp": 4739,
+          "fp": 2218,
+          "fn": 689,
+          "accuracy": 0.619801203243526
+        }
+      ],
+      "repeatability": 0.6855052531153271,
+      "evidence": "results/c14_full_tridesclous2_344817/benchmark.json"
+    },
+    {
+      "dataset": "C46",
+      "window": "first30s",
+      "verified": true,
+      "accuracy": [
+        {
+          "matched_unit": 243,
+          "tp": 225,
+          "fp": 1,
+          "fn": 2,
+          "accuracy": 0.9868421052631579
+        },
+        {
+          "matched_unit": 242,
+          "tp": 225,
+          "fp": 0,
+          "fn": 2,
+          "accuracy": 0.9911894273127754
+        }
+      ],
+      "repeatability": 0.7011890972294812,
+      "evidence": "results/c46_first30s_tridesclous2_344885/benchmark.json"
+    },
+    {
+      "dataset": "C46",
+      "window": "full",
+      "verified": true,
+      "accuracy": [
+        {
+          "matched_unit": 316,
+          "tp": 6618,
+          "fp": 16,
+          "fn": 185,
+          "accuracy": 0.970523537175539
+        },
+        {
+          "matched_unit": 322,
+          "tp": 6625,
+          "fp": 14,
+          "fn": 178,
+          "accuracy": 0.9718351180871351
+        }
+      ],
+      "repeatability": 0.6753184416659029,
+      "evidence": "results/c46_full_tridesclous2_344885/benchmark.json"
+    }
+  ]
+}

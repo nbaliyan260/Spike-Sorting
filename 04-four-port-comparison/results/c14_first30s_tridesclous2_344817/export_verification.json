@@ -1,0 +1,19 @@
+{
+  "verified": true,
+  "runs": [
+    {
+      "verified": true,
+      "units": 240,
+      "spikes": 12057,
+      "native_sha256": "5648ecc60a2b3459245fa987f29f3929908e9c5eabaef6872d92f23a96c047d0",
+      "method": "Direct NumPy parsing of final upstream sorting; every spike and unit mapping checked; zero-based sample clock"
+    },
+    {
+      "verified": true,
+      "units": 234,
+      "spikes": 12909,
+      "native_sha256": "3bb0078259735cf659d607d553d29cebd921dd3133eebc1727efd755fb4692d9",
+      "method": "Direct NumPy parsing of final upstream sorting; every spike and unit mapping checked; zero-based sample clock"
+    }
+  ]
+}

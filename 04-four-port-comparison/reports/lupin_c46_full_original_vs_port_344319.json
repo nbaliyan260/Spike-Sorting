@@ -1,0 +1,90 @@
+{
+  "dataset": "C46",
+  "window": "full",
+  "timing_tolerance_samples": 1,
+  "accuracy_tolerance_samples": 30,
+  "original": {
+    "job": "344220",
+    "accuracy": [
+      {
+        "matched_unit": 346,
+        "tp": 6670,
+        "fp": 17,
+        "fn": 133,
+        "accuracy": 0.9780058651026393
+      },
+      {
+        "matched_unit": 362,
+        "tp": 6682,
+        "fp": 31,
+        "fn": 121,
+        "accuracy": 0.977758267486099
+      }
+    ],
+    "agreement": {
+      "pooled_f1": 0.7767487456468697,
+      "paired_f1": 0.7048224210739136,
+      "recovery": 0.25195094760312153,
+      "repeatability": 0.538059096600188
+    }
+  },
+  "port": {
+    "job": "344319",
+    "accuracy": [
+      {
+        "matched_unit": 696,
+        "tp": 6657,
+        "fp": 17,
+        "fn": 146,
+        "accuracy": 0.976099706744868
+      },
+      {
+        "matched_unit": 847,
+        "tp": 6672,
+        "fp": 22,
+        "fn": 131,
+        "accuracy": 0.9775824175824176
+      }
+    ],
+    "agreement": {
+      "pooled_f1": 0.7961146222713001,
+      "paired_f1": 0.7395327091217041,
+      "recovery": 0.26028921023359286,
+      "repeatability": 0.5591516921963788
+    }
+  },
+  "original_vs_port": [
+    {
+      "original_run": 1,
+      "port_run": 1,
+      "pooled_f1": 0.8643989886645997,
+      "paired_f1": 0.8022735714912415,
+      "recovery": 0.2854006586169045,
+      "repeatability": 0.6079494897761784
+    },
+    {
+      "original_run": 1,
+      "port_run": 2,
+      "pooled_f1": 0.7598542349888912,
+      "paired_f1": 0.6759381890296936,
+      "recovery": 0.2191780821917808,
+      "repeatability": 0.5100173554863681
+    },
+    {
+      "original_run": 2,
+      "port_run": 1,
+      "pooled_f1": 0.8029497034860388,
+      "paired_f1": 0.7328051924705505,
+      "recovery": 0.22826086956521738,
+      "repeatability": 0.545016365511515
+    },
+    {
+      "original_run": 2,
+      "port_run": 2,
+      "pooled_f1": 0.8262236318620105,
+      "paired_f1": 0.7756802439689636,
+      "recovery": 0.28700564971751413,
+      "repeatability": 0.5903190838469932
+    }
+  ]
+}

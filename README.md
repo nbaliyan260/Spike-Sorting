@@ -12,6 +12,8 @@ For example, SpyKING CIRCUS 1.1.0 and HerdingSpikes2 both repeated their outputs
 
 [Week 3](03-first-two-torchbci-ports/README.md) shows how SpyKING CIRCUS 2 and DARTsort were adapted for TorchBCI. It links the module code, stage checks and results from 16 port runs on C14 and C46.
 
+[Week 4](04-four-port-comparison/README.md) adds Lupin and Tridesclous2. It compares the four ports on C14 and C46 and links the run records, source versions and original-versus-port agreement scores.
+
 ## Reports and results
 
 | Benchmark | Report date |
@@ -19,6 +21,7 @@ For example, SpyKING CIRCUS 1.1.0 and HerdingSpikes2 both repeated their outputs
 | [Seven sorters on C14](01-seven-sorter-baseline/README.md) | 12 November 2026 |
 | [Twelve sorters on C14](02-twelve-sorter-benchmark/README.md) | 19 November 2026 |
 | [First two TorchBCI ports](03-first-two-torchbci-ports/README.md) | 26 November 2026 |
+| [Four ports on C14 and C46](04-four-port-comparison/README.md) | 2 December 2026 |
 
 ## Methods, code and data
 
