@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "run": 1,
+      "file": "reports/hpc_2026-11-10/results/c14-full_spyking_circus_v1_289589_run-1/recording.initial.params",
+      "sha256": "5fafc06192afc9517bc43dc28c4e3c135b2c74bcd873cff1903fd249ec6b7cd3",
+      "matched": true
+    },
+    {
+      "run": 1,
+      "file": "reports/hpc_2026-11-10/results/c14-full_spyking_circus_v1_289589_run-1/probe.prb",
+      "sha256": "75fc3073a153d90443e751387be00f54238d10577a8dcaac5450d1743dcd404a",
+      "matched": true
+    },
+    {
+      "run": 1,
+      "file": "reports/hpc_2026-11-10/results/c14-full_spyking_circus_v1_289589_run-1/recording/recording.result-merged.hdf5",
+      "sha256": "7b01e8d5d53295559296e292ea44c2eb9bc2cb8e392315285055ae85b32d5671",
+      "matched": true
+    },
+    {
+      "run": 2,
+      "file": "reports/hpc_2026-11-10/results/c14-full_spyking_circus_v1_289589_run-2/recording.initial.params",
+      "sha256": "263a268a77c09f546d60522f267437670b6a794e45be56525550a8c48d27225b",
+      "matched": true
+    },
+    {
+      "run": 2,
+      "file": "reports/hpc_2026-11-10/results/c14-full_spyking_circus_v1_289589_run-2/probe.prb",
+      "sha256": "75fc3073a153d90443e751387be00f54238d10577a8dcaac5450d1743dcd404a",
+      "matched": true
+    },
+    {
+      "run": 2,
+      "file": "reports/hpc_2026-11-10/results/c14-full_spyking_circus_v1_289589_run-2/recording/recording.result-merged.hdf5",
+      "sha256": "7b01e8d5d53295559296e292ea44c2eb9bc2cb8e392315285055ae85b32d5671",
+      "matched": true
+    }
+  ]
+}

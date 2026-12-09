@@ -1,0 +1,108 @@
+{
+  "algorithm": "Original SpyKING CIRCUS 1.1.0",
+  "dataset": "C14",
+  "window": "full",
+  "duration_seconds": 1080.0453666666667,
+  "scope": "Full 1080.045 s recording",
+  "accuracy_scope": "One paired neuron, best recovered cluster",
+  "job_id": "289589",
+  "node": "ws-l3-007",
+  "mpi_ranks": 4,
+  "seed_policy": "Upstream fixed stage and MPI-rank seeds, same rank count for both processes",
+  "runner_sha256": "fc14ee53c89fa0b3435ef87fc4007c1eab0eafd703e143efc9a1fcb535ef9e55",
+  "status": "completed",
+  "runs": [
+    {
+      "command": [
+        "/home/nazish.baliyan/frontier_lab/.venv-spyking-circus-v1/bin/python",
+        "/home/nazish.baliyan/frontier_lab/scripts/hpc_spyking_circus_v1.py",
+        "c14-full",
+        "--run-label",
+        "run-1",
+        "--memory-chunk-seconds",
+        "30.0"
+      ],
+      "exit_code": 0,
+      "result_dir": "/home/nazish.baliyan/frontier_lab/results/c14-full_spyking_circus_v1_289589_run-1",
+      "paired_accuracy": {
+        "matched_unit": 195,
+        "tp": 4579,
+        "fp": 391,
+        "fn": 849,
+        "accuracy": 0.7869049664890875,
+        "precision": 0.921327967806841,
+        "recall": 0.8435887988209285,
+        "f1": 0.8807462973648779,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 845116,
+        "total_sorted_units": 439
+      },
+      "process_seconds": 2974.9074393970077,
+      "memory_configuration": {
+        "memory_usage": 0.019985945109740628,
+        "default_memory_usage": 0.1,
+        "maximum_clustering_chunk_seconds": 30.0,
+        "maximum_clustering_chunk_samples": 900000,
+        "host_physical_memory_bytes": 269469368320,
+        "local_mpi_ranks": 4,
+        "reason": "Bound upstream buffers within the Slurm allocation after full-C14 default chunking exceeded 64 GiB",
+        "scope": "Memory configuration override; chunk boundaries can affect sampling and outputs. Scientific thresholds remain unchanged."
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "spike_times_sha256": "8a0c3b445351e783972ae4b317f1d581c4895ed14f0991127de9be1f31590ffe",
+      "spike_clusters_sha256": "caccfebc99cba8bb0ce339e71d7f27d3f45972a218d01ce2e9c7bbb1addbc708"
+    },
+    {
+      "command": [
+        "/home/nazish.baliyan/frontier_lab/.venv-spyking-circus-v1/bin/python",
+        "/home/nazish.baliyan/frontier_lab/scripts/hpc_spyking_circus_v1.py",
+        "c14-full",
+        "--run-label",
+        "run-2",
+        "--memory-chunk-seconds",
+        "30.0"
+      ],
+      "exit_code": 0,
+      "result_dir": "/home/nazish.baliyan/frontier_lab/results/c14-full_spyking_circus_v1_289589_run-2",
+      "paired_accuracy": {
+        "matched_unit": 195,
+        "tp": 4579,
+        "fp": 391,
+        "fn": 849,
+        "accuracy": 0.7869049664890875,
+        "precision": 0.921327967806841,
+        "recall": 0.8435887988209285,
+        "f1": 0.8807462973648779,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 845116,
+        "total_sorted_units": 439
+      },
+      "process_seconds": 2966.7354891400028,
+      "memory_configuration": {
+        "memory_usage": 0.019985945109740628,
+        "default_memory_usage": 0.1,
+        "maximum_clustering_chunk_seconds": 30.0,
+        "maximum_clustering_chunk_samples": 900000,
+        "host_physical_memory_bytes": 269469368320,
+        "local_mpi_ranks": 4,
+        "reason": "Bound upstream buffers within the Slurm allocation after full-C14 default chunking exceeded 64 GiB",
+        "scope": "Memory configuration override; chunk boundaries can affect sampling and outputs. Scientific thresholds remain unchanged."
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "spike_times_sha256": "8a0c3b445351e783972ae4b317f1d581c4895ed14f0991127de9be1f31590ffe",
+      "spike_clusters_sha256": "caccfebc99cba8bb0ce339e71d7f27d3f45972a218d01ce2e9c7bbb1addbc708"
+    }
+  ],
+  "requested_memory_chunk_seconds": 30.0,
+  "repeatability": {
+    "defined": true,
+    "reproducibility_score": 1.0,
+    "R_units": 1.0,
+    "R_F1": 1.0,
+    "R_spikes": 1.0,
+    "tolerance_samples": 1,
+    "good_unit_f1_strictly_greater_than": 0.95,
+    "exact_spike_times": true,
+    "exact_labels": true
+  }
+}

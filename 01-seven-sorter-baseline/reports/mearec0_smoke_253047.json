@@ -1,0 +1,47 @@
+{
+  "purpose": "Setup smoke test; not an official benchmark result",
+  "started_at_utc": "2026-10-29T08:01:55.311472+00:00",
+  "slurm_job_id": "253047",
+  "command": [
+    "/home/nazish.baliyan/frontier_lab/.venv/bin/python",
+    "-m",
+    "torchbci.kilosort4",
+    "run",
+    "--filename",
+    "/home/nazish.baliyan/frontier_lab/data/mearec0/mearec0_npx_raw.bin",
+    "--probe-path",
+    "/home/nazish.baliyan/frontier_lab/benchmarks/mearec0/probe_kilosort.json",
+    "--results-dir",
+    "/home/nazish.baliyan/frontier_lab/results/mearec0_setup_253047",
+    "--n-chan-bin",
+    "32",
+    "--fs",
+    "32000",
+    "--data-dtype",
+    "int16",
+    "--seed",
+    "42",
+    "--determinism-mode",
+    "relaxed-determinism",
+    "--device",
+    "cuda",
+    "--optimize-memory"
+  ],
+  "results_dir": "/home/nazish.baliyan/frontier_lab/results/mearec0_setup_253047",
+  "accuracy": null,
+  "repeatability": null,
+  "torchbci_commit": "29b5064359a545da66f695020233e3641dd87124",
+  "dataset_assumptions": {
+    "binary_format_evidence": "Byte size is consistent with int16; numeric inspection is plausible. Packing is a reader assumption to verify against the generator for final benchmarks.",
+    "probe_mapping_assumption": "Original coordinate array order corresponds to raw channel order. Sequential 0-based IDs 0..31; all 32 channels connected; single group."
+  },
+  "process_elapsed_seconds": 8.388310747919604,
+  "timing_scope": "Single CLI process wall time including imports, setup, pipeline, saving and export; diagnostic only",
+  "exit_code": 0,
+  "output_files_present": {
+    "/home/nazish.baliyan/frontier_lab/results/mearec0_setup_253047/spike_times.npy": true,
+    "/home/nazish.baliyan/frontier_lab/results/mearec0_setup_253047/spike_clusters.npy": true,
+    "/home/nazish.baliyan/frontier_lab/results/mearec0_setup_253047/ks4_cli_run.json": true
+  },
+  "passed": true
+}

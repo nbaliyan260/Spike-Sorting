@@ -1,0 +1,28 @@
+{
+  "algorithm": "Original SpyKING CIRCUS 1.1.0",
+  "dataset": "C14",
+  "window": "full",
+  "duration_seconds": 1080.0453666666667,
+  "scope": "Full 1080.045 s recording",
+  "accuracy_scope": "One paired neuron, best recovered cluster",
+  "job_id": "289507",
+  "node": "ws-l3-007",
+  "mpi_ranks": 4,
+  "seed_policy": "Upstream fixed stage and MPI-rank seeds, same rank count for both processes",
+  "runner_sha256": "3af5d0837d7b6e055a2ca4e9261e4678f4480e954b876f19d0126a240fa12139",
+  "status": "failed",
+  "runs": [
+    {
+      "command": [
+        "/home/nazish.baliyan/frontier_lab/.venv-spyking-circus-v1/bin/python",
+        "/home/nazish.baliyan/frontier_lab/scripts/hpc_spyking_circus_v1.py",
+        "c14-full",
+        "--run-label",
+        "run-1"
+      ],
+      "exit_code": 1,
+      "result_dir": "/home/nazish.baliyan/frontier_lab/results/c14-full_spyking_circus_v1_289507_run-1"
+    }
+  ],
+  "error": "RuntimeError: Circus reference run 1 failed"
+}

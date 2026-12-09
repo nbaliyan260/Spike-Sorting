@@ -1,0 +1,7 @@
+{
+  "environment_freeze_unchanged": true,
+  "raw_sha256": "18e74b14c77f77f2046931ccd9a083cbe1ce6c960f5c72f9f87c8bd63fd4abd5",
+  "probe_sha256": "1f094400f511790c9f96ba5f18b0e47f35d3d20dad19c0660c618095ffb82725",
+  "smoke_runner_sha256": "a526240b75700e0a04732a43bc45aaa33e5334cd9554757f20d0f91069839a40",
+  "torchbci_commit": "29b5064359a545da66f695020233e3641dd87124"
+}

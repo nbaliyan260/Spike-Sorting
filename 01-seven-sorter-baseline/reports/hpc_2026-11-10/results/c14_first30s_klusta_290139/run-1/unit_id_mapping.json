@@ -1,0 +1,82 @@
+{
+  "0": {
+    "group": 0,
+    "original_cluster": 2
+  },
+  "1": {
+    "group": 0,
+    "original_cluster": 3
+  },
+  "2": {
+    "group": 0,
+    "original_cluster": 4
+  },
+  "3": {
+    "group": 0,
+    "original_cluster": 5
+  },
+  "4": {
+    "group": 0,
+    "original_cluster": 6
+  },
+  "5": {
+    "group": 1,
+    "original_cluster": 2
+  },
+  "6": {
+    "group": 1,
+    "original_cluster": 3
+  },
+  "7": {
+    "group": 1,
+    "original_cluster": 4
+  },
+  "8": {
+    "group": 1,
+    "original_cluster": 5
+  },
+  "9": {
+    "group": 1,
+    "original_cluster": 6
+  },
+  "10": {
+    "group": 1,
+    "original_cluster": 7
+  },
+  "11": {
+    "group": 2,
+    "original_cluster": 2
+  },
+  "12": {
+    "group": 2,
+    "original_cluster": 3
+  },
+  "13": {
+    "group": 2,
+    "original_cluster": 4
+  },
+  "14": {
+    "group": 2,
+    "original_cluster": 5
+  },
+  "15": {
+    "group": 2,
+    "original_cluster": 6
+  },
+  "16": {
+    "group": 2,
+    "original_cluster": 7
+  },
+  "17": {
+    "group": 2,
+    "original_cluster": 8
+  },
+  "18": {
+    "group": 3,
+    "original_cluster": 2
+  },
+  "19": {
+    "group": 5,
+    "original_cluster": 2
+  }
+}

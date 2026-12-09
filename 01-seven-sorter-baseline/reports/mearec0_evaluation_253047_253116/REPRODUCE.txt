@@ -1,0 +1,23 @@
+Reproduce scoring from the preserved outputs; no new GPU run is required.
+Use a new output directory name, because the evaluator refuses to overwrite one.
+
+LOCAL
+
+cd /Users/nazishbaliyan/Desktop/frontier_lab
+/opt/anaconda3/bin/python3.13 scripts/evaluate_spike_sorting.py --config benchmarks/mearec0/dataset.json --run-a results/mearec0_setup_253047 --run-b results/mearec0_setup_253116 --run-report-a reports/mearec0_smoke_253047.json --run-report-b reports/mearec0_smoke_253116.json --accuracy-ms 1.0 --repeatability-samples 1 --out-dir reports/mearec0_rescore_NEW_NAME
+
+UNIVERSITY
+
+ssh MBZUAI-Lab
+cd /home/nazish.baliyan/frontier_lab
+.venv/bin/python scripts/evaluate_spike_sorting.py --config benchmarks/mearec0/dataset.json --run-a results/mearec0_setup_253047 --run-b results/mearec0_setup_253116 --run-report-a reports/mearec0_smoke_253047.json --run-report-b reports/mearec0_smoke_253116.json --accuracy-ms 1.0 --repeatability-samples 1 --out-dir reports/mearec0_rescore_NEW_NAME
+
+SCIENTIFIC MATCHING CHECKS (LOCAL)
+
+/opt/anaconda3/bin/python3.13 -m unittest discover -s tests -p test_spike_evaluation.py -v
+
+The original sorting commands are in each mearec0_smoke_JOBID.json report.
+Accuracy uses all seven ground-truth units and all sorted outputs; 1 ms is
+provisional. Repeatability follows the 0.4/0.4/0.2 reference weighting with a
+one-sample tolerance and F1 > 0.95 threshold. Raw dataset-format assumptions
+remain explicit. This is an initial baseline, not the 30-run timing study.

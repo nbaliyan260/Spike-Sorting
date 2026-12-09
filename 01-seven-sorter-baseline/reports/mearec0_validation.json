@@ -1,0 +1,63 @@
+{
+  "checked_at_utc": "2026-10-28T12:24:33.455028+00:00",
+  "source_directory": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0",
+  "checks": {
+    "raw_byte_count_matches": true,
+    "coordinate_count_matches": true,
+    "coordinates_finite": true,
+    "unique_electrode_positions": true,
+    "seven_unit_files": true,
+    "ground_truth_integer_sample_indices": true,
+    "ground_truth_sorted": true,
+    "ground_truth_in_bounds": true,
+    "no_duplicate_times_within_each_unit": true,
+    "combined_file_matches_individual_units": true
+  },
+  "file_structure_and_ground_truth_consistent": true,
+  "recording_shape_channels_by_samples": [
+    32,
+    960000
+  ],
+  "sampling_frequency_hz": 32000,
+  "duration_seconds": 30.0,
+  "raw_bytes": 61440000,
+  "neuron_count": 7,
+  "total_ground_truth_spikes": 1425,
+  "ground_truth_spikes_per_unit": {
+    "0": 141,
+    "1": 102,
+    "2": 167,
+    "3": 161,
+    "4": 142,
+    "5": 377,
+    "6": 335
+  },
+  "original_layout_keys": [
+    "xcoords",
+    "ycoords"
+  ],
+  "original_layout_direct_kilosort_compatibility": false,
+  "original_layout_missing_fields": [
+    "chanMap",
+    "connected"
+  ],
+  "prepared_probe_file": "/Users/nazishbaliyan/Desktop/frontier_lab/benchmarks/mearec0/probe_kilosort.json",
+  "prepared_metadata_file": "/Users/nazishbaliyan/Desktop/frontier_lab/benchmarks/mearec0/dataset.json",
+  "original_files_modified": false,
+  "source_file_sha256": {
+    "mearec0_all_spikes.npy": "f16c0d2e7540d0d9e5bccdb7d20d7b622449bd23c6b79e496d0c3e2365b468b0",
+    "mearec0_layout.mat": "9a38bebcbff5cd7ade5dd8efe8150ba3ba0e2ded9282c75d96f7c4a7432b52f2",
+    "mearec0_npx_raw.bin": "18e74b14c77f77f2046931ccd9a083cbe1ce6c960f5c72f9f87c8bd63fd4abd5",
+    "mearec0_unit_0.npy": "8431f401210536f810c2e498e78a7973a4bf0c9fa1b8bc179c5988ea32cc3ae6",
+    "mearec0_unit_1.npy": "c5a2f1956639f30724b051a0e459458f4724df528d354a077cd6251f89e3501f",
+    "mearec0_unit_2.npy": "8086e5b27309dfca50fb3299e4741e7b8d1952dfab39663393a92d03250ac1e7",
+    "mearec0_unit_3.npy": "975289ca59d382b1ac3294884538bd29d005249500855cea20af7ec5464ea8e5",
+    "mearec0_unit_4.npy": "afe07f629b8c29dd7ae778a85dfdb735eb52dfbe006c010427240f70a29f66de",
+    "mearec0_unit_5.npy": "8e9f6a5a801318f2f287202b5cb30de390b8bb19487bd885b9f062afcbcc3e9c",
+    "mearec0_unit_6.npy": "a4b3c5e15563c324ccad50e2d124f30a741cde64055b8b74df6a9766eb1c8193"
+  },
+  "binary_encoding_and_channel_order": "Plausible working assumptions; not independently encoded in original layout file.",
+  "sorting_executed": false,
+  "probe_loader_verified": false,
+  "probe_loader_error": "ModuleNotFoundError: No module named 'faiss'"
+}

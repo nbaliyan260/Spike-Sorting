@@ -1,0 +1,6 @@
+{
+  "C14": "Both copies match the remote file hashes; arrays identical, scores reproduced from archived outputs; independent interval matcher agrees on 86 true positives.",
+  "C14_dtype_note": "The diagnostic command supplied <i2 and the CLI warned about the alias. It is the same little-endian int16 representation; future runner passes int16 after checking dtype equality.",
+  "SpyKING_CIRCUS_MEArec0": "Verified final HDF5 hash, matched extracted arrays to HDF5 unit spike trains, reproduced metrics, and upstream report confirms unchanged input.",
+  "SpyKING_CIRCUS_C14": "Final HDF5 hash and extracted spike arrays matched; local paired-neuron metrics reproduced. Same C14 byte range and 1 ms window as the Kilosort4 pair; raw checksum unchanged."
+}

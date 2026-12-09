@@ -1,0 +1,173 @@
+{
+  "status": "completed_four_full_pairs_independently_verified",
+  "date": "2026-11-10",
+  "requested_dataset": "C14",
+  "baseline_sorters": [
+    "TorchBCI Kilosort4",
+    "Original SpyKING CIRCUS 1.1.0"
+  ],
+  "selected_additional_sorter": "HerdingSpikes2 Lightning 0.4.6",
+  "excluded_new_implementations": [
+    "MountainSort",
+    "Combinato",
+    "Kilosort3"
+  ],
+  "hpc_root": "/home/nazish.baliyan/frontier_lab",
+  "environment": ".venv-herdingspikes",
+  "installation_job": "289476",
+  "installation_status": "passed",
+  "short_run_jobs": [
+    {
+      "job": "289482",
+      "status": "failed_before_sorting",
+      "reason": "duplicate verbose keyword; corrected in benchmark adapter"
+    },
+    {
+      "job": "289494",
+      "status": "failed_before_sorting",
+      "reason": "SpikeInterface set_probe mutates in place and returns None; corrected in benchmark adapter"
+    },
+    {
+      "job": "289498",
+      "status": "submitted_after_input_preflight"
+    },
+    {
+      "job": "289498",
+      "status": "failed_before_detection",
+      "reason": "HS2 reads legacy location property absent in SI 0.105.4; adapter now mirrors the validated probe coordinates into that property"
+    },
+    {
+      "job": "289502",
+      "status": "failed_before_detection",
+      "reason": "Standard SI wrapper omits the legacy location property during its own serialization; switched adapter to the same unmodified upstream stages with the validated live recording"
+    },
+    {
+      "job": "289508",
+      "status": "completed",
+      "accuracy_each_run": 0.24166666666666667,
+      "repeatability": 1.0,
+      "exact_outputs": true
+    }
+  ],
+  "full_recording_status": "downloaded_and_validated",
+  "new_native_torchbci_port": false,
+  "runner": "scripts/hpc_herdingspikes_c14.py",
+  "circus_pair_runner": "scripts/hpc_c14_circus_pair.py",
+  "downloader": "scripts/download_c14_full.py",
+  "input_validation": {
+    "raw_channel_order": "checked against direct binary samples",
+    "probe_coordinate_order": "checked",
+    "legacy_location_serialization_roundtrip": "passed",
+    "connected_channels": 374,
+    "first30s_frames": 900000,
+    "first30s_reference_spikes": 103
+  },
+  "full_recording_download_report": "reports/c14-full-download-20261110T120025Z.json",
+  "full_run_jobs": [
+    {
+      "algorithm": "TorchBCI Kilosort4",
+      "job": "289506",
+      "status": "completed",
+      "accuracy_each_run": 0.7108244727209343,
+      "repeatability": 1.0,
+      "exact_outputs": true,
+      "verification": "reports/kilosort4_c14_full_verification.json"
+    },
+    {
+      "algorithm": "Original SpyKING CIRCUS 1.1.0",
+      "job": "289507",
+      "status": "failed",
+      "reason": "Slurm confirmed OOM kill during first-run clustering; no score exists for this job"
+    },
+    {
+      "algorithm": "HerdingSpikes2 Lightning 0.4.6",
+      "job": "289512",
+      "status": "completed",
+      "accuracy_each_run": 0.045702840495265844,
+      "repeatability": 1.0,
+      "exact_outputs": true,
+      "verification": "reports/herdingspikes_c14_full_independent.json"
+    },
+    {
+      "algorithm": "Original SpyKING CIRCUS 1.1.0, bounded-memory configuration",
+      "job": "289589",
+      "status": "completed",
+      "replaces_failed_job": "289507",
+      "maximum_chunk_seconds": 30,
+      "first_run_accuracy": 0.7869049664890875,
+      "first_run_process_seconds": 2974.9074393970077,
+      "verification": "reports/circus_c14_full_verification.json",
+      "completed_runs": 2,
+      "accuracy_each_run": 0.7869049664890875,
+      "process_seconds": [
+        2974.9074393970077,
+        2966.7354891400028
+      ],
+      "repeatability": 1.0,
+      "exact_outputs": true
+    },
+    {
+      "algorithm": "Klusta 3.0.16 / KlustaKwik2 0.2.7",
+      "job": "290141",
+      "status": "completed_and_verified",
+      "completed_runs": 2,
+      "accuracy_per_run": [
+        0.41114887831407204,
+        0.41114887831407204
+      ],
+      "repeatability": 1.0,
+      "exact_outputs": true,
+      "verification": "reports/klusta_c14_full_290141_independent.json",
+      "artifact_verification": "reports/klusta_c14_full_290141_artifact_verification.json"
+    }
+  ],
+  "source_archive_sha256": "b7a539d7efd60f02fd696a8d8582b5d44fccc5eb62b133ced119f0adcdb32374",
+  "runner_sha256": "98a00ecc86874306591261936b71aaa6fc88b58b1ee7fdf3f7f8d1f7521df943",
+  "hpc_job_constraints_observed": [
+    "At most two of our submitted jobs run at a time under the current QOS",
+    "Circus with 64G request waits while Kilosort4 holds its 64G request; no quota increase requested"
+  ],
+  "observed_circus_memory_snapshot": {
+    "job_id": "289507",
+    "elapsed": "3:06",
+    "source": "sstat .batch MaxRSS",
+    "max_rss_kib_at_snapshot": 43317776,
+    "note": "Live snapshot; not a final peak-memory measurement."
+  },
+  "algorithm_choice_confirmation": "User replied on 10 November to choose whichever suitable algorithm has the required resources; HerdingSpikes2 retained. No pending IronClust question.",
+  "circus_memory_check": {
+    "job_id": "289507",
+    "observed_at_utc": "2026-11-10T13:01",
+    "allocation_bytes": 68719476736,
+    "job_charged_memory_peak_bytes": 68719476736,
+    "current_charged_memory_bytes": 3345952768,
+    "current_anonymous_bytes": 636608512,
+    "current_file_cache_bytes": 2583048192,
+    "oom_events": 0,
+    "oom_kills": 0,
+    "source": "Read-only cgroup snapshot in overlapping one-CPU srun step within the existing allocation",
+    "interpretation": "Historical snapshot before the eventual OOM kill in job 289507. At that snapshot the counters were zero; the later Slurm failure establishes OOM. Charged memory includes file cache and is not process peak RSS."
+  },
+  "circus_memory_retry": {
+    "upstream_source_modified": false,
+    "setting": "data.memory_usage",
+    "target_maximum_chunk_seconds": 30,
+    "reason": "Original sizing uses physical host RAM rather than the Slurm memory allocation",
+    "effect": "Compute-memory override may change chunk boundaries and sampled spikes; record it in both repetitions",
+    "original_scientific_thresholds_changed": false,
+    "previous_run_artifacts_preserved": true,
+    "actual_memory_usage_fraction": 0.019985945109740628,
+    "actual_host_memory_bytes": 269469368320,
+    "chunk_size_confirmed_in_upstream_log_seconds": 30,
+    "initial_parameter_snapshots": "recording.initial.params reconstructed from pinned defaults and verified against the original pre-run SHA256; upstream mutates recording.params status flags",
+    "status": "completed_both_runs_and_independently_verified"
+  },
+  "updated_at_utc": "2026-11-11T16:24:06.770167+00:00",
+  "verifier_portability_job": {
+    "job_id": "289777",
+    "status": "passed",
+    "algorithm_runs_added": 0,
+    "report": "reports/c14-verifier-portability-job.json"
+  },
+  "comparison": "reports/c14_full_comparison.json"
+}

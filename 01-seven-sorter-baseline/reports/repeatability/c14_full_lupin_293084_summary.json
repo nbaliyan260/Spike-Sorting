@@ -1,0 +1,35 @@
+{
+  "algorithm": "Lupin",
+  "window": "full",
+  "job_id": "293084",
+  "node": "ws-l1-001",
+  "seed": 42,
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+  "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+  "status": "completed_and_independently_verified",
+  "result": "results/c14_full_lupin_293084",
+  "accuracy": [
+    0.6876944348427239,
+    0.7449342339139708
+  ],
+  "process_seconds": [
+    1424.8184376369754,
+    1405.7518540400197
+  ],
+  "repeatability": {
+    "R_units": 0.3292817679558011,
+    "R_F1": 0.7882624268531799,
+    "R_spikes": 0.8677341136691465,
+    "reproducibility_score": 0.6205645006574219,
+    "verified": true,
+    "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+    "identical_parameters": true,
+    "identical_input_mapping": true,
+    "tolerance_samples": 1
+  },
+  "exact_spike_times": false,
+  "exact_labels": false,
+  "original_baseline_preserved": true,
+  "locally_verified": true
+}

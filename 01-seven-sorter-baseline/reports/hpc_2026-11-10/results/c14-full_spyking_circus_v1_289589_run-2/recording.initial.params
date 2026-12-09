@@ -1,0 +1,118 @@
+[data]
+file_format = raw_binary
+stream_mode = None
+mapping = /home/nazish.baliyan/frontier_lab/results/c14-full_spyking_circus_v1_289589_run-2/probe.prb
+suffix = 
+overwrite = False
+parallel_hdf5 = False
+output_dir = 
+sampling_rate = 30000
+nb_channels = 384
+data_dtype = <i2
+data_offset = 0
+dtype_offset = 0
+memory_usage = 0.019985945109740628
+
+[detection]
+radius = auto
+n_t = 3
+spike_thresh = 6
+peaks = negative
+dead_channels = 
+weird_thresh = 
+
+[filtering]
+cut_off = 300, auto
+filter = True
+remove_median = False
+common_ground = 
+sat_value = 
+
+[triggers]
+trig_file = 
+trig_windows = 
+trig_unit = ms
+clean_artefact = False
+dead_file = 
+dead_unit = ms
+ignore_times = False
+make_plots = 
+
+[whitening]
+spatial = True
+max_elts = 1000
+nb_elts = 0.8
+output_dim = 5
+
+[clustering]
+extraction = median-raw
+sub_dim = 10
+max_elts = 10000
+nb_elts = 0.8
+nb_repeats = 3
+smart_search = True
+merging_method = nd-bhatta
+merging_param = default
+sensitivity = 3
+cc_merge = 0.95
+dispersion = (5, 5)
+fine_amplitude = True
+make_plots = 
+
+[fitting]
+amp_limits = (0.3, 5)
+amp_auto = True
+collect_all = False
+ratio_thresh = 0.9
+mse_error = False
+
+[merging]
+erase_all = True
+cc_overlap = 0.75
+cc_bin = 2
+default_lag = 5
+auto_mode = 0.75
+remove_noise = True
+noise_limit = 0.75
+sparsity_limit = 0
+time_rpv = 5
+rpv_threshold = 0.02
+merge_drifts = True
+drift_limit = 1
+clean_merging = False
+
+[converting]
+erase_all = True
+export_pcs = prompt
+export_all = False
+sparse_export = True
+prelabelling = False
+rpv_threshold = 0.05
+
+[validating]
+nearest_elec = auto
+max_iter = 200
+learning_rate = 1.0e-3
+roc_sampling = 10
+test_size = 0.3
+radius_factor = 0.5
+juxta_dtype = uint16
+juxta_thresh = 6
+juxta_valley = False
+juxta_spikes = 
+filter = True
+make_plots = png
+
+[extracting]
+safety_time = 1
+max_elts = 1000
+output_dim = 5
+cc_merge = 0.975
+noise_thr = 0.8
+
+[noedits]
+filter_done = False
+artefacts_done = False
+median_done = False
+ground_done = False
+

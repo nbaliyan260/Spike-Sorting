@@ -1,0 +1,16 @@
+{
+  "job_id": "289868",
+  "date": "2026-11-10",
+  "phase": "First run, spike detection approximately 70-73 percent",
+  "node": "ws-l3-007",
+  "allocation_bytes": 34359738368,
+  "charged_memory_bytes": 34296946688,
+  "charged_peak_bytes": 34359705600,
+  "anonymous_bytes": 354791424,
+  "file_cache_bytes": 33892454400,
+  "kernel_bytes": 47730688,
+  "oom_events": 0,
+  "oom_kills": 0,
+  "source": "Read-only cgroup inspection in an overlapping one-CPU step of the existing job",
+  "interpretation": "Historical live snapshot. Charged memory is dominated by file cache; not a sorter peak-memory measurement and not proof that later stages cannot run out of memory."
+}

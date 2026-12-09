@@ -1,0 +1,50 @@
+{
+  "all_passed": true,
+  "dataset": "C14 full 1080.0453667 s",
+  "job_id": "289512",
+  "accuracy_method": "Independent sparse maximum bipartite matching for every unit with inclusive 30-sample tolerance",
+  "runs": [
+    {
+      "label": 79,
+      "tp": 251,
+      "fp": 64,
+      "fn": 5177,
+      "accuracy": 0.045702840495265844,
+      "spikes_per_time_decile": [
+        17245,
+        18000,
+        16899,
+        19375,
+        17797,
+        16016,
+        15746,
+        16546,
+        15831,
+        15929
+      ]
+    },
+    {
+      "label": 79,
+      "tp": 251,
+      "fp": 64,
+      "fn": 5177,
+      "accuracy": 0.045702840495265844,
+      "spikes_per_time_decile": [
+        17245,
+        18000,
+        16899,
+        19375,
+        17797,
+        16016,
+        15746,
+        16546,
+        15831,
+        15929
+      ]
+    }
+  ],
+  "exact_outputs": true,
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "interpretation": "Low paired-neuron accuracy is reproduced; no tuning or ground-truth-based cluster merging performed. Only one neuron is labelled.",
+  "upstream_logging_note": "Progress percent becomes negative beyond about 21.5 million frames due to compiled integer arithmetic in 100 * chunk_start; sample bounds and output coverage across all ten time bins were verified separately."
+}

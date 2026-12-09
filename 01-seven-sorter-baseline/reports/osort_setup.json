@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-10",
+  "requested_sorter": "OSort",
+  "version": "4.1 (upstream README 4.10, May 2018)",
+  "status": "blocked_matlab_license",
+  "source": {
+    "url": "https://www.urut.ch/downloads/osort/osort-v4.1-code.zip",
+    "archive_sha256": "789f0a74b36fc5bd7f76e526f90075585ac2bdcb842eba29562ff6c70f49a922",
+    "version": "4.1"
+  },
+  "source_directory": "repos/upstream/osort-v4.1/osort-v4-rel",
+  "hpc_module": "matlab2020b",
+  "required_toolboxes": [
+    "Statistics and Machine Learning",
+    "Signal Processing"
+  ],
+  "wavelet_toolbox": "Only required if wavelet detection is selected; proposed energy detection does not use it",
+  "checks": [
+    {
+      "job": "289809",
+      "status": "failed_launcher",
+      "reason": "sbatch --wrap uses sh without module function; corrected to bash login launcher"
+    },
+    {
+      "job": "289815",
+      "node": "ws-l1-001",
+      "status": "failed",
+      "reason": "MATLAB licence checkout -97,121 before any MATLAB script executed"
+    },
+    {
+      "job": "289818",
+      "node": "ws-l3-007",
+      "status": "failed",
+      "reason": "Same MATLAB licence checkout -97,121"
+    }
+  ],
+  "toolbox_execution_verified": false,
+  "sorting_executed": false,
+  "accuracy": null,
+  "repeatability": null,
+  "diagnostic_script": "scripts/hpc_osort_c14_diagnostic.m",
+  "diagnostic_status": "Prepared, not executed or MATLAB-validated; one connected channel, first 30 seconds only",
+  "planned_protocol": {
+    "input": "Existing verified C14 at 30000 Hz",
+    "channel_scope": "First validate one connected channel, then run per-channel OSort on all 374 connected channels, keeping channel and cluster identities; do not present independent channels as jointly sorted dense-probe units",
+    "time_conversion": "MAT format sample i timestamp is i/fs + offset; use offset -1e6/fs microseconds so first sample is zero. Validate with known sample indices before scoring.",
+    "amplitude_units": "Diagnostic retains original ADC counts; confirm/calibrate input units before formal scoring, do not invent a microvolt conversion",
+    "parameters": "Starting point is official Blackrock example: energy detection, kernel18, threshold5, negative alignment, minimum50 spikes; MAT format5 and disabled figures for headless execution",
+    "accuracy_tolerance_samples": 30,
+    "accuracy_tolerance_ms": 1,
+    "ground_truth_usage": "No channel selection or tuning using ground-truth scores",
+    "formal_benchmark": "Only after diagnostic and timing/unit conversion checks, two independent full C14 processes with recorded parameters and independent scoring"
+  },
+  "next_action": "Rerun the MATLAB and toolbox preflight once the cluster licence is available.",
+  "no_native_torchbci_port_claimed": true
+}

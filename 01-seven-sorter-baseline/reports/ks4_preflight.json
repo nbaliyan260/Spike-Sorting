@@ -1,0 +1,89 @@
+{
+  "checked_at_utc": "2026-10-27T12:12:24.362337+00:00",
+  "python": "3.13.5",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "torchbci_root": "/Users/nazishbaliyan/Desktop/frontier_lab/repos/lab/torchbci",
+  "torchbci_commit": "29b5064359a545da66f695020233e3641dd87124",
+  "modules": {
+    "torch": true,
+    "numpy": true,
+    "scipy": true,
+    "isosplit6": false,
+    "cupy": false,
+    "faiss": false,
+    "numba": true,
+    "sklearn": true,
+    "psutil": true
+  },
+  "cuda": {
+    "torch_version": "2.11.0",
+    "available": false,
+    "cuda_version": null,
+    "device_count": 0,
+    "devices": []
+  },
+  "datasets": {
+    "C14": {
+      "missing": [
+        "raw_file not supplied",
+        "ground_truth_file not supplied",
+        "probe_file not supplied",
+        "sampling_frequency_hz not supplied",
+        "n_channels not supplied",
+        "dtype not supplied"
+      ],
+      "inputs_present": false
+    },
+    "C27": {
+      "missing": [
+        "raw_file not supplied",
+        "ground_truth_file not supplied",
+        "probe_file not supplied",
+        "sampling_frequency_hz not supplied",
+        "n_channels not supplied",
+        "dtype not supplied"
+      ],
+      "inputs_present": false
+    },
+    "C46": {
+      "missing": [
+        "raw_file not supplied",
+        "ground_truth_file not supplied",
+        "probe_file not supplied",
+        "sampling_frequency_hz not supplied",
+        "n_channels not supplied",
+        "dtype not supplied"
+      ],
+      "inputs_present": false
+    }
+  },
+  "ready_for_baseline": false,
+  "blockers": [
+    "Missing runtime dependency: isosplit6",
+    "Missing runtime dependency: cupy",
+    "Missing runtime dependency: faiss",
+    "No CUDA device accessible to this Python process",
+    "C14: raw_file not supplied",
+    "C14: ground_truth_file not supplied",
+    "C14: probe_file not supplied",
+    "C14: sampling_frequency_hz not supplied",
+    "C14: n_channels not supplied",
+    "C14: dtype not supplied",
+    "C27: raw_file not supplied",
+    "C27: ground_truth_file not supplied",
+    "C27: probe_file not supplied",
+    "C27: sampling_frequency_hz not supplied",
+    "C27: n_channels not supplied",
+    "C27: dtype not supplied",
+    "C46: raw_file not supplied",
+    "C46: ground_truth_file not supplied",
+    "C46: probe_file not supplied",
+    "C46: sampling_frequency_hz not supplied",
+    "C46: n_channels not supplied",
+    "C46: dtype not supplied",
+    "Scoring decision required: accuracy_evaluator",
+    "Scoring decision required: accuracy_tolerance_samples",
+    "Scoring decision required: ground_truth_time_units"
+  ],
+  "benchmark_executed": false
+}

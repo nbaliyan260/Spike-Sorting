@@ -1,0 +1,67 @@
+{
+  "unit_tests_passed": 7,
+  "unit_test_command": "/opt/anaconda3/bin/python3.13 -m unittest discover -s tests -p test_spike_evaluation.py -v",
+  "independent_dynamic_programming_matching_cases_passed": 2450,
+  "test_file_sha256": "4c5ce44c79c1df660f88cb7669e6273223aff33d8e8b88d7e933373c3f17ec31",
+  "evaluator_sha256_matches_record": true,
+  "reference_repeatability_extracted_without_running_placeholder_loops": true,
+  "reference_repeatability_result": {
+    "reproducibility_score": 1.0,
+    "R_units": 1.0,
+    "R_F1": 1.0,
+    "R_spikes": 1.0
+  },
+  "reference_repeatability_component_checks": {
+    "reproducibility_score": true,
+    "R_units": true,
+    "R_F1": true,
+    "R_spikes": true
+  },
+  "legacy_accuracy_rows_differ_on_actual_data": [],
+  "legacy_matching_edge_case": {
+    "ground_truth": [
+      100,
+      102
+    ],
+    "sorted_spikes": [
+      101
+    ],
+    "tolerance": 1,
+    "legacy_matches": 2,
+    "validated_one_to_one_matches": 1
+  },
+  "unit_merge_diagnostic": {
+    "gt_unit_id": "0",
+    "gt_spike_count": 141,
+    "candidate_sorted_unit_id": 4,
+    "matches_within_1_ms": 141,
+    "candidate_sorted_unit_spikes": 518,
+    "other_gt_unit_id": "5",
+    "other_gt_matches": 377,
+    "interpretation": "Consistent with two GT neurons merged into sorted unit 4; no distinct unit was assigned to GT0."
+  },
+  "local_and_university_evaluation_identical": true,
+  "local_scoring_environment": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "host": "Nazishs-MacBook-Pro.local",
+    "device": "CPU; archived outputs from GPU sorting"
+  },
+  "execution_controls": {
+    "same_physical_node": true,
+    "original_job": "253047",
+    "repeat_job": "253116",
+    "node": "ws-l1-002",
+    "gpu": "NVIDIA RTX 5000 Ada Generation",
+    "environment_freeze_unchanged": true,
+    "same_input_and_probe": true,
+    "same_argv_except_output_directory": true,
+    "code_commit": "29b5064359a545da66f695020233e3641dd87124",
+    "additional_repeat_job": "253103",
+    "additional_repeat_node": "ws-l1-001",
+    "additional_repeat_node_evidence": "Observed from scontrol output during this evaluation; live job entry later expired",
+    "additional_repeat_final_arrays_identical": true,
+    "environment_check_report": "reports/evaluation_environment_check.json"
+  }
+}

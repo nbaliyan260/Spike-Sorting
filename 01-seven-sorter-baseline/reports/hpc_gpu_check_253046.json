@@ -1,0 +1,51 @@
+{
+  "checked_at_utc": "2026-10-29T08:01:10.538470+00:00",
+  "host": "ws-l1-002",
+  "python": "3.10.19 (main, Oct 21 2025, 16:43:05) [GCC 11.2.0]",
+  "python_executable": "/home/nazish.baliyan/frontier_lab/.venv/bin/python",
+  "slurm_job_id": "253046",
+  "sorter_executed": false,
+  "checks": {
+    "pipeline_import": true,
+    "cuda_available": true,
+    "torch_cuda_computation": true,
+    "cupy_cuda_computation": true,
+    "raw_bytes_match": true,
+    "probe_has_32_channels": true,
+    "probe_channel_order": true,
+    "seven_ground_truth_units": true,
+    "ground_truth_sorted_in_bounds": true,
+    "ground_truth_union": true
+  },
+  "imports": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.2.6",
+    "scipy": "1.13.1",
+    "cupy": "14.2.0",
+    "faiss": "1.15.1",
+    "isosplit6": "imported",
+    "numba": "0.68.1",
+    "sklearn": "1.7.2",
+    "psutil": "7.2.2"
+  },
+  "faiss_gpu_count": 0,
+  "torch_cuda_runtime": "12.4",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "gpu_memory_bytes": 33781252096,
+  "raw_sha256": "18e74b14c77f77f2046931ccd9a083cbe1ce6c960f5c72f9f87c8bd63fd4abd5",
+  "ground_truth_counts": [
+    141,
+    102,
+    167,
+    161,
+    142,
+    377,
+    335
+  ],
+  "torchbci_commit": "29b5064359a545da66f695020233e3641dd87124",
+  "dataset_assumptions": {
+    "binary_format_evidence": "Byte size is consistent with int16; numeric inspection is plausible. Packing is a reader assumption to verify against the generator for final benchmarks.",
+    "probe_mapping_assumption": "Original coordinate array order corresponds to raw channel order. Sequential 0-based IDs 0..31; all 32 channels connected; single group."
+  },
+  "passed": true
+}

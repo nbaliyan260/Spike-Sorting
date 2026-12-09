@@ -1,0 +1,76 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "/opt/anaconda3/bin/python3",
+  "benchmark_file": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_first30s_spykingcircus2_serial_293000/benchmark.json",
+  "benchmark_sha256": "38a6ce98b97329c39436905d734f3ad275298a2e45c33edc394897d445c480eb",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "first30s",
+  "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "ground_truth_spikes": 103,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_first30s_spykingcircus2_serial_293000/run-1",
+      "independent_score": {
+        "matched_unit": 94,
+        "tp": 94,
+        "fp": 143,
+        "fn": 9,
+        "accuracy": 0.3821138211382114
+      },
+      "sorted_spikes": 26992,
+      "sorted_units": 176,
+      "sample_range": [
+        19,
+        899991
+      ],
+      "spikes_per_time_decile": [
+        2207,
+        2438,
+        3172,
+        2683,
+        3113,
+        2569,
+        2937,
+        2166,
+        2960,
+        2747
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_first30s_spykingcircus2_serial_293000/run-2",
+      "independent_score": {
+        "matched_unit": 96,
+        "tp": 88,
+        "fp": 148,
+        "fn": 15,
+        "accuracy": 0.350597609561753
+      },
+      "sorted_spikes": 28152,
+      "sorted_units": 175,
+      "sample_range": [
+        19,
+        899991
+      ],
+      "spikes_per_time_decile": [
+        2406,
+        2402,
+        3242,
+        2800,
+        3117,
+        2836,
+        3170,
+        2210,
+        3026,
+        2943
+      ]
+    }
+  ],
+  "exact_spike_times": false,
+  "exact_labels": false
+}

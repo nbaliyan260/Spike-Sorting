@@ -1,0 +1,76 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "/Library/Developer/CommandLineTools/usr/bin/python3",
+  "benchmark_file": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_spykingcircus2_292575/benchmark.json",
+  "benchmark_sha256": "4bc915d6ee6fd1f6f30abaef17c39aea806592bb23efaebb6e914f378d09a1ed",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "full",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "ground_truth_spikes": 5428,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_spykingcircus2_292575/run-1",
+      "independent_score": {
+        "matched_unit": 54,
+        "tp": 4591,
+        "fp": 3896,
+        "fn": 837,
+        "accuracy": 0.4923852423852424
+      },
+      "sorted_spikes": 848930,
+      "sorted_units": 286,
+      "sample_range": [
+        19,
+        32401353
+      ],
+      "spikes_per_time_decile": [
+        84384,
+        85211,
+        83901,
+        90577,
+        83947,
+        83456,
+        82568,
+        86555,
+        83792,
+        84539
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_spykingcircus2_292575/run-2",
+      "independent_score": {
+        "matched_unit": 39,
+        "tp": 4668,
+        "fp": 5016,
+        "fn": 760,
+        "accuracy": 0.44695518958253544
+      },
+      "sorted_spikes": 830244,
+      "sorted_units": 275,
+      "sample_range": [
+        8,
+        32401353
+      ],
+      "spikes_per_time_decile": [
+        82400,
+        83378,
+        82294,
+        88553,
+        83292,
+        81726,
+        81092,
+        83724,
+        81194,
+        82591
+      ]
+    }
+  ],
+  "exact_spike_times": false,
+  "exact_labels": false
+}

@@ -1,0 +1,14 @@
+{
+  "job_id": "289589",
+  "status": "completed",
+  "replaces_failed_job": "289507",
+  "dataset": "full C14",
+  "max_chunk_seconds": 30,
+  "memory_gib": 64,
+  "mpi_ranks": 4,
+  "upstream_source_modified": false,
+  "note": "Supported memory_usage setting bounds buffers; both runs use the same explicit memory configuration.",
+  "accuracy_each_run": 0.7869049664890875,
+  "repeatability": 1.0,
+  "exact_outputs": true
+}

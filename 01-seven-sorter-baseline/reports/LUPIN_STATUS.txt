@@ -1,0 +1,8 @@
+Lupin full C14 completed and independently verified on HPC and locally.
+Job293084; Lupin2026.01 via SpikeInterface0.105.4; CPU,4workers,seed42.
+Run1 accuracy:68.7694%; run2 accuracy:74.4934%.
+Weighted repeatability:0.6205645. Spike times and labels differ.
+Diagnostic worker times:1424.82s /1405.75s; not a controlled speed comparison.
+Accuracy covers one paired neuron at1ms; repeatability uses1sample tolerance.
+Results: results/c14_full_lupin_293084/benchmark.json
+Independent local proof files: reports/repeatability/c14_full_lupin_293084_local_*proof.json

@@ -1,0 +1,12 @@
+{
+  "run_index": 0,
+  "device": "cuda",
+  "seed": 42,
+  "determinism_mode": 1,
+  "determinism_label": "relaxed-determinism",
+  "data_percent": null,
+  "start_percent": null,
+  "tmin": null,
+  "tmax": null,
+  "curator_output": "/home/nazish.baliyan/frontier_lab/results/mearec0_setup_253047/curator_export.mat"
+}

@@ -1,0 +1,76 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "/Library/Developer/CommandLineTools/usr/bin/python3",
+  "benchmark_file": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_first30s_spykingcircus2_292568/benchmark.json",
+  "benchmark_sha256": "a004796c6367e1225054c19efdfaf9a92e5896c331771717d5318c957a154124",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "first30s",
+  "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "ground_truth_spikes": 103,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_first30s_spykingcircus2_292568/run-1",
+      "independent_score": {
+        "matched_unit": 92,
+        "tp": 90,
+        "fp": 160,
+        "fn": 13,
+        "accuracy": 0.34220532319391633
+      },
+      "sorted_spikes": 28083,
+      "sorted_units": 173,
+      "sample_range": [
+        19,
+        899992
+      ],
+      "spikes_per_time_decile": [
+        2300,
+        2718,
+        3179,
+        2841,
+        3364,
+        2844,
+        3111,
+        2254,
+        2851,
+        2621
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_first30s_spykingcircus2_292568/run-2",
+      "independent_score": {
+        "matched_unit": 97,
+        "tp": 90,
+        "fp": 137,
+        "fn": 13,
+        "accuracy": 0.375
+      },
+      "sorted_spikes": 26877,
+      "sorted_units": 174,
+      "sample_range": [
+        19,
+        899991
+      ],
+      "spikes_per_time_decile": [
+        2202,
+        2291,
+        3094,
+        2771,
+        3278,
+        2618,
+        3111,
+        2104,
+        2764,
+        2644
+      ]
+    }
+  ],
+  "exact_spike_times": false,
+  "exact_labels": false
+}

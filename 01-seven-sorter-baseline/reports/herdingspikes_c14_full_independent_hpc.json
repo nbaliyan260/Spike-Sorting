@@ -1,0 +1,75 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "benchmark_file": "/home/nazish.baliyan/frontier_lab/results/c14_full_herdingspikes_289512/benchmark.json",
+  "benchmark_sha256": "907ce5f450220fde925d202dc49d42466eae94149878ce6ac92e5c75a6d9689c",
+  "verifier_sha256": "b89760e4b566fb9b2f25c45ef0466c4a9ef2d9ed4815850d6ba1b7afb20ed19c",
+  "dataset": "C14",
+  "window": "full",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "ground_truth_spikes": 5428,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/home/nazish.baliyan/frontier_lab/results/c14_full_herdingspikes_289512/run-1",
+      "independent_score": {
+        "matched_unit": 79,
+        "tp": 251,
+        "fp": 64,
+        "fn": 5177,
+        "accuracy": 0.045702840495265844
+      },
+      "sorted_spikes": 169384,
+      "sorted_units": 652,
+      "sample_range": [
+        11670,
+        32390177
+      ],
+      "spikes_per_time_decile": [
+        17245,
+        18000,
+        16899,
+        19375,
+        17797,
+        16016,
+        15746,
+        16546,
+        15831,
+        15929
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "/home/nazish.baliyan/frontier_lab/results/c14_full_herdingspikes_289512/run-2",
+      "independent_score": {
+        "matched_unit": 79,
+        "tp": 251,
+        "fp": 64,
+        "fn": 5177,
+        "accuracy": 0.045702840495265844
+      },
+      "sorted_spikes": 169384,
+      "sorted_units": 652,
+      "sample_range": [
+        11670,
+        32390177
+      ],
+      "spikes_per_time_decile": [
+        17245,
+        18000,
+        16899,
+        19375,
+        17797,
+        16016,
+        15746,
+        16546,
+        15831,
+        15929
+      ]
+    }
+  ],
+  "exact_spike_times": true,
+  "exact_labels": true
+}

@@ -1,0 +1,20 @@
+OSort setup — 10 November 2026
+
+Official OSort 4.1 source is downloaded, hashed and copied to the HPC.
+A MATLAB/toolbox preflight and a one-channel C14 diagnostic launcher are prepared.
+The diagnostic is untested because MATLAB cannot start.
+
+Blocker: MATLAB License Manager Error -97,121 on both ws-l1-001 (job 289815)
+and ws-l3-007 (job 289818), using module matlab2020b. No OSort sorting ran;
+no accuracy or repeatability result exists. Required toolbox execution is not yet verified.
+
+Diagnostic procedure after MATLAB is available, from /home/nazish.baliyan/frontier_lab:
+1. sbatch scripts/osort_matlab_preflight.sbatch
+2. Check the log and successful reports/osort_matlab_preflight_JOB.json.
+3. sbatch scripts/hpc_osort_c14_diagnostic.sbatch
+4. Validate the one-channel, 30-second output, timestamp origin, units and noise labels.
+5. Extend to all 374 connected channels and two full runs, then score the paired neuron
+   with the existing 1 ms (30-sample) evaluator. Preserve channel identity; document
+   separate-channel processing and possible repeated detection across channels.
+
+See reports/osort_setup.json for the exact scope and remaining technical validation.

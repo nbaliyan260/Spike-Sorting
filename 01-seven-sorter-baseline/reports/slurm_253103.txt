@@ -1,0 +1,21 @@
+Supplementary scheduler observation for job 253103
+
+The first scontrol query during this evaluation returned:
+JobId=253103
+JobName=torchbci-smoke
+JobState=COMPLETED
+ExitCode=0:0
+NodeList=ws-l1-001
+Partition=ws-ia
+Account=students
+QOS=normal
+NumCPUs=4
+ReqTRES=cpu=4,mem=32G,node=1,billing=4,gres/gpu=1
+StartTime=2026-10-29T12:51:41
+EndTime=2026-10-29T12:51:56
+
+This is a transcription of the observed fields, not a second raw scheduler dump.
+The live entry later expired before a second archival query, and sacct could not
+connect to its accounting database. The run's original JSON, CLI manifest, full
+console log, and final spike arrays are preserved. The primary same-node
+comparison uses jobs 253047 and 253116, whose raw scheduler snapshots are saved.

@@ -1,0 +1,29 @@
+{
+  "dataset": "mearec0",
+  "raw_file": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_npx_raw.bin",
+  "probe_file": "/Users/nazishbaliyan/Desktop/frontier_lab/benchmarks/mearec0/probe_kilosort.json",
+  "original_layout_file": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_layout.mat",
+  "sampling_frequency_hz": 32000,
+  "n_channels": 32,
+  "n_samples_per_channel": 960000,
+  "duration_seconds": 30.0,
+  "dtype": "int16",
+  "byte_order": "little",
+  "binary_layout": "sample-major interleaved channels",
+  "binary_format_evidence": "Byte size is consistent with int16; numeric inspection is plausible. Packing is a reader assumption to verify against the generator for final benchmarks.",
+  "sampling_frequency_source": "32 kHz was used for the recording and reference spike times in the MEArec0 benchmark.",
+  "ground_truth_time_units": "sample indices at 32000 Hz, consistent with integer values and bounds",
+  "ground_truth_files_by_unit": {
+    "0": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_unit_0.npy",
+    "1": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_unit_1.npy",
+    "2": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_unit_2.npy",
+    "3": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_unit_3.npy",
+    "4": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_unit_4.npy",
+    "5": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_unit_5.npy",
+    "6": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_unit_6.npy"
+  },
+  "combined_ground_truth_file": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec0/mearec0_all_spikes.npy",
+  "probe_mapping_assumption": "Original coordinate array order corresponds to raw channel order. Sequential 0-based IDs 0..31; all 32 channels connected; single group.",
+  "scoring_note": "Use the seven per-unit files for multi-neuron scoring. The combined file discards unit identity.",
+  "split_note": "A 50:50 split was suggested in the channel; no split has been applied here."
+}

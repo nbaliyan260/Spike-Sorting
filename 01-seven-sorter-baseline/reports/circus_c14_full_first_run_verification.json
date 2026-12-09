@@ -1,0 +1,44 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "running",
+  "benchmark_file": "/Users/nazishbaliyan/Desktop/frontier_lab/reports/hpc_2026-11-10/results/c14_full_circus_pair_289589/benchmark.json",
+  "benchmark_sha256": "d41ae64329412ba1b5505f11abc85d4a0bdb1114ab951a1d6f03a03896b8344a",
+  "verifier_sha256": "b89760e4b566fb9b2f25c45ef0466c4a9ef2d9ed4815850d6ba1b7afb20ed19c",
+  "dataset": "C14",
+  "window": "full",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "ground_truth_spikes": 5428,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/reports/hpc_2026-11-10/results/c14-full_spyking_circus_v1_289589_run-1",
+      "independent_score": {
+        "matched_unit": 195,
+        "tp": 4579,
+        "fp": 391,
+        "fn": 849,
+        "accuracy": 0.7869049664890875
+      },
+      "sorted_spikes": 845116,
+      "sorted_units": 439,
+      "sample_range": [
+        562,
+        32398286
+      ],
+      "spikes_per_time_decile": [
+        87376,
+        87586,
+        80971,
+        94534,
+        86285,
+        79742,
+        79105,
+        85591,
+        81371,
+        82555
+      ]
+    }
+  ]
+}

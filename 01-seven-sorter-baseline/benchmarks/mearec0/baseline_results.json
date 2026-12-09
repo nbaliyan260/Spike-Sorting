@@ -1,0 +1,49 @@
+{
+  "updated_at_utc": "2026-10-29T09:43:37.557908+00:00",
+  "status": "initial_evaluation_complete_dataset_assumptions_documented",
+  "algorithm": "TorchBCI Kilosort4",
+  "dataset": "mearec0",
+  "torchbci_commit": "29b5064359a545da66f695020233e3641dd87124",
+  "seed": 42,
+  "determinism_mode": "relaxed-determinism",
+  "memory_optimization": true,
+  "same_node_repeat_pair": [
+    "253047",
+    "253116"
+  ],
+  "node": "ws-l1-002",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "n_ground_truth_neurons": 7,
+  "n_sorted_units": 10,
+  "counts": {
+    "tp": 1283,
+    "fp": 149,
+    "fn": 142
+  },
+  "accuracy": 0.8151207115628971,
+  "accuracy_definition": "TP/(TP+FP+FN), micro aggregation with all output spikes including extra clusters",
+  "precision": 0.895949720670391,
+  "recall": 0.9003508771929825,
+  "f1": 0.8981449072453622,
+  "mean_per_gt_unit_accuracy": 0.81694875909517,
+  "accuracy_tolerance_ms": 1.0,
+  "accuracy_tolerance_samples": 32,
+  "repeatability_score": 1.0,
+  "repeatability_tolerance_samples": 1,
+  "unit_match_f1_threshold_strict": 0.95,
+  "exact_final_spike_and_cluster_files_equal": true,
+  "diagnostic_cli_process_seconds": {
+    "a": 8.388310747919604,
+    "b": 7.821964048082009
+  },
+  "official_repeated_timing_complete": false,
+  "protocol_status": "1 ms accuracy tolerance and RTX 5000 Ada 32 GB accepted by Nazish on 29 October 2026; original evaluation snapshots retain their earlier provisional wording",
+  "dataset_assumptions": {
+    "binary_format_evidence": "Byte size is consistent with int16; numeric inspection is plausible. Packing is a reader assumption to verify against the generator for final benchmarks.",
+    "probe_mapping_assumption": "Original coordinate array order corresponds to raw channel order. Sequential 0-based IDs 0..31; all 32 channels connected; single group."
+  },
+  "evaluation_report": "reports/mearec0_evaluation_253047_253116/evaluation.json",
+  "verification_report": "reports/mearec0_evaluation_253047_253116/verification.json",
+  "summary": "reports/mearec0_evaluation_253047_253116/SUMMARY.md",
+  "confirmed_protocol": "benchmarks/ks4/confirmed_protocol.json"
+}

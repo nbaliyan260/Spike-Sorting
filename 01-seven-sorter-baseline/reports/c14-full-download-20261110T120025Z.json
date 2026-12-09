@@ -1,0 +1,17 @@
+{
+  "source": "https://drive.google.com/file/d/1Rlb9vKnIitVczNXolIt36zJbDYK_DJ0X/view",
+  "requested_url": "https://drive.usercontent.google.com/download?id=1Rlb9vKnIitVczNXolIt36zJbDYK_DJ0X&export=download&confirm=t",
+  "started_utc": "20261110T120025Z",
+  "expected_bytes": 24884245248,
+  "partial_file": "/home/nazish.baliyan/frontier_lab/data/c14/c14_npx_raw.bin.download-20261110T120025Z",
+  "destination": "/home/nazish.baliyan/frontier_lab/data/c14/c14_npx_raw.bin",
+  "status": "completed",
+  "downloaded_bytes": 24884245248,
+  "http_status": 200,
+  "content_type": "application/octet-stream",
+  "content_length": "24884245248",
+  "content_range": null,
+  "sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "prefix_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "prefix_matches": true
+}

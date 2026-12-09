@@ -1,0 +1,76 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "/Library/Developer/CommandLineTools/usr/bin/python3",
+  "benchmark_file": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_tridesclous_292135/benchmark.json",
+  "benchmark_sha256": "baee2cfefeb926f35452218c223ac178efba3f617f82499d4eb12c18cf9ea931",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "full",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "ground_truth_spikes": 5428,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_tridesclous_292135/run-1",
+      "independent_score": {
+        "matched_unit": 116,
+        "tp": 4037,
+        "fp": 3066,
+        "fn": 1391,
+        "accuracy": 0.4752766658817989
+      },
+      "sorted_spikes": 800848,
+      "sorted_units": 153,
+      "sample_range": [
+        3995,
+        32399462
+      ],
+      "spikes_per_time_decile": [
+        79105,
+        90888,
+        70439,
+        97255,
+        76130,
+        70256,
+        73792,
+        90108,
+        77875,
+        75000
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_tridesclous_292135/run-2",
+      "independent_score": {
+        "matched_unit": 116,
+        "tp": 4047,
+        "fp": 2992,
+        "fn": 1381,
+        "accuracy": 0.4806413301662708
+      },
+      "sorted_spikes": 789492,
+      "sorted_units": 153,
+      "sample_range": [
+        3995,
+        32399462
+      ],
+      "spikes_per_time_decile": [
+        77652,
+        90595,
+        65121,
+        96399,
+        75413,
+        64992,
+        79041,
+        87140,
+        74573,
+        78566
+      ]
+    }
+  ],
+  "exact_spike_times": false,
+  "exact_labels": false
+}

@@ -1,0 +1,198 @@
+{
+  "date": "2026-11-10",
+  "algorithm": "Klusta",
+  "status": "completed_and_verified",
+  "installation_job": "289838",
+  "versions": {
+    "klusta": "3.0.16",
+    "klustakwik2": "0.2.7"
+  },
+  "klusta_archive_sha256": "544e7c68467206198a9896910060f74ea73a6278447e2606d4a02cce80f041a1",
+  "klustakwik2_commit": "415c945fa795f62f6dad4d017ccd59323a719d51",
+  "environment": ".venv-klusta",
+  "dataset": "C14",
+  "grouping": "All 374 connected channels; non-overlapping depth-ordered groups of at most 64 per shank, 100 um within-group adjacency",
+  "accuracy_tolerance_ms": 1,
+  "accuracy_tolerance_samples": 30,
+  "runner": "scripts/hpc_klusta_c14.py",
+  "scores": {
+    "first30s": [
+      0.06031528444139822,
+      0.06031528444139822
+    ],
+    "full": [
+      0.41114887831407204,
+      0.41114887831407204
+    ]
+  },
+  "notes": [
+    "Upstream targets up to about 64 channels. Spatial groups are an explicit adaptation, not a joint full-probe run.",
+    "Noise cluster 0 excluded, MUA retained; no cross-group merging.",
+    "Original upstream reference integrated via benchmark adapter, not a TorchBCI port.",
+    "OSort remains blocked by MATLAB licence; current requested work is Klusta."
+  ],
+  "installation_note": "Packages built successfully and pip check passed. Final installation probe used nonexistent launch symbol; corrected API import klusta passed separately.",
+  "diagnostic_jobs": [
+    {
+      "job": "289845",
+      "status": "failed_before_detection",
+      "reason": "upstream requires .dat extension; adapter now provides a symlink to unchanged source"
+    },
+    {
+      "job": "289849",
+      "status": "failed_during_clustering",
+      "reason": "Adapter explicitly serialized None-valued defaults through HDF5, which stores None as empty text. Fixed by passing only num_cpus override; underlying defaults unchanged."
+    },
+    {
+      "job": "289860",
+      "status": "completed_but_excluded_invalid_probe_graph",
+      "first_run_accuracy": 0.40106951871657753,
+      "independent_verification": "reports/klusta_c14_first30s_289860_independent.json",
+      "accuracy_each_run": 0.40106951871657753,
+      "repeatability": {
+        "defined": true,
+        "reproducibility_score": 1.0,
+        "R_units": 1.0,
+        "R_F1": 1.0,
+        "R_spikes": 1.0,
+        "tolerance_samples": 1,
+        "good_unit_f1_strictly_greater_than": 0.95,
+        "exact_spike_times": true,
+        "exact_labels": true
+      },
+      "process_seconds": [
+        343.8580287939985,
+        342.3827579100034
+      ]
+    },
+    {
+      "job": "290009",
+      "status": "cancelled_before_results",
+      "graph_validation": "reports/klusta_graph_validation.json",
+      "reason": "Use the pinned SpikeInterface reference preset (50 starting clusters, strong threshold 5, 16/32 waveform samples, 3-second chunks) instead of the slow 500-cluster defaults. No corrected accuracy was inspected before selection; old attempt preserved."
+    },
+    {
+      "job": "290139",
+      "status": "completed_and_independently_verified",
+      "automatic_independent_verification": true,
+      "accuracy_each_run": 0.06031528444139822,
+      "repeatability": {
+        "defined": true,
+        "reproducibility_score": 1.0,
+        "R_units": 1.0,
+        "R_F1": 1.0,
+        "R_spikes": 1.0,
+        "tolerance_samples": 1,
+        "good_unit_f1_strictly_greater_than": 0.95,
+        "exact_spike_times": true,
+        "exact_labels": true
+      },
+      "process_seconds": [
+        240.83943840200664,
+        244.0180025890004
+      ],
+      "verification": "reports/klusta_c14_first30s_290139_independent.json"
+    }
+  ],
+  "upstream_source_modified": false,
+  "adapter_parameters_note": "Use pinned SpikeInterface detection/clustering preset; only num_cpus and num_starting_clusters passed into KK2 PRM to preserve in-memory None defaults.",
+  "updated_at_utc": "2026-11-11T09:36:46.085056+00:00",
+  "resume": "Full C14 Klusta pair completed and independently verified. Use the full comparison and preserved manifests. The earlier empty-graph diagnostic remains excluded.",
+  "probe_graph_validation": "reports/klusta_graph_validation.json",
+  "invalidated_configuration": {
+    "reason": "uint16 coordinate subtraction yielded zero adjacency edges; unintended configuration",
+    "diagnostic_job": "289860",
+    "full_job": "289868",
+    "old_diagnostic_accuracy": 0.40106951871657753,
+    "use_as_baseline": false,
+    "full_job_action": "cancelled; artifacts preserved",
+    "report_job_action": "289871 cancelled"
+  },
+  "historical_full_job": {
+    "job_id": "289868",
+    "status": "cancelled_invalid_probe_graph",
+    "dependency": "afterok:289860",
+    "time_limit_hours": 12,
+    "cpus": 4,
+    "memory_gib": 32,
+    "automatic_independent_verification": true,
+    "node": "ws-l3-007",
+    "manifest": "results/c14_full_klusta_289868/benchmark.json",
+    "verification": "reports/klusta_c14_full_289868_independent.json"
+  },
+  "historical_report_job": {
+    "job_id": "289871",
+    "dependency": "afterany:289868",
+    "output": "reports/KLUSTA_FULL_STATUS.txt",
+    "status": "cancelled"
+  },
+  "preset_validation": "reports/klusta_preset_validation.json",
+  "full_job": {
+    "job_id": "290141",
+    "status": "completed_and_verified",
+    "dependency": "afterok:290139",
+    "cpus": 4,
+    "memory_gib": 64,
+    "time_limit_hours": 24,
+    "manifest": "results/c14_full_klusta_290141/benchmark.json",
+    "verification": "reports/klusta_c14_full_290141_independent.json",
+    "hardware_record": "reports/klusta_full_290141_hardware.json",
+    "cpu_model": "Intel Xeon w7-2495X",
+    "node": "ws-l3-007",
+    "last_verified_progress": "2026-11-11 03:09:51 Dubai: first full run, channel group 3/6; 0/2 complete; 03:09:38 [I] klustakwik Iteration 41F: 48 clusters, 277 changed, score=-50878501.625494 (decreased by -91.490765)",
+    "slurm_record": "reports/klusta_full_290141_slurm.txt",
+    "accuracy": [
+      0.41114887831407204,
+      0.41114887831407204
+    ],
+    "process_seconds": [
+      28543.41395849301,
+      28406.03290664
+    ],
+    "repeatability": {
+      "defined": true,
+      "reproducibility_score": 1.0,
+      "R_units": 1.0,
+      "R_F1": 1.0,
+      "R_spikes": 1.0,
+      "tolerance_samples": 1,
+      "good_unit_f1_strictly_greater_than": 0.95,
+      "exact_spike_times": true,
+      "exact_labels": true
+    }
+  },
+  "report_job": {
+    "job_id": "290146",
+    "dependency": "afterany:290141",
+    "output": "reports/KLUSTA_FULL_STATUS.txt",
+    "status": "queued"
+  },
+  "connection_status": {
+    "observed_at_utc": "2026-11-10T20:44:14.874882+00:00",
+    "ssh_error": "Could not resolve hostname login-student-lab.mbzu.ae",
+    "vpn_observation": "FortiClient disconnected",
+    "last_successful_monitor_dubai": "2026-11-10 23:27:18",
+    "last_observed_phase": "Full run 1, feature extraction 63%; no completed full score yet",
+    "action": "Keep VPN connected while the local collector monitors the existing jobs. HPC sorting continues independently of the local connection.",
+    "resolved_at_utc": "2026-11-10T21:16:50.661774+00:00",
+    "state": "VPN and SSH restored; no pending connection request",
+    "latest_successful_check_dubai": "2026-11-11 03:09:51"
+  },
+  "reproduce_full_pair_command": "sbatch --time=24:00:00 --mem=64G scripts/hpc_klusta_c14.sbatch full",
+  "reproduce_diagnostic_command": "sbatch scripts/hpc_klusta_c14.sbatch first30s",
+  "rerun_note": "These are reproduction commands, not a request to duplicate the active job. The generic batch file defaults to a four-hour limit; the full pair requires the documented 24-hour override.",
+  "local_artifact_checker": "scripts/check_klusta_artifacts.py",
+  "live_monitor": "scripts/monitor_klusta_job.py",
+  "live_status": "reports/klusta_live_status.json",
+  "local_completion_collection": {
+    "status": "waiting_for_full_pair",
+    "script": "scripts/collect_klusta_completion.py",
+    "monitor_command": "python3 -u scripts/monitor_klusta_job.py 290141 290146 --collect-on-completion",
+    "monitor_pid": 65297,
+    "monitor_host": "local Mac; verify PID command before acting on it",
+    "status_file": "reports/klusta_live_status.json",
+    "collection_status_file": "reports/klusta_completion_290141/collection_status.json",
+    "sleep_prevention": "Temporary AC-only caffeinate assertion bound to monitor PID; ends automatically when monitor exits",
+    "behavior": "After both jobs leave the queue, collect completed outputs, verify checksums/configurations/geometry/export evidence, preserve other three results, update local reports/context and sync notes back to HPC. Transport failures retry; validation failures record needs_review and stop. No new sorting jobs are submitted."
+  }
+}

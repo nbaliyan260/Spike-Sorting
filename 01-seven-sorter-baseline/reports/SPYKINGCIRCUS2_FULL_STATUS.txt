@@ -1,0 +1,1 @@
+SpyKING CIRCUS 2 2025.12: both full C14 runs completed and independently verified; accuracy 49.24% / 44.70%, repeatability 0.584008; outputs differ between runs. Full job 292575. Accuracy covers one paired neuron at 1 ms. See reports/spykingcircus2_setup.json and reports/C14_BENCHMARK_REPORT.txt. This is an upstream CPU benchmark adapter, not a native TorchBCI port.

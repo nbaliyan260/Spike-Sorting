@@ -1,0 +1,395 @@
+{
+  "evaluated_at_utc": "2026-10-29T08:59:01.548681+00:00",
+  "dataset": "mearec0",
+  "sampling_frequency_hz": 32000,
+  "accuracy_tolerance_requested_ms": 1.0,
+  "accuracy_tolerance_actual_ms": 1.0,
+  "accuracy_tolerance_samples": 32,
+  "protocol_status": "Provisional 1 ms accuracy tolerance; no lab approval inferred",
+  "ground_truth_files_sha256": {
+    "0": "8431f401210536f810c2e498e78a7973a4bf0c9fa1b8bc179c5988ea32cc3ae6",
+    "1": "c5a2f1956639f30724b051a0e459458f4724df528d354a077cd6251f89e3501f",
+    "2": "8086e5b27309dfca50fb3299e4741e7b8d1952dfab39663393a92d03250ac1e7",
+    "3": "975289ca59d382b1ac3294884538bd29d005249500855cea20af7ec5464ea8e5",
+    "4": "afe07f629b8c29dd7ae778a85dfdb735eb52dfbe006c010427240f70a29f66de",
+    "5": "8e9f6a5a801318f2f287202b5cb30de390b8bb19487bd885b9f062afcbcc3e9c",
+    "6": "a4b3c5e15563c324ccad50e2d124f30a741cde64055b8b74df6a9766eb1c8193"
+  },
+  "raw_recording_sha256": "18e74b14c77f77f2046931ccd9a083cbe1ce6c960f5c72f9f87c8bd63fd4abd5",
+  "input_config": "/Users/nazishbaliyan/Desktop/frontier_lab/benchmarks/mearec0/dataset.json",
+  "run_a": "/Users/nazishbaliyan/Desktop/frontier_lab/results/mearec0_setup_253047",
+  "run_b": "/Users/nazishbaliyan/Desktop/frontier_lab/results/mearec0_setup_253116",
+  "same_command_except_results_path": true,
+  "same_torchbci_commit": true,
+  "torchbci_commit": "29b5064359a545da66f695020233e3641dd87124",
+  "accuracy_a": {
+    "n_gt_units": 7,
+    "n_sorted_units": 10,
+    "n_ground_truth_spikes": 1425,
+    "n_sorted_spikes": 1432,
+    "unit_assignment": "Hungarian; maximize summed per-unit TP/(TP+FP+FN); discard zero-overlap pairs",
+    "accuracy_tolerance_samples": 32,
+    "per_gt_unit": [
+      {
+        "gt_unit_id": "0",
+        "sorted_unit_id": null,
+        "n_ground_truth_spikes": 141,
+        "n_sorted_spikes": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 141,
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "gt_unit_id": "1",
+        "sorted_unit_id": 9,
+        "n_ground_truth_spikes": 102,
+        "n_sorted_spikes": 102,
+        "tp": 102,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "gt_unit_id": "2",
+        "sorted_unit_id": 8,
+        "n_ground_truth_spikes": 167,
+        "n_sorted_spikes": 167,
+        "tp": 167,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "gt_unit_id": "3",
+        "sorted_unit_id": 1,
+        "n_ground_truth_spikes": 161,
+        "n_sorted_spikes": 162,
+        "tp": 161,
+        "fp": 1,
+        "fn": 0,
+        "accuracy": 0.9938271604938271,
+        "precision": 0.9938271604938271,
+        "recall": 1.0,
+        "f1": 0.9969040247678018
+      },
+      {
+        "gt_unit_id": "4",
+        "sorted_unit_id": 3,
+        "n_ground_truth_spikes": 142,
+        "n_sorted_spikes": 142,
+        "tp": 142,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "gt_unit_id": "5",
+        "sorted_unit_id": 4,
+        "n_ground_truth_spikes": 377,
+        "n_sorted_spikes": 518,
+        "tp": 377,
+        "fp": 141,
+        "fn": 0,
+        "accuracy": 0.7277992277992278,
+        "precision": 0.7277992277992278,
+        "recall": 1.0,
+        "f1": 0.8424581005586592
+      },
+      {
+        "gt_unit_id": "6",
+        "sorted_unit_id": 7,
+        "n_ground_truth_spikes": 335,
+        "n_sorted_spikes": 334,
+        "tp": 334,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9970149253731343,
+        "precision": 1.0,
+        "recall": 0.9970149253731343,
+        "f1": 0.9985052316890882
+      }
+    ],
+    "macro_over_all_gt_units": {
+      "accuracy": 0.81694875909517,
+      "precision": 0.8173751983275793,
+      "recall": 0.8567164179104478,
+      "f1": 0.8339810510022213
+    },
+    "micro_all_sorted_spikes": {
+      "tp": 1283,
+      "fp": 149,
+      "fn": 142,
+      "accuracy": 0.8151207115628971,
+      "precision": 0.895949720670391,
+      "recall": 0.9003508771929825,
+      "f1": 0.8981449072453622
+    },
+    "unmatched_sorted_units": [
+      {
+        "sorted_unit_id": 0,
+        "n_spikes": 2
+      },
+      {
+        "sorted_unit_id": 2,
+        "n_spikes": 3
+      },
+      {
+        "sorted_unit_id": 5,
+        "n_spikes": 1
+      },
+      {
+        "sorted_unit_id": 6,
+        "n_spikes": 1
+      }
+    ],
+    "extra_sorted_unit_count": 4,
+    "extra_sorted_spike_count": 7,
+    "aggregation_policy": "Macro includes every GT unit, including missing units. Micro counts all unmatched sorted spikes as FP and all unmatched GT spikes as FN. No good-unit filtering."
+  },
+  "accuracy_b": {
+    "n_gt_units": 7,
+    "n_sorted_units": 10,
+    "n_ground_truth_spikes": 1425,
+    "n_sorted_spikes": 1432,
+    "unit_assignment": "Hungarian; maximize summed per-unit TP/(TP+FP+FN); discard zero-overlap pairs",
+    "accuracy_tolerance_samples": 32,
+    "per_gt_unit": [
+      {
+        "gt_unit_id": "0",
+        "sorted_unit_id": null,
+        "n_ground_truth_spikes": 141,
+        "n_sorted_spikes": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 141,
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "gt_unit_id": "1",
+        "sorted_unit_id": 9,
+        "n_ground_truth_spikes": 102,
+        "n_sorted_spikes": 102,
+        "tp": 102,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "gt_unit_id": "2",
+        "sorted_unit_id": 8,
+        "n_ground_truth_spikes": 167,
+        "n_sorted_spikes": 167,
+        "tp": 167,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "gt_unit_id": "3",
+        "sorted_unit_id": 1,
+        "n_ground_truth_spikes": 161,
+        "n_sorted_spikes": 162,
+        "tp": 161,
+        "fp": 1,
+        "fn": 0,
+        "accuracy": 0.9938271604938271,
+        "precision": 0.9938271604938271,
+        "recall": 1.0,
+        "f1": 0.9969040247678018
+      },
+      {
+        "gt_unit_id": "4",
+        "sorted_unit_id": 3,
+        "n_ground_truth_spikes": 142,
+        "n_sorted_spikes": 142,
+        "tp": 142,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "gt_unit_id": "5",
+        "sorted_unit_id": 4,
+        "n_ground_truth_spikes": 377,
+        "n_sorted_spikes": 518,
+        "tp": 377,
+        "fp": 141,
+        "fn": 0,
+        "accuracy": 0.7277992277992278,
+        "precision": 0.7277992277992278,
+        "recall": 1.0,
+        "f1": 0.8424581005586592
+      },
+      {
+        "gt_unit_id": "6",
+        "sorted_unit_id": 7,
+        "n_ground_truth_spikes": 335,
+        "n_sorted_spikes": 334,
+        "tp": 334,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9970149253731343,
+        "precision": 1.0,
+        "recall": 0.9970149253731343,
+        "f1": 0.9985052316890882
+      }
+    ],
+    "macro_over_all_gt_units": {
+      "accuracy": 0.81694875909517,
+      "precision": 0.8173751983275793,
+      "recall": 0.8567164179104478,
+      "f1": 0.8339810510022213
+    },
+    "micro_all_sorted_spikes": {
+      "tp": 1283,
+      "fp": 149,
+      "fn": 142,
+      "accuracy": 0.8151207115628971,
+      "precision": 0.895949720670391,
+      "recall": 0.9003508771929825,
+      "f1": 0.8981449072453622
+    },
+    "unmatched_sorted_units": [
+      {
+        "sorted_unit_id": 0,
+        "n_spikes": 2
+      },
+      {
+        "sorted_unit_id": 2,
+        "n_spikes": 3
+      },
+      {
+        "sorted_unit_id": 5,
+        "n_spikes": 1
+      },
+      {
+        "sorted_unit_id": 6,
+        "n_spikes": 1
+      }
+    ],
+    "extra_sorted_unit_count": 4,
+    "extra_sorted_spike_count": 7,
+    "aggregation_policy": "Macro includes every GT unit, including missing units. Micro counts all unmatched sorted spikes as FP and all unmatched GT spikes as FN. No good-unit filtering."
+  },
+  "repeatability": {
+    "defined": true,
+    "reproducibility_score": 1.0,
+    "R_units": 1.0,
+    "R_F1": 1.0,
+    "R_spikes": 1.0,
+    "weights": {
+      "R_units": 0.4,
+      "R_F1": 0.4,
+      "R_spikes": 0.2
+    },
+    "tolerance_samples": 1,
+    "good_unit_f1_strictly_greater_than": 0.95,
+    "n_units_a": 10,
+    "n_units_b": 10,
+    "matched_units": [
+      {
+        "unit_a": 0,
+        "unit_b": 0,
+        "f1": 1.0
+      },
+      {
+        "unit_a": 1,
+        "unit_b": 1,
+        "f1": 1.0
+      },
+      {
+        "unit_a": 2,
+        "unit_b": 2,
+        "f1": 1.0
+      },
+      {
+        "unit_a": 3,
+        "unit_b": 3,
+        "f1": 1.0
+      },
+      {
+        "unit_a": 4,
+        "unit_b": 4,
+        "f1": 1.0
+      },
+      {
+        "unit_a": 5,
+        "unit_b": 5,
+        "f1": 1.0
+      },
+      {
+        "unit_a": 6,
+        "unit_b": 6,
+        "f1": 1.0
+      },
+      {
+        "unit_a": 7,
+        "unit_b": 7,
+        "f1": 1.0
+      },
+      {
+        "unit_a": 8,
+        "unit_b": 8,
+        "f1": 1.0
+      },
+      {
+        "unit_a": 9,
+        "unit_b": 9,
+        "f1": 1.0
+      }
+    ],
+    "empty_result_policy": "Score undefined if either run has no spikes",
+    "exact_spike_time_array_equality": true,
+    "exact_cluster_label_array_equality": true,
+    "byte_identical_spike_time_files": true,
+    "byte_identical_cluster_label_files": true
+  },
+  "timing_scope": "Diagnostic per-process times only; no 30-run official timing study",
+  "diagnostic_process_seconds": {
+    "a": 8.388310747919604,
+    "b": 7.821964048082009
+  },
+  "dataset_assumptions": {
+    "binary_format_evidence": "Byte size is consistent with int16; numeric inspection is plausible. Packing is a reader assumption to verify against the generator for final benchmarks.",
+    "probe_mapping_assumption": "Original coordinate array order corresponds to raw channel order. Sequential 0-based IDs 0..31; all 32 channels connected; single group."
+  },
+  "evaluator_provenance": {
+    "script": "/Users/nazishbaliyan/Desktop/frontier_lab/scripts/evaluate_spike_sorting.py",
+    "script_sha256": "78ad911e6a2e3121cac7e495a4fc6620ef37bcee37eaa8b11cccb0991ad1ee59",
+    "accuracy_reference_sha256": "3420a85c278a683f52f7e0e400a16a7c84e545494e996a2750cee09cfb0937b1",
+    "repeatability_reference_sha256": "0b0eb6d37acb4935b04f2232d626a90ca119c67af3d7df87ed5674a4fd97c726",
+    "event_matching": "One-to-one two-pointer matching; legacy accuracy helper can count two GT spikes against one detected spike",
+    "reference_metric": "Mohamed thesis Sections 2.6 and 3.7; current repository Hungarian assignment and weighted reproducibility equations"
+  },
+  "interpretation_limits": [
+    "One simulated recording and one repeat pair",
+    "Ground-truth comparison is distinct from output repeatability",
+    "Binary encoding/channel-order assumptions remain documented",
+    "No new algorithm port or real-recording baseline implied"
+  ]
+}

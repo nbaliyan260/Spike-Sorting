@@ -1,0 +1,53 @@
+usage: Kilosort4 run [-h] --filename FILENAME --probe-path PROBE_PATH
+                     --results-dir RESULTS_DIR --n-chan-bin N_CHAN_BIN --fs FS
+                     [--data-dtype DATA_DTYPE] [--seed SEED]
+                     [--determinism-mode DETERMINISM_MODE]
+                     [--data-percent DATA_PERCENT]
+                     [--start-percent START_PERCENT]
+                     [--settings-json SETTINGS_JSON] [--setting SETTING]
+                     [--device DEVICE] [--num-devices NUM_DEVICES]
+                     [--devices DEVICES] [--num-runs NUM_RUNS]
+                     [--optimize-memory] [--use-jims-filter] [--disable-drift]
+                     [--skip-save] [--curator-output CURATOR_OUTPUT]
+                     [--no-curator-export]
+
+options:
+  -h, --help            show this help message and exit
+  --filename FILENAME   raw binary file
+  --probe-path PROBE_PATH
+                        .mat/.prb/.json probe
+  --results-dir RESULTS_DIR
+                        output directory
+  --n-chan-bin N_CHAN_BIN
+                        channels in binary file
+  --fs FS               sampling frequency in Hz
+  --data-dtype DATA_DTYPE
+                        binary data dtype
+  --seed SEED           random seed; when omitted, one is chosen and printed
+  --determinism-mode DETERMINISM_MODE
+                        non-determinism, relaxed-determinism, or full-
+                        determinism
+  --data-percent DATA_PERCENT
+                        percentage of the recording to sort, from the selected
+                        start
+  --start-percent START_PERCENT
+                        recording percentage where the sorted window starts
+  --settings-json SETTINGS_JSON
+                        JSON file with additional Kilosort settings
+  --setting SETTING     override a Kilosort setting as key=value; can be
+                        repeated
+  --device DEVICE       auto, cpu, cuda, cuda:0, ...
+  --num-devices NUM_DEVICES
+                        number of CUDA devices to run concurrently; selects
+                        cuda:0..cuda:N-1
+  --devices DEVICES     comma-separated explicit devices, e.g. cuda:0,cuda:1
+  --num-runs NUM_RUNS   number of independent runs; defaults to the selected
+                        device count
+  --optimize-memory
+  --use-jims-filter
+  --disable-drift
+  --skip-save
+  --curator-output CURATOR_OUTPUT
+                        path for curator .mat export; defaults inside results-
+                        dir
+  --no-curator-export   do not write the curator .mat export after sorting

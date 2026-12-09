@@ -1,0 +1,15 @@
+KLUSTA C14 STATUS
+2026-11-11T09:36:46.085056+00:00
+
+Full C14 job 290141: completed_and_verified.
+Run 1: accuracy 41.11%; process time 28543.41 seconds.
+Run 2: accuracy 41.11%; process time 28406.03 seconds.
+Repeatability: {'defined': True, 'reproducibility_score': 1.0, 'R_units': 1.0, 'R_F1': 1.0, 'R_spikes': 1.0, 'tolerance_samples': 1, 'good_unit_f1_strictly_greater_than': 0.95, 'exact_spike_times': True, 'exact_labels': True}
+
+Accuracy refers to C14's one paired neuron; 1 ms = 30 samples at 30 kHz.
+All 374 connected channels are processed in six fixed spatial groups (maximum 64).
+Grouping may split neurons at boundaries; no cross-group merge is performed.
+This is the upstream CPU reference through a benchmark adapter, not a native TorchBCI port.
+Process times are diagnostic; no controlled CPU/GPU speedup is claimed.
+Manifest: /home/nazish.baliyan/frontier_lab/results/c14_full_klusta_290141/benchmark.json
+Verification: /home/nazish.baliyan/frontier_lab/reports/klusta_c14_full_290141_independent.json

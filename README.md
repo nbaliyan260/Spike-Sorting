@@ -1,0 +1,19 @@
+# Spike-Sorting
+
+How well does a spike sorter recover a known neuron, and does it give the same answer when run twice? This repository follows those questions from the original sorters on C14 to their TorchBCI ports on C14 and C46. The project also measures runtime and checks whether moving selected steps to a GPU changes the output.
+
+## Where to start
+
+The [Week 1 benchmark](01-seven-sorter-baseline/README.md) covers seven sorters, each run twice on the same full C14 recording. A separate measurement gives the firing times of one neuron, so each run can be scored against the same reference. Comparing the two runs also shows whether the sorter found the same spikes and kept them in the same groups.
+
+For example, SpyKING CIRCUS 1.1.0 and HerdingSpikes2 both repeated their outputs exactly. Their accuracy on the known neuron was 78.69% and 4.57%, respectively. The [Week 1 final report (PDF)](01-seven-sorter-baseline/presentation/Spike_Sorting_Benchmark_Prog.pdf) gives the results for all seven sorters.
+
+## Reports and results
+
+| Benchmark | Report date |
+|---|---|
+| [Seven sorters on C14](01-seven-sorter-baseline/README.md) | 12 November 2026 |
+
+## Methods, code and data
+
+The [Week 1 methods and sources](01-seven-sorter-baseline/implementation/THESIS_IMPLEMENTATION_GUIDE.md) link the C14 dataset, the seven implementations, their run scripts and the scoring tests. The [file index](file-index.tsv) lists the files in each update and their SHA-256 checksums. The raw recording is available through the dataset reference.

@@ -1,0 +1,30 @@
+{
+  "dataset": "mearec1",
+  "raw_file": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_npx_raw.bin",
+  "probe_file": "/Users/nazishbaliyan/Desktop/frontier_lab/benchmarks/mearec1/probe_kilosort.json",
+  "original_layout_file": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_layout.mat",
+  "sampling_frequency_hz": null,
+  "sampling_frequency_source": "The sampling rate for this variant is unverified.",
+  "n_channels": 64,
+  "n_samples_per_channel": 960000,
+  "duration_seconds": null,
+  "duration_seconds_if_32000_hz": 30.0,
+  "dtype": "int16",
+  "byte_order": "little",
+  "binary_layout": "sample-major interleaved channels",
+  "binary_format_evidence": "Byte size and numeric inspection are consistent; encoding and packing remain working assumptions.",
+  "ground_truth_time_units": "integer sample indices; sample clock not yet explicitly confirmed for this variant",
+  "ground_truth_files_by_unit": {
+    "0": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_unit_0.npy",
+    "1": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_unit_1.npy",
+    "2": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_unit_2.npy",
+    "3": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_unit_3.npy",
+    "4": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_unit_4.npy",
+    "5": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_unit_5.npy",
+    "6": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_unit_6.npy"
+  },
+  "combined_ground_truth_file": "/Users/nazishbaliyan/Desktop/frontier_lab/Data Sets/mearec012/mearec1_all_spikes.npy",
+  "probe_mapping_assumption": "Coordinate array order corresponds to raw channel order. Sequential 0-based IDs; all channels connected; single group.",
+  "scoring_note": "Use per-unit ground-truth files for multi-neuron evaluation; combined spikes discard unit identity.",
+  "configuration_status": "awaiting sampling-frequency confirmation; no sorting run on this variant"
+}

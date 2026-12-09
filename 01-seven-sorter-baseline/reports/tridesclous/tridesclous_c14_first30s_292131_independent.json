@@ -1,0 +1,76 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "/home/nazish.baliyan/frontier_lab/.venv-tridesclous/bin/python",
+  "benchmark_file": "/home/nazish.baliyan/frontier_lab/results/c14_first30s_tridesclous_292131/benchmark.json",
+  "benchmark_sha256": "690cf5a89bb6ad00b8ae641e4fdf96dee55fef4b1713b6a64278d15297bc5e8c",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "first30s",
+  "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "ground_truth_spikes": 103,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/home/nazish.baliyan/frontier_lab/results/c14_first30s_tridesclous_292131/run-1",
+      "independent_score": {
+        "matched_unit": 36,
+        "tp": 74,
+        "fp": 349,
+        "fn": 29,
+        "accuracy": 0.16371681415929204
+      },
+      "sorted_spikes": 8706,
+      "sorted_units": 45,
+      "sample_range": [
+        6610,
+        899822
+      ],
+      "spikes_per_time_decile": [
+        638,
+        796,
+        1158,
+        821,
+        977,
+        756,
+        970,
+        649,
+        1011,
+        930
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "/home/nazish.baliyan/frontier_lab/results/c14_first30s_tridesclous_292131/run-2",
+      "independent_score": {
+        "matched_unit": 36,
+        "tp": 74,
+        "fp": 349,
+        "fn": 29,
+        "accuracy": 0.16371681415929204
+      },
+      "sorted_spikes": 8706,
+      "sorted_units": 45,
+      "sample_range": [
+        6610,
+        899822
+      ],
+      "spikes_per_time_decile": [
+        638,
+        796,
+        1158,
+        821,
+        977,
+        756,
+        970,
+        649,
+        1011,
+        930
+      ]
+    }
+  ],
+  "exact_spike_times": true,
+  "exact_labels": true
+}

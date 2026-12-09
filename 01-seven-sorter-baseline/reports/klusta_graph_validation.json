@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "original_coordinate_dtype": "uint8",
+  "bug": "Unsigned uint16 subtraction wrapped negative coordinate differences; old graph had zero edges in all groups",
+  "fix": "Convert coordinates to float64 before arithmetic; fail if any intended spatial group is disconnected",
+  "oracle": "Independent Python integer squared distances <=10000 um^2; no NumPy distance subtraction",
+  "checks": [
+    {
+      "group": 0,
+      "channels": 64,
+      "edges": 495,
+      "independent_integer_distance_check": true
+    },
+    {
+      "group": 1,
+      "channels": 64,
+      "edges": 486,
+      "independent_integer_distance_check": true
+    },
+    {
+      "group": 2,
+      "channels": 64,
+      "edges": 487,
+      "independent_integer_distance_check": true
+    },
+    {
+      "group": 3,
+      "channels": 64,
+      "edges": 495,
+      "independent_integer_distance_check": true
+    },
+    {
+      "group": 4,
+      "channels": 64,
+      "edges": 493,
+      "independent_integer_distance_check": true
+    },
+    {
+      "group": 5,
+      "channels": 54,
+      "edges": 406,
+      "independent_integer_distance_check": true
+    }
+  ],
+  "runner_sha256": "d150a7768841913bfeaf17c832b67aecdaf212892586cfb27d1c5460a303be03",
+  "affected_runs": [
+    "289845",
+    "289849",
+    "289860",
+    "289868"
+  ],
+  "invalidated_baseline": "40.11% diagnostic belongs to unintended empty-graph configuration; not the intended Klusta C14 benchmark",
+  "scope_check": {
+    "circus": "Its adapter converts coordinates to float before upstream processing.",
+    "herdingspikes": "Its neighbor calculation uses scipy.spatial.distance.cdist, independently checked on all C14 coordinate pairs against Python integer squared distances. No unsigned subtraction bug in that path.",
+    "other_completed_results_invalidated": false
+  },
+  "new_checks": {
+    "kwik_export": "Independent reconstruction from original KWIK plus normalized-unit map; mutated sample timestamps rejected in the checker test.",
+    "preset": "reports/klusta_preset_validation.json",
+    "verification_environment": ".venv-klusta, including h5py; general verifier re-execs into it for Klusta when needed.",
+    "noise_convention": {
+      "source": "repos/upstream/klustakwik2/klustakwik2/clustering.py",
+      "references": [
+        "KK.__init__: special clusters assigned noise=0, MUA=1 with both enabled",
+        "KK.reindex_clusters: special clusters retained during renumbering",
+        "klusta/klustakwik.py returns kk.clusters without shifting labels"
+      ],
+      "conclusion": "Excluding original cluster 0 and retaining original cluster 1 implements the recorded policy."
+    }
+  }
+}

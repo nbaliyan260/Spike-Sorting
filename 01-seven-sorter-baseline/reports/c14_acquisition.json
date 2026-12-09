@@ -1,0 +1,63 @@
+{
+  "as_of": "2026-11-10 Asia/Dubai",
+  "dataset_config": "benchmarks/c14/dataset.json",
+  "source_documentation": "https://github.com/kampff-lab/sc.io/tree/master/Paired%20Recordings",
+  "source_folder": "https://drive.google.com/drive/folders/1zVBDDcryW8TXy2D5nyxkQ-QesoSbk0Gs",
+  "files": {
+    "c14_npx_raw.bin": {
+      "url": "https://drive.google.com/file/d/1Rlb9vKnIitVczNXolIt36zJbDYK_DJ0X/view",
+      "bytes_expected": 24884245248,
+      "full_file_staged": true,
+      "sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2"
+    },
+    "c14_expt_meta.csv": {
+      "url": "https://drive.google.com/file/d/1-_vqqc6ucbt-6ML9Op_GpF4UTpSTt2uq/view"
+    },
+    "c14_extracellular_spikes.npy": {
+      "url": "https://drive.google.com/file/d/1k40CDRzWt__TzCvjZ96jYJwupzPkL0yJ/view"
+    },
+    "chanMap.mat": {
+      "url": "https://drive.google.com/file/d/1YRtXVpHSBlLcSHzarkR8qfmhRrm5tGk0/view"
+    }
+  },
+  "verified": {
+    "small_files_present_locally_and_hpc": true,
+    "sampling_frequency_hz": 30000,
+    "ground_truth_clock": "Extracellular Neuropixels sample indices at 30,000 Hz, as documented by the dataset authors; use directly without patch-clock conversion",
+    "n_ground_truth_spikes": 5428,
+    "raw_dtype": "little-endian int16",
+    "raw_channels": 384,
+    "connected_channels": 374,
+    "original_file_samples_per_channel": 32401361,
+    "duration_seconds": 1080.0453666666667,
+    "one_ms_tolerance_samples": 30,
+    "metadata_sha256": {
+      "c14_expt_meta.csv": "1ecaeed796e16d2ab25519dd336722c40bcfe96886e8090afe9fd72f7f5b3d67",
+      "c14_extracellular_spikes.npy": "1167c0f44ad9ca0d69a16edda433b59a6eb67e2e7ab2fd026f81db3ba2a48dec",
+      "chanMap.mat": "d18486b0d7634fc139fec90b10ef1aea0424ec7d70b1f9a07eeebd0848a921a1"
+    },
+    "first30s_on_hpc": {
+      "path": "/home/nazish.baliyan/frontier_lab/data/c14/c14_npx_first30s.bin",
+      "byte_range": "0-691199999/24884245248",
+      "http_status": 206,
+      "bytes": 691200000,
+      "sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+      "ground_truth_spikes_in_window": 103
+    },
+    "full_file_on_hpc": {
+      "path": "/home/nazish.baliyan/frontier_lab/data/c14/c14_npx_raw.bin",
+      "bytes": 24884245248,
+      "sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "http_status": 200,
+      "known_prefix_matches": true,
+      "download_report": "reports/c14-full-download-20261110T120025Z.json"
+    }
+  },
+  "full_transfer_attempts": [
+    "Direct Drive download returned a 2,040-byte HTML quota notice, not a recording.",
+    "A standard resume of the verified prefix returned curl exit 33; source did not deliver the remainder."
+  ],
+  "official_alternative": "https://crcns.org/data-sets/methods/spe-1/about-spe-1 (CRCNS account required)",
+  "remaining": "No missing C14 files; full-recording benchmarks are being started. Historical quota failures are retained above.",
+  "mearec_variants": "No recording-rate or channel-order confirmation in the new message or archive metadata; MEArec1/2 remain pending."
+}

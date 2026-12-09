@@ -1,0 +1,4 @@
+dataset,sorter,status,accuracy,runtime_seconds,repeat_run_agreement,notes
+C14,Kilosort4,awaiting_full_recording,,,,"Channel map, aligned ground truth, and first 30 seconds verified; diagnostic job 289284 completed. Full C14 raw file still unavailable; no full-recording scores."
+C27,Kilosort4,not_scheduled,,,,Historical candidate; latest instruction requires C14; no measurements
+C46,Kilosort4,not_scheduled,,,,Historical candidate; latest instruction requires C14; no measurements

@@ -1,0 +1,30 @@
+{
+  "algorithm": "Original SpyKING CIRCUS (v1)",
+  "version": "1.1.0",
+  "source_url": "https://github.com/spyking-circus/spyking-circus",
+  "reference_wheel_sha256": "dc841d81d91a1fa53635d8bdb2ef84bff5f6cc35e0dd4cad16ec19b92101b2e7",
+  "dataset": "c14-full",
+  "duration_seconds": 1080.0453666666667,
+  "sampling_frequency_hz": 30000,
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "params_sha256": "9956936452f029ce8cac9d669c6d606f1b517d41e0c504f25cff907ff6e5fd04",
+  "probe_sha256": "75fc3073a153d90443e751387be00f54238d10577a8dcaac5450d1743dcd404a",
+  "job_id": "289507",
+  "node": "ws-l3-007",
+  "compute": "CPU, 4 MPI ranks",
+  "command": [
+    "/home/nazish.baliyan/frontier_lab/.venv-spyking-circus-v1/bin/spyking-circus",
+    "/home/nazish.baliyan/frontier_lab/results/c14-full_spyking_circus_v1_289507_run-1/recording.bin",
+    "-c",
+    "4"
+  ],
+  "run_label": "run-1",
+  "runner_sha256": "556425fb2e85ec2bed066e37470122ccbac4c560dac01aef117fdfccda882ffc",
+  "seed_policy": "Unmodified upstream fixed stage seeds and MPI-rank seeds; no external seed override. Keep MPI rank count fixed across repeats.",
+  "accuracy_tolerance_ms": 1.0,
+  "accuracy_tolerance_samples": 30,
+  "timing_scope": "Single CPU reference CLI process including preprocessing, sorting and HDF5 saving. Diagnostic only; no comparison with the GPU timings is implied.",
+  "status": "sorting_failed",
+  "process_seconds": 1140.9237918709987,
+  "exit_code": 0
+}

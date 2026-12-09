@@ -1,0 +1,1 @@
+Original Tridesclous 1.7.0: both full C14 runs completed and independently verified; accuracy 47.53% / 48.06%, repeatability 0.637292; outputs differ between runs. Full job 292135. Accuracy covers one paired neuron at 1 ms. See reports/tridesclous_setup.json and reports/C14_BENCHMARK_REPORT.txt. This is an upstream CPU benchmark adapter, not a native TorchBCI port.

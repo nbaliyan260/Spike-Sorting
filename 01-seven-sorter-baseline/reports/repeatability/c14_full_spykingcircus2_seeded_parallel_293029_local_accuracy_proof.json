@@ -1,0 +1,76 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "/opt/anaconda3/bin/python3",
+  "benchmark_file": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_spykingcircus2_seeded_parallel_293029/benchmark.json",
+  "benchmark_sha256": "dfcd23fab91bf87c8e68f16806c1e6e644ae0fc48f703cedb2955afab4d2e0b2",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "full",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "ground_truth_spikes": 5428,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_spykingcircus2_seeded_parallel_293029/run-1",
+      "independent_score": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512
+      },
+      "sorted_spikes": 872501,
+      "sorted_units": 279,
+      "sample_range": [
+        20,
+        32401353
+      ],
+      "spikes_per_time_decile": [
+        86981,
+        88071,
+        84843,
+        91329,
+        85854,
+        85586,
+        85124,
+        87598,
+        87288,
+        89827
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_spykingcircus2_seeded_parallel_293029/run-2",
+      "independent_score": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512
+      },
+      "sorted_spikes": 872501,
+      "sorted_units": 279,
+      "sample_range": [
+        20,
+        32401353
+      ],
+      "spikes_per_time_decile": [
+        86981,
+        88071,
+        84843,
+        91329,
+        85854,
+        85586,
+        85124,
+        87598,
+        87288,
+        89827
+      ]
+    }
+  ],
+  "exact_spike_times": true,
+  "exact_labels": true
+}

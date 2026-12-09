@@ -1,0 +1,75 @@
+{
+  "as_of": "2026-11-10 Asia/Dubai",
+  "c14_scope": "First 30 seconds only; both sorters use the same raw bytes and 103 labelled events of one paired neuron. Do not extrapolate to full C14.",
+  "c14_matching": {
+    "sampling_frequency_hz": 30000,
+    "tolerance_ms": 1.0,
+    "tolerance_samples": 30,
+    "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421"
+  },
+  "c14": [
+    {
+      "sorter": "TorchBCI Kilosort4",
+      "hardware": "RTX 5000 Ada 32 GB; same node for two processes",
+      "paired_accuracy": {
+        "matched_unit": 53,
+        "tp": 86,
+        "fp": 488,
+        "fn": 17,
+        "accuracy": 0.1455160744500846,
+        "precision": 0.14982578397212543,
+        "recall": 0.8349514563106796,
+        "f1": 0.25406203840472674,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 21856,
+        "total_sorted_units": 81
+      },
+      "same_seed_repeatability": {
+        "defined": true,
+        "reproducibility_score": 1.0,
+        "R_units": 1.0,
+        "R_F1": 1.0,
+        "R_spikes": 1.0,
+        "tolerance_samples": 1,
+        "good_unit_f1_strictly_greater_than": 0.95,
+        "exact_spike_times": true,
+        "exact_labels": true
+      },
+      "result": "reports/hpc_2026-11-10/results/c14_first30s_ks4_289284/benchmark.json"
+    },
+    {
+      "sorter": "Original SpyKING CIRCUS 1.1.0",
+      "hardware": "CPU, four MPI ranks",
+      "paired_accuracy": {
+        "matched_unit": 46,
+        "tp": 86,
+        "fp": 5,
+        "fn": 17,
+        "accuracy": 0.7962962962962963,
+        "precision": 0.945054945054945,
+        "recall": 0.8349514563106796,
+        "f1": 0.8865979381443299,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 11440,
+        "total_sorted_units": 99
+      },
+      "same_seed_repeatability": null,
+      "result": "reports/hpc_2026-11-10/results/c14-first30s_spyking_circus_v1_289351/benchmark.json"
+    }
+  ],
+  "mearec0_original_spyking_circus": {
+    "accuracy": {
+      "tp": 1368,
+      "fp": 0,
+      "fn": 57,
+      "accuracy": 0.96,
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9795918367346939
+    },
+    "result": "reports/hpc_2026-11-10/results/mearec0_spyking_circus_v1_289347/benchmark.json"
+  },
+  "timing_status": "Diagnostic elapsed times are in each result. No official repeated timing or CPU-versus-GPU speedup claim.",
+  "full_c14_status": "Awaiting an accessible raw recording; 24,884,245,248 bytes expected. Public Drive returned a quota notice for the full file.",
+  "simulation_metadata_status": "MEArec1/2 clocks, encoding and channel-to-coordinate order remain unconfirmed."
+}

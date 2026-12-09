@@ -1,0 +1,23 @@
+{
+  "method": "Independent sparse maximum bipartite event matching for every recovered cluster; inclusive 30-sample window",
+  "dataset": "C14 first30s",
+  "job": "289508",
+  "independently_verified_runs": [
+    {
+      "label": 23,
+      "tp": 29,
+      "fp": 17,
+      "fn": 74,
+      "accuracy": 0.24166666666666667
+    },
+    {
+      "label": 23,
+      "tp": 29,
+      "fp": 17,
+      "fn": 74,
+      "accuracy": 0.24166666666666667
+    }
+  ],
+  "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "all_passed": true
+}

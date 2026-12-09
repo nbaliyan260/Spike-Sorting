@@ -1,0 +1,1 @@
+EXCLUDED CONFIGURATION: this run used an empty adjacency graph caused by unsigned coordinate subtraction. Numerical score checks did not validate the intended probe graph. Do not use this result as the intended Klusta C14 baseline. See reports/klusta_graph_validation.json. Original artifacts are preserved.

@@ -1,0 +1,6 @@
+{
+  "control": "Seed matched-filter noise calibration sampling; retain five chunks",
+  "seed": 42,
+  "helper_sha256": "ce069f00da48989c94e22c8a593da5aded9331ee8b8f5d61b79f625822064e6f",
+  "upstream_files_modified": false
+}

@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-10T22:00:05.448476+00:00",
+  "artifact_checks_passed": true,
+  "benchmark_sha256": "a55506d0348f4a7f196a6a662e3c62bcec201a44f354634aba2749c1d185e67f",
+  "proof_file": "reports/klusta_c14_first30s_290139_independent.json",
+  "window": "first30s",
+  "identical_configurations": true,
+  "exact_spike_times": true,
+  "exact_labels": true,
+  "weighted_repeatability_needs_separate_review": false,
+  "runs": [
+    {
+      "run": 1,
+      "accuracy": 0.06031528444139822,
+      "probe_geometry_verified": true,
+      "upstream_export_hash_verified": true,
+      "actual_prm_matches_record": true
+    },
+    {
+      "run": 2,
+      "accuracy": 0.06031528444139822,
+      "probe_geometry_verified": true,
+      "upstream_export_hash_verified": true,
+      "actual_prm_matches_record": true
+    }
+  ]
+}

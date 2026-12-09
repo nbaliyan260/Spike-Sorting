@@ -1,0 +1,11 @@
+{
+  "torchbci_root": "repos/lab/torchbci",
+  "accuracy_evaluator": null,
+  "accuracy_tolerance_samples": null,
+  "ground_truth_time_units": null,
+  "datasets": {
+    "C14": {"raw_file": null, "ground_truth_file": null, "probe_file": null, "sampling_frequency_hz": null, "n_channels": null, "dtype": null},
+    "C27": {"raw_file": null, "ground_truth_file": null, "probe_file": null, "sampling_frequency_hz": null, "n_channels": null, "dtype": null},
+    "C46": {"raw_file": null, "ground_truth_file": null, "probe_file": null, "sampling_frequency_hz": null, "n_channels": null, "dtype": null}
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "/home/nazish.baliyan/frontier_lab/.venv-klusta/bin/python",
+  "benchmark_file": "/home/nazish.baliyan/frontier_lab/results/c14_full_klusta_290141/benchmark.json",
+  "benchmark_sha256": "e4527f8238264e6ae03cc700a6c23cf856cc0fdec3592063410fa10dea6c89d9",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "full",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "ground_truth_spikes": 5428,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/home/nazish.baliyan/frontier_lab/results/c14_full_klusta_290141/run-1",
+      "independent_score": {
+        "matched_unit": 104,
+        "tp": 3024,
+        "fp": 1927,
+        "fn": 2404,
+        "accuracy": 0.41114887831407204
+      },
+      "sorted_spikes": 603862,
+      "sorted_units": 133,
+      "sample_range": [
+        270,
+        32400684
+      ],
+      "spikes_per_time_decile": [
+        63185,
+        62184,
+        59261,
+        66624,
+        62114,
+        57599,
+        57357,
+        60157,
+        57204,
+        58177
+      ],
+      "probe_geometry": {
+        "verified": true,
+        "edge_counts": [
+          495,
+          486,
+          487,
+          495,
+          493,
+          406
+        ],
+        "method": "Source-coordinate integer-distance oracle"
+      },
+      "upstream_export": {
+        "verified": true,
+        "kwik_sha256": "e0311341c1100e43d7a7e9bfaad7dfaacee38c6c9d74c5206eb54c1f3e65d991",
+        "normalized_units": 133,
+        "excluded_upstream_cluster": 0
+      }
+    },
+    {
+      "run": 2,
+      "result_dir": "/home/nazish.baliyan/frontier_lab/results/c14_full_klusta_290141/run-2",
+      "independent_score": {
+        "matched_unit": 104,
+        "tp": 3024,
+        "fp": 1927,
+        "fn": 2404,
+        "accuracy": 0.41114887831407204
+      },
+      "sorted_spikes": 603862,
+      "sorted_units": 133,
+      "sample_range": [
+        270,
+        32400684
+      ],
+      "spikes_per_time_decile": [
+        63185,
+        62184,
+        59261,
+        66624,
+        62114,
+        57599,
+        57357,
+        60157,
+        57204,
+        58177
+      ],
+      "probe_geometry": {
+        "verified": true,
+        "edge_counts": [
+          495,
+          486,
+          487,
+          495,
+          493,
+          406
+        ],
+        "method": "Source-coordinate integer-distance oracle"
+      },
+      "upstream_export": {
+        "verified": true,
+        "kwik_sha256": "ebd47f1284a628043b78143c615d747e50257bf0c5da69b2dee26cde6391575f",
+        "normalized_units": 133,
+        "excluded_upstream_cluster": 0
+      }
+    }
+  ],
+  "exact_spike_times": true,
+  "exact_labels": true
+}

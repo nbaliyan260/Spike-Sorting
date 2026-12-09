@@ -1,0 +1,35 @@
+CURRENT VERIFIED STATUS
+Klusta full C14 job 290141 is complete: two independently verified runs, accuracy 41.11% / 41.11%, identical spike times and labels (repeatability 1.0), diagnostic process times 28543.41 / 28406.03 seconds. Local artifacts match the HPC proof. This is the upstream CPU implementation with the pinned SpikeInterface preset and six fixed spatial groups; it is not a native TorchBCI port. Accuracy refers to C14’s one paired neuron. The earlier empty-graph 40.11% diagnostic remains excluded.
+
+HISTORICAL SETUP NOTES
+Klusta C14 — correction in progress
+
+The previously reported 40.11% first-30-second result is excluded from the intended baseline.
+Unsigned coordinate arithmetic produced an empty neighbor graph. Full job 289868
+and report job 289871 were cancelled; original artifacts are preserved.
+
+The adapter now converts coordinates to float64 and rejects disconnected groups.
+An independent Python integer-distance oracle confirms all six graphs.
+The corrected diagnostic is being rerun before another full-recording pair.
+See reports/klusta_setup.json and reports/klusta_graph_validation.json.
+
+Current diagnostic: 290139, corrected graph and pinned SpikeInterface preset.
+Full pair: 290141, after successful diagnostic+verification, 24h limit, 4 CPUs, 64 GiB.
+Earlier corrected 500-starting-cluster attempt 290009 cancelled before results; source snapshot preserved.
+Preset verified against official integration at commit 49a72b9cfb541e1b20dc16df141e714a61f6a4ad.
+
+Diagnostic 290139 completed: accuracy 6.031528444% each, exact same outputs, repeatability 1.0.
+Both runs passed independent geometry, KWIK export and spike-matching checks.
+The full 1080.045-second pair 290141 is RUNNING; report job 290146 follows. No full score exists yet.
+
+11 November connection interruption: hostname no longer resolves; FortiClient disconnected.
+Last observed 10 November 23:27 Dubai: full run 1 feature extraction 63%.
+Current remote outcome unverified. Reconnect and inspect existing jobs 290141/290146; do not duplicate the benchmark.
+
+REPRODUCTION COMMANDS (do not duplicate the currently active job):
+Short diagnostic: sbatch scripts/hpc_klusta_c14.sbatch first30s
+Full pair: sbatch --time=24:00:00 --mem=64G scripts/hpc_klusta_c14.sbatch full
+The generic batch script defaults to four hours; use the full-pair override above.
+
+11 November automatic completion collection
+Latest request: finish Klusta on full C14. Network restored (11 November): VPN and SSH are working. At 2026-11-11 03:09:51 Dubai, full job 290141 was still in run 1, channel group 3/6; 0/2 full runs completed. Report job 290146 remains dependent. Local monitor PID 65297 (verify its command before acting on that PID) runs scripts/monitor_klusta_job.py 290141 290146 --collect-on-completion and writes reports/klusta_live_status.json. It reconnects for each check. When both jobs end, scripts/collect_klusta_completion.py downloads selected outputs, checks them against the independent HPC proof, and updates local reports/context and their HPC copies only after validation. Collection transport errors retry; validation failures save reports/klusta_completion_290141/collection_status.json as needs_review. A temporary AC-only sleep assertion is bound to the monitor and ends when it exits. Continue the existing jobs; do not submit duplicates.

@@ -1,0 +1,7 @@
+_local/
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.venv/
+/01-seven-sorter-baseline/data

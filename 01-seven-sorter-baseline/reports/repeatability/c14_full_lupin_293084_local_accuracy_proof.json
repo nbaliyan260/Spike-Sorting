@@ -1,0 +1,76 @@
+{
+  "all_checked_runs_passed": true,
+  "benchmark_status": "completed",
+  "verification_interpreter": "/opt/anaconda3/bin/python3",
+  "benchmark_file": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_lupin_293084/benchmark.json",
+  "benchmark_sha256": "552c0a5e40f959bdcdeea7464f5047ab35b38a819f833b10b64cccec3a7ae1aa",
+  "verifier_sha256": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+  "dataset": "C14",
+  "window": "full",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "ground_truth_spikes": 5428,
+  "accuracy_tolerance_samples": 30,
+  "method": "Sparse maximum bipartite event matching for every recovered cluster; independent of the benchmark's two-pointer implementation",
+  "runs": [
+    {
+      "run": 1,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_lupin_293084/run-1",
+      "independent_score": {
+        "matched_unit": 322,
+        "tp": 3979,
+        "fp": 358,
+        "fn": 1449,
+        "accuracy": 0.6876944348427239
+      },
+      "sorted_spikes": 1311364,
+      "sorted_units": 449,
+      "sample_range": [
+        260,
+        32401355
+      ],
+      "spikes_per_time_decile": [
+        131242,
+        134321,
+        125243,
+        145592,
+        133309,
+        124674,
+        125354,
+        135940,
+        127486,
+        128203
+      ]
+    },
+    {
+      "run": 2,
+      "result_dir": "/Users/nazishbaliyan/Desktop/frontier_lab/results/c14_full_lupin_293084/run-2",
+      "independent_score": {
+        "matched_unit": 420,
+        "tp": 4191,
+        "fp": 198,
+        "fn": 1237,
+        "accuracy": 0.7449342339139708
+      },
+      "sorted_spikes": 1396530,
+      "sorted_units": 456,
+      "sample_range": [
+        260,
+        32401355
+      ],
+      "spikes_per_time_decile": [
+        140007,
+        142847,
+        133097,
+        155048,
+        142063,
+        132717,
+        133708,
+        144617,
+        136105,
+        136321
+      ]
+    }
+  ],
+  "exact_spike_times": false,
+  "exact_labels": false
+}

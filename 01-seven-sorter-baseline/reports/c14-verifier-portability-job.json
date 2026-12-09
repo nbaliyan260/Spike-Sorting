@@ -1,0 +1,8 @@
+{
+  "job_id": "289777",
+  "purpose": "Validate the portable verifier against the HPC manifest ground-truth path in the existing environment",
+  "algorithm_runs_added": 0,
+  "reference_result": "results/c14_full_herdingspikes_289512/benchmark.json",
+  "output": "reports/herdingspikes_c14_full_independent_hpc.json",
+  "status": "passed"
+}

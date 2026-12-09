@@ -1,0 +1,19 @@
+{
+  "all_passed": true,
+  "scope": "Configuration identity only; second output still running",
+  "checks": {
+    "initial_parameters_equal_after_normalizing_probe_path": true,
+    "same_raw_sha256": true,
+    "same_probe_sha256": true,
+    "same_runner_sha256": true,
+    "same_version": true,
+    "same_reference_wheel_sha256": true,
+    "same_sampling_frequency_hz": true,
+    "same_accuracy_tolerance_samples": true,
+    "same_seed_policy": true,
+    "same_compute": true,
+    "same_node": true,
+    "same_memory_configuration": true
+  },
+  "initial_parameters": "Reconstructed from pinned defaults and validated against recorded pre-run SHA256, since upstream edits completion flags"
+}

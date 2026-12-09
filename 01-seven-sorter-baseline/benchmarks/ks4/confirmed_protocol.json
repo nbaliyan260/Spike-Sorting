@@ -1,0 +1,133 @@
+{
+  "recorded_on": "2026-10-29",
+  "required_next_dataset": "C14",
+  "dataset_status": "full_C14_downloaded_and_validated_on_HPC",
+  "additional_real_recordings_required": null,
+  "gpu": {
+    "model": "NVIDIA RTX 5000 Ada Generation",
+    "memory_gb_class": 32,
+    "accepted_for_benchmarks": true,
+    "existing_partition": "ws-ia",
+    "record_exact_node_and_device_per_run": true
+  },
+  "accuracy": {
+    "tolerance_ms": 1.0,
+    "tolerance_samples_rule": "Derive from the verified recording sample clock: fs_hz * 0.001; do not copy the MEArec0 sample count to C14",
+    "examples": {
+      "fs_32000_hz": 32,
+      "fs_30000_hz": 30
+    },
+    "c14_prepared_file_sampling_frequency_hz": null,
+    "original_dataset_documented_sampling_frequency_hz": 30000,
+    "original_documentation": "https://github.com/kampff-lab/sc.io/tree/master/Paired%20Recordings",
+    "ground_truth_clock_and_alignment": "Downloaded original c14_extracellular_spikes.npy already uses 30 kHz extracellular sample indices. A different lab-prepared file needs independent verification.",
+    "paired_neuron_scoring": "C14 has ground truth for one paired neuron; report the matching cluster's accuracy, not a whole-recording multi-neuron accuracy",
+    "verified_original_c14_sampling_frequency_hz": 30000
+  },
+  "unchanged_working_settings": {
+    "algorithm": "existing TorchBCI Kilosort4",
+    "branch": "torchbci-module",
+    "commit": "29b5064359a545da66f695020233e3641dd87124",
+    "seed": 42,
+    "determinism_mode": "relaxed-determinism",
+    "memory_optimization": true,
+    "initial_same_seed_processes": 2,
+    "repeatability_tolerance_samples": 1,
+    "unit_match_f1_threshold_strict": 0.95
+  },
+  "c14_benchmark_executed": true,
+  "last_confirmed_on": "2026-11-10",
+  "c14_dataset_config": "benchmarks/c14/dataset.json",
+  "acquisition_report": "reports/c14_acquisition.json",
+  "next_sorter": {
+    "name": "Original SpyKING CIRCUS (v1)",
+    "upstream_repository": "https://github.com/spyking-circus/spyking-circus",
+    "reference_release": "1.1.0",
+    "scope": "Establish the upstream CPU reference first; SpyKING CIRCUS 2 in SpikeSortTune is a separate implementation."
+  },
+  "c14_diagnostic": {
+    "status": "completed",
+    "job_id": "289284",
+    "result": "reports/hpc_2026-11-10/results/c14_first30s_ks4_289284/benchmark.json",
+    "scope": "first 30 seconds only"
+  },
+  "spyking_circus_mearec0_reference": {
+    "status": "completed",
+    "job_id": "289347",
+    "result": "reports/hpc_2026-11-10/results/mearec0_spyking_circus_v1_289347/benchmark.json"
+  },
+  "spyking_circus_c14_diagnostic": {
+    "status": "completed",
+    "job_id": "289351",
+    "result": "reports/hpc_2026-11-10/results/c14-first30s_spyking_circus_v1_289351/benchmark.json",
+    "scope": "first 30 seconds only"
+  },
+  "latest_comparison": "reports/c14_full_comparison.json",
+  "additional_sorter_selected": {
+    "name": "HerdingSpikes2 Lightning",
+    "reference_release": "0.4.6",
+    "wrapper": "Custom benchmark adapter calls unmodified upstream stages; standard SI wrapper is not used",
+    "scope": "C14 benchmark adapter and upstream runs; no native TorchBCI rewrite claimed.",
+    "status": "full_C14_pair_completed_and_verified",
+    "job_id": "289512",
+    "reader_and_defaults": "SpikeInterface 0.105.4"
+  },
+  "latest_scope": {
+    "priority_dataset": "C14",
+    "exclude_new_implementation": [
+      "MountainSort",
+      "Combinato",
+      "Kilosort3"
+    ],
+    "baseline_algorithms": [
+      "TorchBCI Kilosort4",
+      "original SpyKING CIRCUS 1.1.0"
+    ]
+  },
+  "c14_full_kilosort4": {
+    "status": "completed",
+    "job_id": "289506",
+    "result": "reports/hpc_2026-11-10/results/c14_full_ks4_289506/benchmark.json",
+    "verification": "reports/kilosort4_c14_full_verification.json"
+  },
+  "c14_full_spyking_circus": {
+    "status": "completed",
+    "job_id": "289589",
+    "result": "reports/hpc_2026-11-10/results/c14_full_circus_pair_289589/benchmark.json",
+    "verification": "reports/circus_c14_full_verification.json",
+    "memory_configuration": {
+      "memory_usage": 0.019985945109740628,
+      "default_memory_usage": 0.1,
+      "maximum_clustering_chunk_seconds": 30.0,
+      "maximum_clustering_chunk_samples": 900000,
+      "host_physical_memory_bytes": 269469368320,
+      "local_mpi_ranks": 4,
+      "reason": "Bound upstream buffers within the Slurm allocation after full-C14 default chunking exceeded 64 GiB",
+      "scope": "Memory configuration override; chunk boundaries can affect sampling and outputs. Scientific thresholds remain unchanged."
+    }
+  },
+  "c14_full_herdingspikes": {
+    "status": "completed",
+    "job_id": "289512",
+    "result": "reports/hpc_2026-11-10/results/c14_full_herdingspikes_289512/benchmark.json",
+    "verification": "reports/herdingspikes_c14_full_independent.json"
+  },
+  "latest_batch_status": "completed_four_full_pairs_independently_verified",
+  "next_requested_sorter": {
+    "name": "Klusta",
+    "status": "full_C14_pair_completed_and_verified",
+    "record": "reports/klusta_setup.json",
+    "invalidated_full_job": "289868",
+    "diagnostic_job": "290139",
+    "full_job": "290141",
+    "diagnostic_status": "completed_and_independently_verified",
+    "diagnostic_verification": "reports/klusta_c14_first30s_290139_independent.json",
+    "report_job": "290146",
+    "verification": "reports/klusta_c14_full_290141_independent.json"
+  },
+  "previous_requested_sorter": {
+    "name": "OSort",
+    "status": "blocked_matlab_license",
+    "record": "reports/osort_setup.json"
+  }
+}

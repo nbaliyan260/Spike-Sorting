@@ -1,0 +1,34 @@
+{
+  "preset_source": {
+    "repository": "https://github.com/SpikeInterface/spikeinterface",
+    "commit": "49a72b9cfb541e1b20dc16df141e714a61f6a4ad",
+    "files": [
+      "src/spikeinterface/sorters/external/klusta.py",
+      "src/spikeinterface/sorters/external/klusta_config_default.prm"
+    ],
+    "note": "Detection/clustering preset from the pinned integration; custom explicit spatial grouping and CPU count."
+  },
+  "verified_against_pinned_template": true,
+  "detection_overrides": {
+    "chunk_size_seconds": 3,
+    "chunk_overlap_seconds": 0.015,
+    "n_excerpts": 50,
+    "excerpt_size_seconds": 1,
+    "threshold_strong_std_factor": 5,
+    "threshold_weak_std_factor": 2,
+    "detect_spikes": "negative",
+    "connected_component_join_size": 1,
+    "extract_s_before": 16,
+    "extract_s_after": 32,
+    "n_features_per_channel": 3,
+    "pca_n_waveforms_max": 10000
+  },
+  "clustering_overrides": {
+    "num_starting_clusters": 50
+  },
+  "files_sha256": {
+    "klusta.py": "3500f0131113eb2e54137e1f37f31e0effccce7a13e77c18cec60c70b59ba1cd",
+    "klusta_config_default.prm": "22b7df7a85ff88a2cc83f7dd370785d41c29f00a4ddd6814cbc37dd0bcd6349b"
+  },
+  "selection_reason": "Documented integration configuration selected for a practical CPU reference baseline before examining corrected accuracy; no ground-truth tuning."
+}

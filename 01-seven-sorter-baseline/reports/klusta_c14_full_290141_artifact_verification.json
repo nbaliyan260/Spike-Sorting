@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-11-11T16:24:06.767205+00:00",
+  "artifact_checks_passed": true,
+  "benchmark_sha256": "e4527f8238264e6ae03cc700a6c23cf856cc0fdec3592063410fa10dea6c89d9",
+  "proof_file": "/Users/nazishbaliyan/Desktop/frontier_lab/reports/klusta_completion_290141/klusta_c14_full_290141_independent.json",
+  "window": "full",
+  "identical_configurations": true,
+  "exact_spike_times": true,
+  "exact_labels": true,
+  "weighted_repeatability_needs_separate_review": false,
+  "runs": [
+    {
+      "run": 1,
+      "accuracy": 0.41114887831407204,
+      "probe_geometry_verified": true,
+      "upstream_export_hash_verified": true,
+      "actual_prm_matches_record": true
+    },
+    {
+      "run": 2,
+      "accuracy": 0.41114887831407204,
+      "probe_geometry_verified": true,
+      "upstream_export_hash_verified": true,
+      "actual_prm_matches_record": true
+    }
+  ]
+}

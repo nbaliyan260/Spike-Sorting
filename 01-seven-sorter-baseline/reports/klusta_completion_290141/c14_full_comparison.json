@@ -1,0 +1,314 @@
+{
+  "updated_at_utc": "2026-11-11T09:36:46.085056+00:00",
+  "status": "completed_four_full_pairs_independently_verified",
+  "dataset": "C14",
+  "window": "full",
+  "duration_seconds": 1080.0453666666667,
+  "sampling_frequency_hz": 30000,
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "ground_truth_neurons": 1,
+  "ground_truth_spikes": 5428,
+  "accuracy_definition": "Best recovered cluster: TP / (TP + FP + FN), one-to-one spike matching",
+  "accuracy_tolerance_ms": 1,
+  "accuracy_tolerance_samples": 30,
+  "runs_per_sorter": 2,
+  "sorters": [
+    {
+      "algorithm": "TorchBCI Kilosort4",
+      "job_id": "289506",
+      "compute": "RTX 5000 Ada GPU",
+      "status": "completed",
+      "result": "reports/hpc_2026-11-10/results/c14_full_ks4_289506/benchmark.json",
+      "node": "ws-l1-008",
+      "runs": [
+        {
+          "accuracy": {
+            "matched_unit": 651,
+            "tp": 4078,
+            "fp": 309,
+            "fn": 1350,
+            "accuracy": 0.7108244727209343,
+            "precision": 0.9295646227490312,
+            "recall": 0.7512896094325718,
+            "f1": 0.8309730005094244,
+            "ground_truth_spikes": 5428,
+            "total_sorted_spikes": 1100254,
+            "total_sorted_units": 787
+          },
+          "process_seconds": 801.0370909729972
+        },
+        {
+          "accuracy": {
+            "matched_unit": 651,
+            "tp": 4078,
+            "fp": 309,
+            "fn": 1350,
+            "accuracy": 0.7108244727209343,
+            "precision": 0.9295646227490312,
+            "recall": 0.7512896094325718,
+            "f1": 0.8309730005094244,
+            "ground_truth_spikes": 5428,
+            "total_sorted_spikes": 1100254,
+            "total_sorted_units": 787
+          },
+          "process_seconds": 800.2921141990082
+        }
+      ],
+      "repeatability": {
+        "defined": true,
+        "reproducibility_score": 1.0,
+        "R_units": 1.0,
+        "R_F1": 1.0,
+        "R_spikes": 1.0,
+        "tolerance_samples": 1,
+        "good_unit_f1_strictly_greater_than": 0.95,
+        "exact_spike_times": true,
+        "exact_labels": true
+      },
+      "timing_scope": "Separate CLI process wall time, including imports, loading, sorting and Phy saving; excludes scoring and curator export. Two diagnostic times, not a repeated timing study.",
+      "independent_verification": "reports/kilosort4_c14_full_verification.json",
+      "independently_verified": true,
+      "completed_runs": 2,
+      "verification_scope": "Both full-recording runs; independent event matching and exact output-array comparison"
+    },
+    {
+      "algorithm": "Original SpyKING CIRCUS 1.1.0",
+      "job_id": "289589",
+      "compute": "CPU, four MPI ranks",
+      "status": "completed",
+      "result": "reports/hpc_2026-11-10/results/c14_full_circus_pair_289589/benchmark.json",
+      "failed_previous_job": "289507",
+      "memory_configuration": {
+        "memory_usage": 0.019985945109740628,
+        "default_memory_usage": 0.1,
+        "maximum_clustering_chunk_seconds": 30.0,
+        "maximum_clustering_chunk_samples": 900000,
+        "host_physical_memory_bytes": 269469368320,
+        "local_mpi_ranks": 4,
+        "reason": "Bound upstream buffers within the Slurm allocation after full-C14 default chunking exceeded 64 GiB",
+        "scope": "Memory configuration override; chunk boundaries can affect sampling and outputs. Scientific thresholds remain unchanged."
+      },
+      "completed_runs": 2,
+      "node": "ws-l3-007",
+      "runs": [
+        {
+          "accuracy": {
+            "matched_unit": 195,
+            "tp": 4579,
+            "fp": 391,
+            "fn": 849,
+            "accuracy": 0.7869049664890875,
+            "precision": 0.921327967806841,
+            "recall": 0.8435887988209285,
+            "f1": 0.8807462973648779,
+            "ground_truth_spikes": 5428,
+            "total_sorted_spikes": 845116,
+            "total_sorted_units": 439
+          },
+          "process_seconds": 2974.9074393970077,
+          "memory_configuration": {
+            "memory_usage": 0.019985945109740628,
+            "default_memory_usage": 0.1,
+            "maximum_clustering_chunk_seconds": 30.0,
+            "maximum_clustering_chunk_samples": 900000,
+            "host_physical_memory_bytes": 269469368320,
+            "local_mpi_ranks": 4,
+            "reason": "Bound upstream buffers within the Slurm allocation after full-C14 default chunking exceeded 64 GiB",
+            "scope": "Memory configuration override; chunk boundaries can affect sampling and outputs. Scientific thresholds remain unchanged."
+          }
+        },
+        {
+          "accuracy": {
+            "matched_unit": 195,
+            "tp": 4579,
+            "fp": 391,
+            "fn": 849,
+            "accuracy": 0.7869049664890875,
+            "precision": 0.921327967806841,
+            "recall": 0.8435887988209285,
+            "f1": 0.8807462973648779,
+            "ground_truth_spikes": 5428,
+            "total_sorted_spikes": 845116,
+            "total_sorted_units": 439
+          },
+          "process_seconds": 2966.7354891400028,
+          "memory_configuration": {
+            "memory_usage": 0.019985945109740628,
+            "default_memory_usage": 0.1,
+            "maximum_clustering_chunk_seconds": 30.0,
+            "maximum_clustering_chunk_samples": 900000,
+            "host_physical_memory_bytes": 269469368320,
+            "local_mpi_ranks": 4,
+            "reason": "Bound upstream buffers within the Slurm allocation after full-C14 default chunking exceeded 64 GiB",
+            "scope": "Memory configuration override; chunk boundaries can affect sampling and outputs. Scientific thresholds remain unchanged."
+          }
+        }
+      ],
+      "repeatability": {
+        "defined": true,
+        "reproducibility_score": 1.0,
+        "R_units": 1.0,
+        "R_F1": 1.0,
+        "R_spikes": 1.0,
+        "tolerance_samples": 1,
+        "good_unit_f1_strictly_greater_than": 0.95,
+        "exact_spike_times": true,
+        "exact_labels": true
+      },
+      "independent_verification": "reports/circus_c14_full_verification.json",
+      "verification_scope": "Both full-recording runs; independent event matching and exact output-array comparison",
+      "timing_scope": "Single CPU reference CLI process including preprocessing, sorting and HDF5 saving. Diagnostic only; no comparison with the GPU timings is implied.",
+      "artifact_verification": "reports/circus_c14_full_artifact_verification.json",
+      "independently_verified": true
+    },
+    {
+      "algorithm": "HerdingSpikes2 Lightning 0.4.6",
+      "job_id": "289512",
+      "compute": "CPU, four allocated cores",
+      "status": "completed",
+      "result": "reports/hpc_2026-11-10/results/c14_full_herdingspikes_289512/benchmark.json",
+      "node": "ws-l3-007",
+      "runs": [
+        {
+          "accuracy": {
+            "matched_unit": 79,
+            "tp": 251,
+            "fp": 64,
+            "fn": 5177,
+            "accuracy": 0.045702840495265844,
+            "precision": 0.7968253968253968,
+            "recall": 0.04624170965364775,
+            "f1": 0.08741076092634512,
+            "ground_truth_spikes": 5428,
+            "total_sorted_spikes": 169384,
+            "total_sorted_units": 652
+          },
+          "process_seconds": 189.1567172799987
+        },
+        {
+          "accuracy": {
+            "matched_unit": 79,
+            "tp": 251,
+            "fp": 64,
+            "fn": 5177,
+            "accuracy": 0.045702840495265844,
+            "precision": 0.7968253968253968,
+            "recall": 0.04624170965364775,
+            "f1": 0.08741076092634512,
+            "ground_truth_spikes": 5428,
+            "total_sorted_spikes": 169384,
+            "total_sorted_units": 652
+          },
+          "process_seconds": 194.45104218700726
+        }
+      ],
+      "repeatability": {
+        "defined": true,
+        "reproducibility_score": 1.0,
+        "R_units": 1.0,
+        "R_F1": 1.0,
+        "R_spikes": 1.0,
+        "tolerance_samples": 1,
+        "good_unit_f1_strictly_greater_than": 0.95,
+        "exact_spike_times": true,
+        "exact_labels": true
+      },
+      "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+      "independent_verification": "reports/herdingspikes_c14_full_independent.json",
+      "independently_verified": true,
+      "completed_runs": 2,
+      "verification_scope": "Both full-recording runs; independent event matching and exact output-array comparison"
+    },
+    {
+      "algorithm": "Klusta 3.0.16 / KlustaKwik2 0.2.7",
+      "job_id": "290141",
+      "compute": "CPU, 4 allocated cores",
+      "status": "completed",
+      "completed_runs": 2,
+      "node": "ws-l3-007",
+      "result": "results/c14_full_klusta_290141/benchmark.json",
+      "runs": [
+        {
+          "accuracy": {
+            "matched_unit": 104,
+            "tp": 3024,
+            "fp": 1927,
+            "fn": 2404,
+            "accuracy": 0.41114887831407204,
+            "precision": 0.6107856998586144,
+            "recall": 0.5571112748710391,
+            "f1": 0.5827150977936217,
+            "ground_truth_spikes": 5428,
+            "total_sorted_spikes": 603862,
+            "total_sorted_units": 133
+          },
+          "process_seconds": 28543.41395849301
+        },
+        {
+          "accuracy": {
+            "matched_unit": 104,
+            "tp": 3024,
+            "fp": 1927,
+            "fn": 2404,
+            "accuracy": 0.41114887831407204,
+            "precision": 0.6107856998586144,
+            "recall": 0.5571112748710391,
+            "f1": 0.5827150977936217,
+            "ground_truth_spikes": 5428,
+            "total_sorted_spikes": 603862,
+            "total_sorted_units": 133
+          },
+          "process_seconds": 28406.03290664
+        }
+      ],
+      "repeatability": {
+        "defined": true,
+        "reproducibility_score": 1.0,
+        "R_units": 1.0,
+        "R_F1": 1.0,
+        "R_spikes": 1.0,
+        "tolerance_samples": 1,
+        "good_unit_f1_strictly_greater_than": 0.95,
+        "exact_spike_times": true,
+        "exact_labels": true
+      },
+      "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+      "independent_verification": "reports/klusta_c14_full_290141_independent.json",
+      "independently_verified": true,
+      "verification_scope": "Both full-recording runs; independent spike matching, probe geometry, upstream KWIK export, and exact output-array comparison",
+      "configuration_notes": [
+        "Pinned SpikeInterface detection/clustering preset, including 50 starting clusters; not all upstream defaults.",
+        "All 374 connected channels in six non-overlapping spatial groups (maximum 64); 100 um adjacency, no cross-group merging.",
+        "Grouping can split units at group boundaries. The earlier empty-graph diagnostic 289860 is excluded."
+      ],
+      "preset_source": {
+        "repository": "https://github.com/SpikeInterface/spikeinterface",
+        "commit": "49a72b9cfb541e1b20dc16df141e714a61f6a4ad",
+        "files": [
+          "src/spikeinterface/sorters/external/klusta.py",
+          "src/spikeinterface/sorters/external/klusta_config_default.prm"
+        ],
+        "note": "Detection/clustering preset from the pinned integration; custom explicit spatial grouping and CPU count."
+      },
+      "hardware_record": "reports/klusta_full_290141_hardware.json",
+      "slurm_record": "reports/klusta_full_290141_slurm.txt",
+      "versions": {
+        "klusta": "3.0.16",
+        "klustakwik2": "0.2.7"
+      },
+      "environment_freeze": "reports/klusta-environment-289838.txt"
+    }
+  ],
+  "interpretation_limits": [
+    "Accuracy concerns the one paired neuron, not every recovered cluster.",
+    "Two recorded-configuration runs per sorter establish this C14 baseline; they are not a broad sorter ranking or a multi-seed study. Circus uses a documented memory override.",
+    "CPU and GPU process times use distinct implementations and resources; no controlled speedup is claimed.",
+    "Circus, HerdingSpikes2 and Klusta use upstream benchmark adapters; native TorchBCI rewrites and dashboard integration remain separate work. Klusta uses an explicit grouping and reference preset."
+  ],
+  "excluded_reimplementations": [
+    "MountainSort",
+    "Combinato",
+    "Kilosort3"
+  ],
+  "repeatability_scope": "Two independent processes per sorter on the same node with the same configuration and seed policy; no guarantee across other seeds, hardware or versions."
+}
