@@ -1,22 +1,24 @@
-# Week 3. SpyKING CIRCUS 2 and DARTsort in TorchBCI
+# Week 3 · SpyKING CIRCUS 2 and DARTsort in TorchBCI
 
-26 November 2026 · [Week 3 final report (PDF)](presentation/Nazish_week3_Report_2026-11-26.pdf)
+26 November 2026 · [Port comparison report (PDF)](presentation/Nazish_week3_Report_2026-11-26.pdf)
 
-## What I added
+## Overview
 
-I moved two sorters from the [Week 2 C14 benchmark](../02-twelve-sorter-benchmark/README.md) into TorchBCI. I ran each port twice on the first 30 seconds and twice on the full length of both C14 and C46. That gave 16 port runs. I also compared individual stages with the original code to see which changes affected the output.
+These were the first two TorchBCI ports tested against the [C14 benchmark](../02-twelve-sorter-benchmark/README.md). Each port ran twice on the first 30 seconds and twice on the full length of C14 and C46, for 16 port runs. Separate checks gave individual stages the same inputs in both implementations.
+
+## Implementation and stage checks
 
 ### SpyKING CIRCUS 2
 
-I adapted the filtering and peak detection, then connected motion correction, clustering, template matching and merging in a CPU pipeline. I reused SpikeInterface routines for parts of those stages, including the motion solver and HDBSCAN clustering. On the first 30 seconds of C14, calibrating the detector on the motion-corrected signal made all 19,231 candidate spikes agree with the reference in both time and channel. [Port modules](repos/torchbci-official/torchbci/spykingcircus2/) · [Detection check](reports/spykingcircus2_port_detection_325021.json)
+The CPU port adapts filtering and peak detection and connects them to motion correction, grouping, template matching and merging. It reuses the motion solver and HDBSCAN clustering. On short C14, measuring background noise after motion correction made all 19,231 candidate spikes match the original in both time and channel. [Port modules](repos/torchbci-official/torchbci/spykingcircus2/) · [Detection check](reports/spykingcircus2_port_detection_325021.json)
 
 ### DARTsort
 
-I adapted signal referencing and scaling, candidate detection, coarse template matching and duplicate handling. I connected those steps to DARTsort’s denoisers, motion estimation, clustering and fine matching. The benchmark used four CPU workers and one RTX 5000 Ada GPU. On both 30-second recordings, the port and the original produced the same detection and matching events when given the same fitted models. The table below shows what happened when the port fitted its own models on each run. [Code and stage breakdown](repos/torchbci-official/torchbci/dartsort/README.md) · [C14 shared-model check](reports/dartsort_port_c14_fitted_326922_0.json) · [C46 shared-model check](reports/dartsort_port_c46_fitted_326923_0.json)
+The port adapts referencing, scaling, candidate detection, coarse template matching and duplicate handling. It reuses DARTsort’s denoisers, motion estimation, clustering and fine matching. Runs used four CPU workers and one RTX 5000 Ada GPU. When the two versions shared fitted models, their detection and matching events agreed on both 30-second recordings. [Port modules](repos/torchbci-official/torchbci/dartsort/README.md) · [C14 check](reports/dartsort_port_c14_fitted_326922_0.json) · [C46 check](reports/dartsort_port_c46_fitted_326923_0.json)
 
-## Port results on C14 and C46
+## Results
 
-**Accuracy** measures how well one group recovered the known neuron's spikes, allowing one millisecond for a match. **Repeatability** compares the two port runs across all spike times and groups. Each recording link opens its saved result.
+Each row covers two independent port runs. Accuracy scores one known neuron. Repeatability compares all output groups.
 
 | TorchBCI port | Recording and duration | Run 1 accuracy | Run 2 accuracy | Repeatability |
 |---|---|---:|---:|---:|
@@ -29,19 +31,17 @@ I adapted signal referencing and scaling, candidate detection, coarse template m
 | DARTsort | [C14 · Full recording](reports/dartsort_port_c14_full_326893.json) | 84.65% | 77.27% | 0.5045 |
 | DARTsort | [C46 · Full recording](reports/dartsort_port_c46_full_326894.json) | 94.15% | 94.21% | 0.4555 |
 
-### How the full runs compared with the originals
+On full C14, SpyKING CIRCUS 2 scored 39.66% twice in the port, compared with 49.24% and 44.70% in the original. The port’s best group included 7,280 extra spikes on C14 and just 27 on C46. Each port pair reproduced the saved times and labels exactly. [C14 originals](../02-twelve-sorter-benchmark/reports/c14_full_comparison.json) · [C46 comparison](reports/sc2_c46_original_vs_port_330391.json)
 
-SpyKING CIRCUS 2 produced identical saved spike times and labels in each of its four port pairs. On full C14, the port scored 39.66% twice. The original scored 49.24% and 44.70%. The port’s best group contained 7,280 extra spikes on C14 and 27 on C46. On full C46, both implementations scored about 97% on the known neuron. [Original C14 runs](../02-twelve-sorter-benchmark/reports/c14_full_comparison.json) · [C46 comparison](reports/sc2_c46_original_vs_port_330391.json)
+On full C14, one DARTsort port run scored above the reported original pair and one scored below it. On full C46, port accuracy was 94.15% and 94.21%, compared with 86.82% and 93.95% for the original. [Original C14 pair and selection details](../02-twelve-sorter-benchmark/README.md) · [C46 comparison](reports/dartsort_c46_original_vs_port_329162.json)
 
-On full C14, DARTsort’s port scored 84.65% and 77.27%, spanning the original’s reported 82.67% and 79.70%. On full C46, the port scored 94.15% and 94.21%, and the original scored 86.82% and 93.95%. Two runs show how much these scores varied in this experiment. [Week 2 original pair and selection details](../02-twelve-sorter-benchmark/README.md) · [C46 comparison](reports/dartsort_c46_original_vs_port_329162.json)
-
-## Code I ran and sources
+## Code and sources
 
 | Sorter | Original implementation | TorchBCI drivers | Verification |
 |---|---|---|---|
 | SpyKING CIRCUS 2 | [SpikeInterface 0.105.4](https://github.com/SpikeInterface/spikeinterface) | [C14 CPU driver](reference-drivers/c14/hpc_sc2_port_pair.py) · [C46 CPU driver](reference-drivers/c46/hpc_sc2_port_pair.py) | [Pair checks](scripts/verify_sc2_port_pair.py) |
 | DARTsort | [DARTsort 0.5.33](https://github.com/cwindolf/dartsort/tree/e16ac402a0c5bbb4ca63ecbfc368905da7a1eafd) | [TorchBCI driver](scripts/hpc_dartsort_port.py) · [Original driver](scripts/run_upstream_dartsort_paired.py) | [Pair checks](scripts/verify_dartsort_port_pair.py) · [Fitted-stage replay](scripts/replay_dartsort_fitted_stages.py) |
 
-The two module trees and their tests are from TorchBCI commit `07e304e`. The archive includes the port-specific files. Use the complete TorchBCI checkout for shared modules. The two SpyKING CIRCUS 2 driver copies correspond to the scripts used for C14 and C46. Cluster launchers use paths under `$HOME`, and the published records use anonymous compute-node labels. [TorchBCI source revision](https://github.com/MBZUAI-Spike-Sorting/torchbci/tree/07e304e3c3168e0bfcce237ca919a0bd55d9a639) · [Port tests](repos/torchbci-official/tests/) · [License](repos/torchbci-official/LICENSE)
+The archived port modules and tests correspond to TorchBCI commit `07e304e`. Use the complete checkout for shared modules and the recording-specific drivers above for C14 and C46. [TorchBCI revision](https://github.com/MBZUAI-Spike-Sorting/torchbci/tree/07e304e3c3168e0bfcce237ca919a0bd55d9a639) · [Port tests](repos/torchbci-official/tests/) · [License](repos/torchbci-official/LICENSE)
 
-The input manifests document the paired recordings and reference spike times. Figure 1B in Garcia et al. describes the SpyKING CIRCUS 2 pipeline shown in the report. [C14 input](../01-seven-sorter-baseline/benchmarks/c14/dataset.json) · [C46 input](benchmarks/c46/dataset.json) · [Dataset reference](https://doi.org/10.6080/K0J67F4T) · [Figure 1B](https://doi.org/10.7554/eLife.110588)
+[C14 input](../01-seven-sorter-baseline/benchmarks/c14/dataset.json) · [C46 input](benchmarks/c46/dataset.json) · [Dataset](https://doi.org/10.6080/K0J67F4T) · [SpyKING CIRCUS 2 pipeline, Figure 1B](https://doi.org/10.7554/eLife.110588)

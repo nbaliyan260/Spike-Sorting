@@ -1,18 +1,23 @@
-# Week 4. Lupin, TDC 2 and the four-port comparison
+# Week 4 · Lupin, TDC 2 and the four-port comparison
 
-2 December 2026 · [Week 4 report (PDF)](presentation/Nazish_Baliyan_TorchBCI_Project_Report.pdf) · [Results slides (PDF)](presentation/Nazish_Baliyan_Thesis_Progress_Final.pdf)
+2 December 2026 · [Comparison report (PDF)](presentation/Nazish_Baliyan_TorchBCI_Project_Report.pdf) · [Results slides (PDF)](presentation/Nazish_Baliyan_Thesis_Progress_Final.pdf)
 
-I added Lupin and Tridesclous2 (TDC 2) to TorchBCI and compared them with their original SpikeInterface implementations. Together with [Week 3’s SpyKING CIRCUS 2 and DARTsort ports](../03-first-two-torchbci-ports/README.md), that gives four ports tested on C14 and C46. Each port ran twice on the first 30 seconds and twice on each full recording. The tables cover 32 port runs, including the 16 from Week 3.
+## Overview
 
-## What I added
+Lupin and Tridesclous2 (TDC 2) joined the [two Week 3 ports](../03-first-two-torchbci-ports/README.md). The tables cover 32 port runs in total, including the 16 from Week 3. Each port ran twice on short and full C14 and C46.
 
-**Lupin.** I built the loop that fits a spike shape, subtracts it and searches again. The port uses TorchBCI filtering and detection, SpikeInterface’s prototype fitting, clustering and template estimates, and Lupin’s existing scoring and subtraction routines. In all four short runs, the port and original pursuit produced the same events on the first second when they used the same signal and fitted templates. [Lupin module and stage breakdown](repos/torchbci-official/torchbci/lupin/README.md) · [Setup and checks](reports/lupin_port_setup.json)
+## Implementation and stage checks
 
-**TDC 2.** I implemented the detector that selects the strongest nearby peak above threshold and set the order of the fitting passes. I reused the shared filtering and merging code, SpikeInterface’s iterative ISO-SPLIT clustering and its fitting and subtraction code within each pass. In all four short runs, the detector matched the reference over 30 seconds. With shared templates, pursuit matched on the first second. Both Lupin and TDC 2 ran on CPU with motion correction off. [TDC 2 module and stage breakdown](repos/torchbci-official/torchbci/tridesclous2/README.md) · [Setup and checks](reports/tdc2_port_c14_c46.json)
+- **Lupin** fits a spike shape, subtracts it and searches again. The port implements that loop using TorchBCI filtering and detection, SpikeInterface clustering and template fitting, and Lupin’s routines for scoring and subtracting candidates. With the same signal and fitted shapes, the loop matched the original on the first second of all four short tests. [Module](repos/torchbci-official/torchbci/lupin/README.md) · [Checks](reports/lupin_port_setup.json)
+- **TDC 2** picks the strongest nearby peak above a threshold. The port implements that detector and sets the order of the fitting passes. It reuses filtering, merging, ISO-SPLIT clustering and the code that fits spikes within each pass. All four short tests matched the original detector over 30 seconds. With shared templates, fitting also matched on the first second. [Module](repos/torchbci-official/torchbci/tridesclous2/README.md) · [Checks](reports/tdc2_port_c14_c46.json)
 
-## First 30 seconds
+Both new ports ran on CPU with motion correction off.
 
-Accuracy measures recovery of the one neuron with known firing times. A spike can match once within 1 ms. Repeatability compares spike times and group assignments across two runs of the same version, on a scale from 0 to 1. Each accuracy pair is run 1 / run 2.
+## Results
+
+Accuracy pairs list run 1 and run 2 for the known neuron. Repeatability compares all groups across those two runs on a scale from 0 to 1.
+
+### First 30 seconds
 
 | TorchBCI port | C14 accuracy | C14 repeatability | C46 accuracy | C46 repeatability |
 |---|---:|---:|---:|---:|
@@ -21,7 +26,7 @@ Accuracy measures recovery of the one neuron with known firing times. A spike ca
 | TDC 2 | [63.76% / 85.32%](reports/tdc2_c14_first30s_original_vs_port_344966.json) | 0.6980 | [98.68% / 99.12%](reports/tdc2_c46_first30s_original_vs_port_344967.json) | 0.7772 |
 | DARTsort | [39.02% / 43.05%](../03-first-two-torchbci-ports/results/c14_first30s_dartsort_port_326889/benchmark.json) | 0.6320 | [96.17% / 96.17%](../03-first-two-torchbci-ports/results/c46_first30s_dartsort_port_326890/benchmark.json) | 0.7149 |
 
-## Full C14 results
+### Full C14
 
 | Sorter | Original accuracy | Port accuracy | Original repeatability | Port repeatability |
 |---|---:|---:|---:|---:|
@@ -30,9 +35,9 @@ Accuracy measures recovery of the one neuron with known firing times. A spike ca
 | TDC 2 | 65.29% / 61.98% | [63.89% / 62.00%](reports/tdc2_c14_full_original_vs_port_344968.json) | 0.6855 | 0.6379 |
 | DARTsort | 82.67% / 79.70% | [84.65% / 77.27%](../03-first-two-torchbci-ports/results/c14_full_dartsort_port_326893/benchmark.json) | 0.4993 | 0.5045 |
 
-DARTsort had the highest port accuracy on the known neuron in both runs. Lupin’s port found more of this neuron’s spikes than its original in both runs, but also included more extra spikes. In run 1 the original group had 358 extra spikes and the port group had 2,240. The TDC 2 comparison uses a fresh pair of original runs. [Lupin spike counts](reports/lupin_c14_full_original_vs_port_344318.json) · [TDC 2 original run records](reports/tridesclous2_original_c14_c46_344817.json)
+DARTsort had the highest port accuracy in both runs. Lupin’s port recovered more known spikes than its original but also included more extras. In the first run, the extra spikes rose from 358 to 2,240. TDC 2 uses a fresh original pair for this comparison. [Lupin counts](reports/lupin_c14_full_original_vs_port_344318.json) · [TDC 2 runs](reports/tridesclous2_original_c14_c46_344817.json)
 
-## Full C46 results
+### Full C46
 
 | Sorter | Original accuracy | Port accuracy | Original repeatability | Port repeatability |
 |---|---:|---:|---:|---:|
@@ -41,11 +46,11 @@ DARTsort had the highest port accuracy on the known neuron in both runs. Lupin�
 | TDC 2 | 97.05% / 97.18% | [96.67% / 96.74%](reports/tdc2_c46_full_original_vs_port_344969.json) | 0.6753 | 0.5748 |
 | DARTsort | 86.82% / 93.95% | [94.15% / 94.21%](../03-first-two-torchbci-ports/results/c46_full_dartsort_port_326894/benchmark.json) | 0.4433 | 0.4555 |
 
-Every port scored above 94% on the known neuron in both runs. Lupin scored highest. SpyKING CIRCUS 2 was the only port whose two saved spike-time and group-label arrays matched exactly on this recording.
+All four ports scored above 94% on the known neuron in both runs. Lupin scored highest. Only SpyKING CIRCUS 2 saved exactly the same spike times and group labels twice.
 
-## How closely did each port match its original?
+### Agreement between original and port
 
-For each full recording I compared each original run with both port runs. Each range gives the lowest and highest F1 score across those four comparisons. **Spike times** pools all detected spikes and compares their times within one sample. **Paired groups** matches groups one to one and averages the F1 scores for matched pairs.
+Each original run was compared with each port run. The ranges show the lowest and highest F1 across those four comparisons. Spike-time F1 pools all groups and allows one sample of timing difference. Paired-group F1 averages agreement within groups matched one to one.
 
 | Sorter | C14 spike times | C14 paired groups | C46 spike times | C46 paired groups |
 |---|---:|---:|---:|---:|
@@ -54,17 +59,15 @@ For each full recording I compared each original run with both port runs. Each r
 | TDC 2 | 87.29–93.05% | 79.59–86.44% | 83.52–92.29% | 72.89–85.76% |
 | DARTsort | 78.93–80.85% | 60.91–62.87% | 76.38–78.62% | 55.54–57.54% |
 
-TDC 2 had the highest minimum spike-time agreement on both full recordings. This measures agreement between implementations across all detected spikes. The accuracy tables use the known firing times of one neuron. [SpyKING CIRCUS 2 and DARTsort pairings](reports/full_c14_c46_original_port_agreement.json) · [Lupin comparisons](reports/lupin_port_setup.json) · [TDC 2 comparisons](reports/tdc2_port_c14_c46.json)
+TDC 2 had the highest minimum spike-time agreement on both full recordings. On C46, SpyKING CIRCUS 2 shows why the comparison matters. Both versions scored about 97% on the known neuron, while agreement across all detected spike times was 79–80%. [SpyKING CIRCUS 2 and DARTsort pairings](reports/full_c14_c46_original_port_agreement.json) · [Lupin checks](reports/lupin_port_setup.json) · [TDC 2 checks](reports/tdc2_port_c14_c46.json)
 
-## Code, run records and sources
+## Code and sources
 
 | Addition | TorchBCI code | Cluster launcher | Original implementation |
 |---|---|---|---|
 | Lupin | [Module](repos/torchbci-official/torchbci/lupin/) | [Paired CPU runs](scripts/hpc_lupin_port_pair.sbatch) | [SpikeInterface Lupin](https://github.com/SpikeInterface/spikeinterface/blob/0.105.4/src/spikeinterface/sorters/internal/lupin.py) |
 | TDC 2 | [Module](repos/torchbci-official/torchbci/tridesclous2/) | [Paired CPU runs](scripts/hpc_tdc2_port_pair.sbatch) | [SpikeInterface Tridesclous2](https://github.com/SpikeInterface/spikeinterface/blob/0.105.4/src/spikeinterface/sorters/internal/tridesclous2.py) |
 
-Both originals used SpikeInterface 0.105.4. The shared driver selects the sorter with `--sorter lupin` or `--sorter tdc2`. The public launchers use home-relative paths. The run records use anonymous compute-node labels. [Shared driver](scripts/hpc_sc2_port_pair.py) · [Original–port comparison code](scripts/compare_lupin_port.py) · [Recorded outputs](results/)
+Both originals used SpikeInterface 0.105.4. The [shared driver](scripts/hpc_sc2_port_pair.py) accepts `--sorter lupin` or `--sorter tdc2`. Apply the Week 4 modules over the Week 3 snapshot. The archived files match the later TDC 2 setup. Four files differed in the earlier Lupin setup: the shared driver, the recording adapter, and Lupin’s clustering and sorter modules. Exact hashes are in the [Lupin setup record](reports/lupin_port_setup.json).
 
-**Source versions.** Apply the Week 4 module files over the Week 3 TorchBCI snapshot. The archived module code and shared driver correspond to the later TDC 2 setup. Four files have different checksums in the earlier Lupin setup. These are the shared driver, the shared recording adapter, and Lupin’s clustering and sorter modules. The Lupin setup records the hashes used for those runs. [Week 3 source](../03-first-two-torchbci-ports/README.md) · [Lupin hashes](reports/lupin_port_setup.json) · [TDC 2 hashes](reports/tdc2_port_c14_c46.json)
-
-The C14 and C46 input manifests document the recording parameters and reference firing times. The three SpikeInterface ports follow the stages in Figure 1B of Garcia et al. DARTsort has its own pipeline. [C14 input](../01-seven-sorter-baseline/benchmarks/c14/dataset.json) · [C46 input](../03-first-two-torchbci-ports/benchmarks/c46/dataset.json) · [Dataset](https://doi.org/10.6080/K0J67F4T) · [Pipeline reference](https://doi.org/10.7554/eLife.110588)
+[Comparison code](scripts/compare_lupin_port.py) · [Recorded outputs](results/) · [C14 input](../01-seven-sorter-baseline/benchmarks/c14/dataset.json) · [C46 input](../03-first-two-torchbci-ports/benchmarks/c46/dataset.json) · [Pipeline reference, Figure 1B](https://doi.org/10.7554/eLife.110588)

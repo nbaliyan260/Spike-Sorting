@@ -1,27 +1,32 @@
-# Week 5. Repeatability and CPU/GPU comparisons
+# Week 5 · Repeatability and CPU/GPU comparisons
 
-**10 December 2026** · [Results by condition](30-run-results/README.md) · [All 330 runs (CSV)](30-run-results/all-runs.csv) · [Original accuracy with error bars](reports/original_four_sorters_c14_accuracy_error_bars.png)
+10 December 2026 · [All 330 runs (CSV)](30-run-results/all-runs.csv) · [Results by setting](30-run-results/README.md) · [Accuracy plot with error bars](reports/original_four_sorters_c14_accuracy_error_bars.png)
 
-How much does the same sorter change from one run to the next? On full C14, 30 trials were completed per setting. The four selected sorters account for 240 trials. A separate SpikeSift study adds 90. The follow-up port checks on C14 and C46 are reported separately from these 330 trials.
+## Overview
 
-## What changed and what the tests found
+Each setting ran 30 times on full C14 to measure how much accuracy and repeatability varied. The four selected sorters account for 240 trials. A separate SpikeSift study adds 90. Follow-up checks on the TorchBCI ports are reported below, outside those 330 trials.
 
-| Sorter | Experiment and finding | Evidence |
+## Repeated-run results
+
+| Sorter | What ran | Finding on full C14 |
 |---|---|---|
-| SpyKING CIRCUS 2 | All 90 original runs used CPU. Mean repeatability rose from 0.600 to 0.681 when noise sampling was fixed. Fixing detection order as well made all 30 outputs identical at 36.97% accuracy. | [Counts behind the accuracy change](reports/sc2_c14_deterministic30_356890/accuracy_count_comparison.json) · [Code differences and stage checks](implementation/spyking-circus2-cpu-comparison/README.md) |
-| Lupin | Thirty CPU runs and 30 GPU-scoring runs averaged 21 min 01 s and 15 min 38 s. Accuracy averaged 65.72% and 65.16%. In a separate CPU port test, controlling how examples were sampled and ordered produced identical pairs at 72.54% on C14 and 97.76% on C46. | [Device comparison](reports/lupin_c14_cpu30_358378/cpu_gpu_comparison.json) · [Revised port results](reports/lupin_port_seed42_20261210/summary.json) · [Port code](repos/torchbci-official/torchbci/lupin/) |
-| TDC 2 | Across 30 runs per setup, GPU detection added 39 seconds to the full sort with similar accuracy and repeatability. A separate detector-only test matched all 257,153 candidates between devices on identical input. | [Full runs](reports/tdc2_c14_matched_358189/comparison.json) · [Detector check](reports/tdc2_c14_matched_358189/detector.json) |
-| DARTsort | All 30 original trials used CPU and GPU together. Mean accuracy was 77.57% and repeatability was 0.5131. A final merge explains the score jump in run 27. In two full C14 port runs, subtraction agreed on 681,445 candidates before the runs learned different shape libraries. | [Original run trace](reports/dartsort_c14_original30_360999/run23_vs_run27_stage_trace.json) · [Port trace](reports/dartsort_port_trace_20261210/archive_comparison.json) |
-| SpikeSift | The input checks covered channel order, positions and converted samples. GPU filtering preserved the spike times and labels in all 900 matched cross-device comparisons. Accuracy stayed at 2.50%. | [Input and group checks](reports/SpikeSift_C14_CPU_findings_2026-12-04.txt) · [GPU results](reports/spikesift_c14_30_gpu_351393/summary.json) |
+| SpyKING CIRCUS 2 | 30 CPU runs each with usual noise sampling, fixed noise samples, and fixed samples plus fixed detection order | Mean repeatability rose from 0.600 to 0.681 to 1.000. Mean accuracy fell from 43.44% to 39.23% to 36.97%. In the last setting all 30 runs reproduced the same errors. |
+| Lupin | 30 CPU runs and 30 with template scoring on GPU | Average full-run time fell from 21 min 01 s to 15 min 38 s. Mean accuracy was 65.72% and 65.16%. Repeatability was 0.6044 and 0.6084. |
+| TDC 2 | 30 runs with CPU detection and 30 with GPU detection | The GPU setup took 39 s longer per full run. Accuracy was 64.67% on CPU and 64.58% with GPU detection. Repeatability was 0.6633 and 0.6627. |
+| DARTsort | 30 original runs, each using CPU and GPU together | Mean accuracy was 77.57% and mean repeatability was 0.5131. A final merge explains the score jump in run 27. |
+| SpikeSift | 30 initial CPU runs, 30 CPU controls and 30 with GPU filtering | All 900 comparisons of matched CPU and GPU runs gave identical times and labels. Accuracy stayed at 2.50%. A separate timing test measured 115 s on CPU and 75 s with GPU filtering. |
 
-For the SpyKING CIRCUS 2 CPU port, restoring the original filter gave 39.66% accuracy twice on full C14. The later cleanup removed 4,629 extra spikes and lost 598 true matches in the known group. Two fresh C14 runs produced identical results at 54.98%. The final safeguard used each fresh audit with the archived pre-screen event vector. On saved C46 output the known neuron stayed at 97.13%. Whole-recording spike-time agreement on C14 fell slightly after cleanup. [Cleanup method and scope](reports/sc2_port_refinement_20261210/README.md) · [Fresh C14 scores](reports/sc2_port_refinement_20261210/c14_fresh_pair.json)
+Each 30-run setting gives 435 distinct pairs. Error bars show one sample standard deviation in accuracy. Lupin and TDC 2 used different worker settings in their CPU and GPU configurations. Their full-run times describe those configurations. A separate TDC 2 check used the same detector code and input on both devices and matched all 257,153 candidates. [Lupin configuration comparison](reports/lupin_c14_cpu30_358378/cpu_gpu_comparison.json) · [TDC 2 full runs](reports/tdc2_c14_matched_358189/comparison.json) · [Detector check](reports/tdc2_c14_matched_358189/detector.json)
 
-## Reading the comparisons
+## Port validation
 
-Accuracy scores the one neuron with known firing times. Repeatability compares the two outputs across groups. A 30-run condition has 435 distinct run pairs. Error bars show one sample standard deviation. Machine and timing boundaries differ between sorters. The Lupin and TDC 2 full-run comparisons also changed worker settings. SpikeSift’s separate timing test measured 115 seconds on CPU and 75 seconds with GPU filtering.
+- **SpyKING CIRCUS 2.** Restoring the original filter gave 39.66% twice on full C14. A later cleanup removed 4,629 extra spikes and lost 598 true matches in the known group. Two fresh runs scored 54.98%. The last safeguard used each fresh audit with the archived pre-screen spike list. Whole-recording timing agreement with the original fell slightly. On saved C46 output, accuracy on the known neuron stayed at 97.13%. [Code differences](implementation/spyking-circus2-cpu-comparison/README.md) · [Cleanup method](reports/sc2_port_refinement_20261210/README.md) · [Fresh C14 runs](reports/sc2_port_refinement_20261210/c14_fresh_pair.json)
+- **Lupin.** Fixing how the CPU port sampled and ordered its examples produced identical outputs in two fresh runs per recording. Both C14 runs scored 72.54% and both C46 runs scored 97.76%. [Revised port](repos/torchbci-official/torchbci/lupin/) · [Validation results](reports/lupin_port_seed42_20261210/summary.json)
+- **DARTsort.** Two full C14 port runs began with the same 681,445 candidate spikes, then learned different sets of spike shapes. The stage records show where the saved outputs differ. The first grouping decision that caused the difference remains open. [Port trace](reports/dartsort_port_trace_20261210/archive_comparison.json) · [Original runs 23 and 27](reports/dartsort_c14_original30_360999/run23_vs_run27_stage_trace.json)
 
-## Code and sources
+## Code, data and sources
 
-- [Experiment scripts](scripts/) and [updated TorchBCI modules](repos/torchbci-official/torchbci/). Apply the numbered updates in order using the root setup notes. The scheduler examples use home-relative project directories. Set your local partition and node constraints when submitting jobs. The optional DARTsort results collector reads SORTING_SSH_HOST, SORTING_REMOTE_DIR and SORTING_SLURM_USER from the environment.
-- [Pinned SpyKING CIRCUS 2 source and CPU port](implementation/spyking-circus2-cpu-comparison/README.md), [previous port implementations](../04-four-port-comparison/README.md) and [upstream repository revisions](../upstream-checkouts.tsv).
-- [C14 dataset and prior benchmarks](reports/C14_prior_benchmarks.txt). The run tables identify the exact condition, counts and timing scope for each score.
+- [Experiment scripts](scripts/) and [updated TorchBCI modules](repos/torchbci-official/torchbci/) build on the [Week 4 snapshot](../04-four-port-comparison/README.md). Set your Slurm partition and node constraints when submitting jobs. The optional DARTsort collector reads `SORTING_SSH_HOST`, `SORTING_REMOTE_DIR` and `SORTING_SLURM_USER`.
+- [SpyKING CIRCUS 2 spike counts](reports/sc2_c14_deterministic30_356890/accuracy_count_comparison.json) show the arithmetic behind the change in accuracy.
+- [SpikeSift input and group checks](reports/SpikeSift_C14_CPU_findings_2026-12-04.txt) and [GPU results](reports/spikesift_c14_30_gpu_351393/summary.json) document its separate follow-up.
+- [C14 input and prior benchmarks](reports/C14_prior_benchmarks.txt) · [Upstream revisions](../upstream-checkouts.tsv).
