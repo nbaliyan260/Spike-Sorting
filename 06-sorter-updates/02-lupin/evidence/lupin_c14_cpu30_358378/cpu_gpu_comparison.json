@@ -1,0 +1,56 @@
+{
+  "recording": "full C14",
+  "known_neuron_spikes": 5428,
+  "accuracy_tolerance_samples": 30,
+  "repeatability_tolerance_samples": 1,
+  "node": "ws-l1-008",
+  "seed": 42,
+  "allocated_cpus": 4,
+  "saved_input_mapping_sha256": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+  "saved_parameters_sha256": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+  "cpu": {
+    "mean_accuracy_percent": 65.72163941436577,
+    "sd_accuracy_pp": 5.8029132515160065,
+    "mean_runtime_seconds": 1260.934831090675,
+    "mean_repeatability": 0.6043585878574674,
+    "exact_pairs": 0,
+    "job": "358378",
+    "runs": 30,
+    "pairs": 435,
+    "accuracy_range_percent": [
+      55.605775266792214,
+      75.3793965363328
+    ],
+    "runtime_range_seconds": [
+      1231.17080038297,
+      1319.0364753052127
+    ],
+    "summary_sha256": "7aca916d7ed3e1d3b9b81a9997980a4e06b1e8455c9517cd79f40bc193829fd8"
+  },
+  "gpu_scoring": {
+    "mean_accuracy_percent": 65.15807451160772,
+    "sd_accuracy_pp": 6.864303030267751,
+    "mean_runtime_seconds": 937.8842344373853,
+    "mean_repeatability": 0.6083672580956597,
+    "exact_pairs": 0,
+    "job": "358482",
+    "runs": 30,
+    "pairs": 435,
+    "accuracy_range_percent": [
+      48.74195435927443,
+      75.50329592018528
+    ],
+    "runtime_range_seconds": [
+      886.0693821469322,
+      976.109703900991
+    ],
+    "summary_sha256": "ed388b7fd6baa0bd4306661d9741071d967e5710bbd55ed4e2b2c8f393c29a19"
+  },
+  "gpu_minus_cpu": {
+    "mean_accuracy_pp": -0.5635649027580456,
+    "mean_runtime_seconds": -323.05059665328974,
+    "mean_runtime_percent": -25.619928063519314,
+    "mean_repeatability": 0.004008670238192291
+  },
+  "scope": "Separate repeated runs on one recording. Accuracy covers the known neuron. Repeatability uses 435 pairs within each condition. Runtime covers the full sorting worker and export. The GPU condition uses Torch CUDA for Wobble scoring and one matching worker, with the other stages on CPU. This comparison measures the two configurations together."
+}

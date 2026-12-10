@@ -1,0 +1,42 @@
+{
+  "job": "358378",
+  "runs": [
+    1,
+    2
+  ],
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "frames": 32401361,
+  "noise_equal": true,
+  "saved_detection": {
+    "a": 541229,
+    "b": 682628,
+    "common": 488714,
+    "only_a": 52515,
+    "only_b": 193914,
+    "identical_events": false,
+    "same_order": false,
+    "all_fields_in_order": false
+  },
+  "files": [
+    [
+      "all_peaks.npy",
+      "clustering_label.npy",
+      "noise_levels.npy",
+      "peaks.npy",
+      "sorting",
+      "sorting_pre_peeler",
+      "spikes.npy",
+      "templates.zarr"
+    ],
+    [
+      "all_peaks.npy",
+      "clustering_label.npy",
+      "noise_levels.npy",
+      "peaks.npy",
+      "sorting",
+      "sorting_pre_peeler",
+      "spikes.npy",
+      "templates.zarr"
+    ]
+  ]
+}

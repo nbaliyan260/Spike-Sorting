@@ -1,0 +1,65 @@
+{
+  "dataset": "C46",
+  "seed": 42,
+  "original_job": "362633",
+  "port_job": "362630",
+  "original_accuracy": {
+    "matched_unit": 688,
+    "tp": 6677,
+    "fp": 33,
+    "fn": 126,
+    "accuracy": 0.9767407840842598
+  },
+  "port_runs": [
+    {
+      "run": 1,
+      "units": 451,
+      "spikes": 1885745,
+      "score": {
+        "matched_unit": 684,
+        "tp": 6679,
+        "fp": 29,
+        "fn": 124,
+        "accuracy": 0.9776053864168618
+      }
+    },
+    {
+      "run": 2,
+      "units": 451,
+      "spikes": 1885745,
+      "score": {
+        "matched_unit": 684,
+        "tp": 6679,
+        "fp": 29,
+        "fn": 124,
+        "accuracy": 0.9776053864168618
+      }
+    }
+  ],
+  "exact_between_port_runs": true,
+  "same_native_unit_ids_between_port_runs": true,
+  "same_native_vector_between_port_runs": true,
+  "port_repeatability": 1.0,
+  "original_to_port": [
+    {
+      "port_run": 1,
+      "same_spike_times": false,
+      "same_exported_labels": false,
+      "same_unit_ids": false,
+      "pooled_f1": 0.9405556154186278,
+      "paired_f1": 0.8850784301757812,
+      "recovery": 0.54,
+      "repeatability": 0.7581424951540381
+    },
+    {
+      "port_run": 2,
+      "same_spike_times": false,
+      "same_exported_labels": false,
+      "same_unit_ids": false,
+      "pooled_f1": 0.9405556154186278,
+      "paired_f1": 0.8850784301757812,
+      "recovery": 0.54,
+      "repeatability": 0.7581424951540381
+    }
+  ]
+}

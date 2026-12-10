@@ -1,0 +1,20 @@
+{
+  "job_id": 358378,
+  "sorter": "Lupin",
+  "software": "SpikeInterface 0.105.4",
+  "dataset": "full C14",
+  "seed": 42,
+  "trials": 30,
+  "device": "CPU",
+  "cpu_workers": 4,
+  "requested_node": "ws-l1-008",
+  "remote_folder": "/l/users/nazish.baliyan/frontier_lab_lupin_cpu30_20261208/cpu-358378",
+  "account": "nazish.baliyan",
+  "run_order": "sequential",
+  "runtime_scope": "worker process wall time including imports, sorting and export, excluding validation and archival",
+  "outputs": [
+    "per_run.csv",
+    "summary.json",
+    "accuracy_with_error_bars.png"
+  ]
+}

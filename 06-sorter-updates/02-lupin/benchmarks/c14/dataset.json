@@ -1,0 +1,61 @@
+{
+  "dataset": "C14",
+  "source_dataset": "CRCNS spe-1 (Marques-Smith et al., DOI 10.6080/K0J67F4T)",
+  "original_documentation": "https://github.com/kampff-lab/sc.io/tree/master/Paired%20Recordings",
+  "source_folder": "https://drive.google.com/drive/folders/1zVBDDcryW8TXy2D5nyxkQ-QesoSbk0Gs",
+  "source_raw_file": "https://drive.google.com/file/d/1Rlb9vKnIitVczNXolIt36zJbDYK_DJ0X/view",
+  "sampling_frequency_hz": 30000,
+  "n_channels": 384,
+  "connected_channels": 374,
+  "excluded_channel_ids_0_based": [
+    36,
+    75,
+    112,
+    151,
+    188,
+    227,
+    264,
+    303,
+    340,
+    379
+  ],
+  "data_dtype": "<i2",
+  "binary_layout": "sample-major interleaved; 384 raw channels (including reference channels); original offset-subtracted Neuropixels AP band",
+  "full_samples_per_channel": 32401361,
+  "full_duration_seconds": 1080.0453666666667,
+  "probe_file": "data/c14/chanMap.mat",
+  "ground_truth_file": "data/c14/c14_extracellular_spikes.npy",
+  "metadata_file": "data/c14/c14_expt_meta.csv",
+  "metadata_sha256": {
+    "c14_expt_meta.csv": "1ecaeed796e16d2ab25519dd336722c40bcfe96886e8090afe9fd72f7f5b3d67",
+    "c14_extracellular_spikes.npy": "1167c0f44ad9ca0d69a16edda433b59a6eb67e2e7ab2fd026f81db3ba2a48dec",
+    "chanMap.mat": "d18486b0d7634fc139fec90b10ef1aea0424ec7d70b1f9a07eeebd0848a921a1"
+  },
+  "ground_truth_clock": "Extracellular Neuropixels sample indices at 30,000 Hz, as documented by the dataset authors; use directly without patch-clock conversion",
+  "ground_truth_count_full": 5428,
+  "ground_truth_first_sample": 13189,
+  "ground_truth_last_sample": 32399007,
+  "ground_truth_coverage": "One paired neuron; unlabelled sorted units are outside the accuracy metric",
+  "paths_note": "Relative paths resolve on the HPC project root. The three small source files are also archived locally under Data Sets/c14.",
+  "windows": {
+    "first30s": {
+      "raw_file": "data/c14/c14_npx_first30s.bin",
+      "start_sample": 0,
+      "n_samples_per_channel": 900000,
+      "expected_bytes": 691200000,
+      "sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+      "ground_truth_count": 103,
+      "purpose": "Diagnostic only; first 30 seconds, not the full-recording benchmark"
+    },
+    "full": {
+      "raw_file": "data/c14/c14_npx_raw.bin",
+      "start_sample": 0,
+      "n_samples_per_channel": 32401361,
+      "expected_bytes": 24884245248,
+      "ground_truth_count": 5428,
+      "purpose": "Full 1080.045 s recording",
+      "sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "availability": "Validated on HPC on 2026-11-10: exact length and known first-30-second prefix checked"
+    }
+  }
+}

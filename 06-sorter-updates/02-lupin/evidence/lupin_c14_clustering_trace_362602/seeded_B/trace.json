@@ -1,0 +1,15 @@
+{
+  "preprocessed_signal": "f1da66cf74a781329f465bb952869d2b02e78a1dff5fdbf5156bc56edaa66894",
+  "selection_order": "60de25824cb910d17b3db06b4315b3be37677f11909c0218f91fa709b4753e55",
+  "training_id_order": "776c8b710423cea9346a923446dc35a7e6f1ca8d01e84f9b6da0c79a4bcf0e7a",
+  "training_waveforms": "26e83a83ba69f5f86d625a5e2b57cb96a78e91f91efda2dccc48a0f4c938d231",
+  "waveform_model": "19183358f4f3c13abb503d88c15a9923e27993f24636673fb75653496c16efd6",
+  "feature_mask": "5d78f33e2515b28f96e4694e0983c4a2b938d71af0f6302156daf3d540f52e21",
+  "waveform_features": "ce3083e114055a87fb529ddbd94a9655b3dc8d0a044ec9fb766f7cd0091b2318",
+  "channel_groups": "187207e96a4d5055d0f5bacebbe65f7f10b41d3cf5ed85d2f9f6b28e7225894e",
+  "recursive_split": "b296f335819d4e78a53e2bb53f1e26be39c5cc271597929510b16982e428ca0d",
+  "split_templates": "e5b66f63d419184fa062774110524cecfae4ea3fc900c30000b85b2f448c072e",
+  "after_template_cleaning": "f59e8f19c36e941c0be1d3eec093953d625a7b9f3cd52e444c998cc04973db26",
+  "after_merging": "a90769ff3f003a3247278b0f9c802d376eb41437dfc45aaa78c7c52c7f61384a",
+  "final_clustering": "2f0ebf086598893c129d6f5178fbfd3d293ad0db4f4499136b7a18bb91e83e3b"
+}

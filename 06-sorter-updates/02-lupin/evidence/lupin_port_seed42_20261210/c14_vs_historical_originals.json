@@ -1,0 +1,90 @@
+{
+  "dataset": "C14",
+  "window": "full",
+  "timing_tolerance_samples": 1,
+  "accuracy_tolerance_samples": 30,
+  "original": {
+    "job": "293084",
+    "accuracy": [
+      {
+        "matched_unit": 322,
+        "tp": 3979,
+        "fp": 358,
+        "fn": 1449,
+        "accuracy": 0.6876944348427239
+      },
+      {
+        "matched_unit": 420,
+        "tp": 4191,
+        "fp": 198,
+        "fn": 1237,
+        "accuracy": 0.7449342339139708
+      }
+    ],
+    "agreement": {
+      "pooled_f1": 0.8677341136691465,
+      "paired_f1": 0.7882624268531799,
+      "recovery": 0.3292817679558011,
+      "repeatability": 0.6205645006574219
+    }
+  },
+  "port": {
+    "job": "362629",
+    "accuracy": [
+      {
+        "matched_unit": 992,
+        "tp": 4086,
+        "fp": 205,
+        "fn": 1342,
+        "accuracy": 0.7253683649920114
+      },
+      {
+        "matched_unit": 992,
+        "tp": 4086,
+        "fp": 205,
+        "fn": 1342,
+        "accuracy": 0.7253683649920114
+      }
+    ],
+    "agreement": {
+      "pooled_f1": 1.0,
+      "paired_f1": 1.0,
+      "recovery": 1.0,
+      "repeatability": 1.0
+    }
+  },
+  "original_vs_port": [
+    {
+      "original_run": 1,
+      "port_run": 1,
+      "pooled_f1": 0.8238769249889839,
+      "paired_f1": 0.7350404262542725,
+      "recovery": 0.29988974641675853,
+      "repeatability": 0.5787474540662092
+    },
+    {
+      "original_run": 1,
+      "port_run": 2,
+      "pooled_f1": 0.8238769249889839,
+      "paired_f1": 0.7350404262542725,
+      "recovery": 0.29988974641675853,
+      "repeatability": 0.5787474540662092
+    },
+    {
+      "original_run": 2,
+      "port_run": 1,
+      "pooled_f1": 0.85538306499988,
+      "paired_f1": 0.765560507774353,
+      "recovery": 0.3238512035010941,
+      "repeatability": 0.6068412975101549
+    },
+    {
+      "original_run": 2,
+      "port_run": 2,
+      "pooled_f1": 0.85538306499988,
+      "paired_f1": 0.765560507774353,
+      "recovery": 0.3238512035010941,
+      "repeatability": 0.6068412975101549
+    }
+  ]
+}

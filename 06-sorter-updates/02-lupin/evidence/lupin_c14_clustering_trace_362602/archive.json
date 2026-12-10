@@ -1,0 +1,16 @@
+{
+  "source_job": "362489",
+  "source_detections_job": "362383",
+  "count": 726451,
+  "source_sha256": "bcfb9a21a0054f4eafaeab8d92e06a9b48d7f3a27b98092a3e72cacd048e53df",
+  "configuration_seed": 42,
+  "selection_seed_in_original": null,
+  "identical_input_set": true,
+  "identical_sample_order": true,
+  "ambiguous_identities": 0,
+  "tied_samples": 19713,
+  "detections_at_tied_samples": 39899,
+  "differently_ordered_rows": 20233,
+  "affected_sample_times": 10030,
+  "historical_labels_verified": true
+}

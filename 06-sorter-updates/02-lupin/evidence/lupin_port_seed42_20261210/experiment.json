@@ -1,0 +1,49 @@
+{
+  "recordings": [
+    "C14",
+    "C46"
+  ],
+  "seed": 42,
+  "motion_correction": false,
+  "device": "CPU",
+  "workers_per_sort": 4,
+  "torch_threads_per_port_worker": 1,
+  "spikeinterface": "0.105.4",
+  "original_version": "2026.01",
+  "accuracy_tolerance_ms": 1.0,
+  "whole_output_tolerance_samples": 1,
+  "hpc_directory": "/l/users/nazish.baliyan/frontier_lab_lupin_port_review_20261210",
+  "jobs": {
+    "port_C14_full": "362629",
+    "port_C46_full": "362630",
+    "port_C14_first30s": "362631",
+    "controlled_original_C14_full": "362632",
+    "controlled_original_C46_full": "362633",
+    "same_726451_spikes_port_clustering": "362793",
+    "compare_C14": "362637",
+    "compare_C46": "362638"
+  },
+  "source_sha256": {
+    "repos/torchbci-official/torchbci/lupin/__init__.py": "4e1eb434b6d77c3fdba7f1ba9479b16c6a3fb0dd5e9696448adc07af1e04095e",
+    "repos/torchbci-official/torchbci/lupin/clustering.py": "75d22c9b43d560155740029883b7a6d3d5e7cf70f63e18f6c2d2d1d9116052c2",
+    "repos/torchbci-official/torchbci/lupin/matching.py": "41ddc34c7ddeb996e50e5e4bd220a84bbd6ec988d2812d76a3d8bd2bc15ba227",
+    "repos/torchbci-official/torchbci/lupin/sorter.py": "9f174b0910ccf525b0907d03a3336e97399d48125b278da697ff5f03783bb863",
+    "repos/torchbci-official/torchbci/spykingcircus2/cleaning.py": "3143a695af1a7a32335d24dfb858d2ccaadde87e8452c01eae3fc1df46546a09",
+    "repos/torchbci-official/torchbci/spykingcircus2/detection.py": "25e38d0422362c98379ba3423778f912c4c842e1bd11c61af3f6ef932180d17a",
+    "repos/torchbci-official/torchbci/spykingcircus2/recording.py": "a5c6b71bdd3ed1a7370fec7d97cc8a6ce6c921d1eef1c6d151ecc6183ab410da",
+    "repos/torchbci-official/torchbci/spykingcircus2/whitening.py": "48ef30a81c3cc2a6dc0e4e9c866e7610e232d4a46ece8d6cd947d61c00f9c03c",
+    "repos/torchbci-official/torchbci/spykingcircus2/preprocessing.py": "7970d83b87d7aa8b2548ce2443aa303ab05af0149e4d25f3da4180effe023777",
+    "repos/torchbci-official/torchbci/spykingcircus2/sorter.py": "4b35aad733353c4672fb136f6b59b5922bf2735556d17f9f192c713690a221e5",
+    "scripts/lupin_controlled_reference.py": "95625fa0fcd8bd1a987ebd2b79877f0148a24f670602a3f97597e65e780323dc",
+    "scripts/check_lupin_port_shared_clustering.py": "c4d0af8466cf5de73307d6a4f7acfefd6f0e4489d015df70bfb8348fedc2b55d",
+    "scripts/compare_lupin_controlled_outputs.py": "49e9cabcbdfd0e22a8eadf99ed3ec36cba964da890f92ecafc39595e2bdb0266",
+    "scripts/hpc_lupin_port_pair.sbatch": "52ce10f9411341a8c8ab1037fb5569feeb29c0bd05ab2fab63adb469666beea5",
+    "scripts/hpc_sc2_port_pair.py": "6d81a5d61df9e0404d17ba077ac2c62928646f25d47269586a464b132557a933",
+    "scripts/verify_sc2_port_pair.py": "f4404ab54f24a8b317b237d2630c977e0a58945c8e707bf5433f2431187c3186",
+    "scripts/hpc_lupin_c14.py": "d493852086d68be712620129d602da288ad813f556176339f55027f73a5829ce"
+  },
+  "local_and_hpc_source_hashes_match": true,
+  "retried_jobs": {
+    "362636": "The original reader in the HPC home checkout looked for the probe map in the isolated test directory. Reran using the manifest-aware project worker. No clustering or score was produced by this attempt."
+  }
+}

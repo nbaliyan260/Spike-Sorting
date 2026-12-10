@@ -1,0 +1,246 @@
+{
+  "job": "362602",
+  "source": {
+    "source_job": "362489",
+    "source_detections_job": "362383",
+    "count": 726451,
+    "source_sha256": "bcfb9a21a0054f4eafaeab8d92e06a9b48d7f3a27b98092a3e72cacd048e53df",
+    "configuration_seed": 42,
+    "selection_seed_in_original": null,
+    "identical_input_set": true,
+    "identical_sample_order": true,
+    "ambiguous_identities": 0,
+    "tied_samples": 19713,
+    "detections_at_tied_samples": 39899,
+    "differently_ordered_rows": 20233,
+    "affected_sample_times": 10030,
+    "historical_labels_verified": true
+  },
+  "seed": 42,
+  "node": "ws-l1-008",
+  "versions": {
+    "spikeinterface": "0.105.4",
+    "torch": "2.6.0+cpu"
+  },
+  "device": "CPU",
+  "workers": 4,
+  "intervention": "Pass seed=42 only to the uniform selection immediately before clustering, then rerun clustering independently.",
+  "original": {
+    "equal": {
+      "preprocessed_signal": true,
+      "selection_order": false,
+      "training_id_order": false,
+      "training_waveforms": false,
+      "waveform_model": false,
+      "feature_mask": true,
+      "waveform_features": false,
+      "channel_groups": true,
+      "recursive_split": false,
+      "split_templates": false,
+      "after_template_cleaning": false,
+      "after_merging": false,
+      "final_clustering": false
+    },
+    "training": {
+      "A": 5000,
+      "B": 5000,
+      "common": 4879
+    },
+    "groups": {
+      "channel_groups": {
+        "detections": 726451,
+        "groups_A": 373,
+        "groups_B": 373,
+        "assigned_both": 726451,
+        "unassigned_both": 0,
+        "assigned_A_only": 0,
+        "assigned_B_only": 0,
+        "same_matched_group": 726451,
+        "assigned_both_different_matched_group": 0,
+        "different_assignment_or_rejection": 0,
+        "identical_up_to_renaming": true,
+        "raw_labels_identical": true
+      },
+      "recursive_split": {
+        "detections": 726451,
+        "groups_A": 785,
+        "groups_B": 793,
+        "assigned_both": 726451,
+        "unassigned_both": 0,
+        "assigned_A_only": 0,
+        "assigned_B_only": 0,
+        "same_matched_group": 694655,
+        "assigned_both_different_matched_group": 31796,
+        "different_assignment_or_rejection": 31796,
+        "identical_up_to_renaming": false,
+        "raw_labels_identical": false
+      },
+      "after_template_cleaning": {
+        "detections": 726451,
+        "groups_A": 770,
+        "groups_B": 780,
+        "assigned_both": 692145,
+        "unassigned_both": 24449,
+        "assigned_A_only": 2575,
+        "assigned_B_only": 7282,
+        "same_matched_group": 663237,
+        "assigned_both_different_matched_group": 28908,
+        "different_assignment_or_rejection": 38765,
+        "identical_up_to_renaming": false,
+        "raw_labels_identical": false
+      },
+      "after_merging": {
+        "detections": 726451,
+        "groups_A": 709,
+        "groups_B": 712,
+        "assigned_both": 692145,
+        "unassigned_both": 24449,
+        "assigned_A_only": 2575,
+        "assigned_B_only": 7282,
+        "same_matched_group": 661859,
+        "assigned_both_different_matched_group": 30286,
+        "different_assignment_or_rejection": 40143,
+        "identical_up_to_renaming": false,
+        "raw_labels_identical": false
+      },
+      "final_clustering": {
+        "detections": 726451,
+        "groups_A": 461,
+        "groups_B": 470,
+        "assigned_both": 682057,
+        "unassigned_both": 32266,
+        "assigned_A_only": 3562,
+        "assigned_B_only": 8566,
+        "same_matched_group": 653853,
+        "assigned_both_different_matched_group": 28204,
+        "different_assignment_or_rejection": 40332,
+        "identical_up_to_renaming": false,
+        "raw_labels_identical": false
+      }
+    },
+    "historical_reproduction": {
+      "A": {
+        "detections": 726451,
+        "groups_A": 461,
+        "groups_B": 461,
+        "assigned_both": 685619,
+        "unassigned_both": 40832,
+        "assigned_A_only": 0,
+        "assigned_B_only": 0,
+        "same_matched_group": 685619,
+        "assigned_both_different_matched_group": 0,
+        "different_assignment_or_rejection": 0,
+        "identical_up_to_renaming": true,
+        "raw_labels_identical": true
+      },
+      "B": {
+        "detections": 726451,
+        "groups_A": 470,
+        "groups_B": 470,
+        "assigned_both": 690623,
+        "unassigned_both": 35828,
+        "assigned_A_only": 0,
+        "assigned_B_only": 0,
+        "same_matched_group": 690623,
+        "assigned_both_different_matched_group": 0,
+        "different_assignment_or_rejection": 0,
+        "identical_up_to_renaming": true,
+        "raw_labels_identical": true
+      }
+    }
+  },
+  "seeded": {
+    "equal": {
+      "preprocessed_signal": true,
+      "selection_order": true,
+      "training_id_order": true,
+      "training_waveforms": true,
+      "waveform_model": true,
+      "feature_mask": true,
+      "waveform_features": true,
+      "channel_groups": true,
+      "recursive_split": true,
+      "split_templates": true,
+      "after_template_cleaning": true,
+      "after_merging": true,
+      "final_clustering": true
+    },
+    "training": {
+      "A": 5000,
+      "B": 5000,
+      "common": 5000
+    },
+    "groups": {
+      "channel_groups": {
+        "detections": 726451,
+        "groups_A": 373,
+        "groups_B": 373,
+        "assigned_both": 726451,
+        "unassigned_both": 0,
+        "assigned_A_only": 0,
+        "assigned_B_only": 0,
+        "same_matched_group": 726451,
+        "assigned_both_different_matched_group": 0,
+        "different_assignment_or_rejection": 0,
+        "identical_up_to_renaming": true,
+        "raw_labels_identical": true
+      },
+      "recursive_split": {
+        "detections": 726451,
+        "groups_A": 777,
+        "groups_B": 777,
+        "assigned_both": 726451,
+        "unassigned_both": 0,
+        "assigned_A_only": 0,
+        "assigned_B_only": 0,
+        "same_matched_group": 726451,
+        "assigned_both_different_matched_group": 0,
+        "different_assignment_or_rejection": 0,
+        "identical_up_to_renaming": true,
+        "raw_labels_identical": true
+      },
+      "after_template_cleaning": {
+        "detections": 726451,
+        "groups_A": 760,
+        "groups_B": 760,
+        "assigned_both": 696334,
+        "unassigned_both": 30117,
+        "assigned_A_only": 0,
+        "assigned_B_only": 0,
+        "same_matched_group": 696334,
+        "assigned_both_different_matched_group": 0,
+        "different_assignment_or_rejection": 0,
+        "identical_up_to_renaming": true,
+        "raw_labels_identical": true
+      },
+      "after_merging": {
+        "detections": 726451,
+        "groups_A": 701,
+        "groups_B": 701,
+        "assigned_both": 696334,
+        "unassigned_both": 30117,
+        "assigned_A_only": 0,
+        "assigned_B_only": 0,
+        "same_matched_group": 696334,
+        "assigned_both_different_matched_group": 0,
+        "different_assignment_or_rejection": 0,
+        "identical_up_to_renaming": true,
+        "raw_labels_identical": true
+      },
+      "final_clustering": {
+        "detections": 726451,
+        "groups_A": 462,
+        "groups_B": 462,
+        "assigned_both": 687705,
+        "unassigned_both": 38746,
+        "assigned_A_only": 0,
+        "assigned_B_only": 0,
+        "same_matched_group": 687705,
+        "assigned_both_different_matched_group": 0,
+        "different_assignment_or_rejection": 0,
+        "identical_up_to_renaming": true,
+        "raw_labels_identical": true
+      }
+    }
+  }
+}
