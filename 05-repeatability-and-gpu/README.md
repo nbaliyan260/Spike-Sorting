@@ -20,7 +20,23 @@ Each 30-run setting gives 435 distinct pairs. Error bars show one sample standar
 
 ## Port validation
 
-- **SpyKING CIRCUS 2.** Restoring the original filter gave 39.66% twice on full C14. A later cleanup removed 4,629 extra spikes and lost 598 true matches in the known group. Two fresh runs scored 54.98%. The last safeguard used each fresh audit with the archived pre-screen spike list. Whole-recording timing agreement with the original fell slightly. On saved C46 output, accuracy on the known neuron stayed at 97.13%. [Code differences](implementation/spyking-circus2-cpu-comparison/README.md) · [Cleanup method](reports/sc2_port_refinement_20261210/README.md) · [Fresh C14 runs](reports/sc2_port_refinement_20261210/c14_fresh_pair.json)
+### SpyKING CIRCUS 2 on full C14 and C46
+
+Each cell shows accuracy for **run 1 / run 2** on the one neuron with known firing times in that recording. The original column uses two runs of the SpikeInterface sorter on each full recording. The earlier and updated columns use the TorchBCI CPU port with the optional cleanup off and on, respectively.
+
+| Full recording | Original sorter | Earlier TorchBCI port | Updated TorchBCI port |
+|---|---:|---:|---:|
+| C14 | 49.24% / 44.70% | 39.66% / 39.66% | 54.98% / 54.98% |
+| C46 | 97.00% / 96.90% | 97.13% / 97.13% | 97.13% / 97.13% |
+
+On **C14**, the cleanup raised accuracy by **15.32 percentage points** over the earlier port. It removed 4,629 extra spikes from the known neuron's group and lost 598 real matches. On **C46**, the group kept all 6,634 matches, 27 extra spikes and 169 misses. On each recording the two updated runs returned identical spike times and group labels across the full output.
+
+Restoring the original filter alone had previously left C14 at 39.66% in both runs. Across all C14 spikes, timing agreement with the two original runs fell from 77.49–83.14% to 75.42–80.58% after cleanup. [Filter and implementation checks](implementation/spyking-circus2-cpu-comparison/README.md) · [Whole-recording timing comparison](reports/sc2_port_refinement_20261210/c14_whole_output_overlap.json)
+
+[Original C14 runs](../01-seven-sorter-baseline/reports/spykingcircus2_c14_full_292575_local_verification.json) · [Original C46 runs](../03-first-two-torchbci-ports/reports/sc2_c46_original_vs_port_330391.json) · [Updated C14 runs](reports/sc2_port_refinement_20261210/c14_fresh_pair.json) · [Updated C46 runs](reports/sc2_port_refinement_20261210/c46_fresh_pair.json) · [Cleanup method and code](reports/sc2_port_refinement_20261210/README.md)
+
+### Lupin and DARTsort
+
 - **Lupin.** Fixing how the CPU port sampled and ordered its examples produced identical outputs in two fresh runs per recording. Both C14 runs scored 72.54% and both C46 runs scored 97.76%. [Revised port](repos/torchbci-official/torchbci/lupin/) · [Validation results](reports/lupin_port_seed42_20261210/summary.json)
 - **DARTsort.** Two full C14 port runs began with the same 681,445 candidate spikes, then learned different sets of spike shapes. The stage records show where the saved outputs differ. The first grouping decision that caused the difference remains open. [Port trace](reports/dartsort_port_trace_20261210/archive_comparison.json) · [Original runs 23 and 27](reports/dartsort_c14_original30_360999/run23_vs_run27_stage_trace.json)
 
