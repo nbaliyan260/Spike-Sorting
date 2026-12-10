@@ -1,0 +1,10 @@
+{
+  "job": "351228",
+  "node": "compute-node-01",
+  "mode": "plain",
+  "window": "full C14",
+  "version": "0.1.1",
+  "seconds_sort_and_public_export": 126.0077544990927,
+  "exact_saved_baseline": true,
+  "known_spikes": 5428
+}

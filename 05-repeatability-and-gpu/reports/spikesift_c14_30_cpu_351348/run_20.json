@@ -1,0 +1,31 @@
+{
+  "run": 20,
+  "seed": 42,
+  "versions": {
+    "spikesift": "0.1.1",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "parameters": {
+    "min_segment_length": 10,
+    "detection_sensitivity": 10,
+    "min_spikes_per_cluster": 5,
+    "merging_threshold": 0.4,
+    "max_drift": 30,
+    "detection_polarity": -1,
+    "verbose": false
+  },
+  "node": "compute-node-03",
+  "job": "351348",
+  "pid": 3385022,
+  "allowed_cpus": [
+    13,
+    37
+  ],
+  "seconds_during_concurrent_execution": 112.96047321194783,
+  "unit_ids": [
+    2,
+    17,
+    24
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "offset": 0,
+    "values": 29920,
+    "different": 0,
+    "max_error": 0.0
+  },
+  {
+    "offset": 6711,
+    "values": 6345658,
+    "different": 0,
+    "max_error": 0.0
+  },
+  {
+    "offset": 16200680,
+    "values": 7461674,
+    "different": 0,
+    "max_error": 0.0
+  }
+]

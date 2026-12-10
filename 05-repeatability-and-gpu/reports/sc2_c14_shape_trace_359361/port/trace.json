@@ -1,0 +1,13 @@
+{
+  "native_relative_error": 0.0,
+  "native_max_error": 0.0,
+  "unit": 157,
+  "job": "359362",
+  "signal_sha256": "d88699423e4e8470bd0ba6ade723ad870d74fc073bc4d11583eedfdcfa6bd9db",
+  "waveforms_sha256": "c5b251d4af0e487b50c563b86adcb21bb0423776cc21d071355785a97db665a9",
+  "calibration_counts": {
+    "reference": 5000,
+    "port": 5000,
+    "stable": 5000
+  }
+}

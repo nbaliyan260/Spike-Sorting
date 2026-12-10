@@ -1,0 +1,12 @@
+{
+  "events": 12320,
+  "train_events": 5317,
+  "cut": 16200680,
+  "test_events": 7003,
+  "groups": [
+    4849,
+    7471
+  ],
+  "job": "359489",
+  "sha256": "ae3f16d82174527fbe5802021daaf8feccd2f51e2d185a71dd36d48c9c78287c"
+}

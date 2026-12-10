@@ -1,0 +1,37 @@
+Prior benchmarks on recording C14
+Checked 8 December 2026
+
+Yes, C14 has been benchmarked before. I found no published full-C14 result for the exact four sorters used in our port comparison in the author studies and SpikeForest sources reviewed below. The recording name, selected electrodes, reference spikes and sorter generation all matter before comparing scores.
+
+Recording and scoring
+Our C14 is a roughly 18-minute Neuropixels recording from CRCNS spe-1. Our runs read the 384-channel file, use its 374 connected channels and score the best-matching group against 5,428 firing times supplied by the dataset authors. Accuracy is matched / (matched + extra + missed), with a 1 ms matching window.
+Dataset: https://doi.org/10.6080/K0J67F4T
+Local input manifest: ../benchmarks/c14/dataset.json
+
+Two earlier uses of the actual C14 session
+• SpikeForest lists paired_kampff/c14. Its public C14 file gives 30,000 samples/s and 32 electrode positions. Its 2020 sorter roster includes the earlier SpyKING CIRCUS and Tridesclous. A study-level average, or a score from the reduced-channel input, cannot stand in for our reference runs.
+  https://github.com/flatironinstitute/spikeforest_recordings/blob/2d49fbac713c98e258b8bba7da76b19feaf75cac/recordings/PAIRED_KAMPFF/paired_kampff/c14.json
+  https://elifesciences.org/articles/55167/figures
+• Samuel Garcia's 2020 SpikeInterface notebook explicitly includes c14 and c46. It reads the 384-channel files, detects reference spike times again from the patch traces, and runs five sorters. These include SpyKING CIRCUS 0.9.7 and Tridesclous 1.6.1.dev. The other three are HerdingSpikes, IronClust and Kilosort2. Our study uses the authors' supplied spike-time file.
+  https://spikeinterface.github.io/blog/marques-smith-neuropixel-384ch-paired-recording/
+
+Sorter-by-sorter findings
+• SpyKING CIRCUS 2. The historical C14 notebook uses SpyKING CIRCUS 0.9.7. The later modular sorter paper evaluates version 2 on simulated and other named real recordings. No exact C14 version-2 result located in these sources.
+• Lupin. The modular sorter paper includes Lupin on simulations and three real recordings. None of the three recording IDs is C14. The historical C14 notebook does not list Lupin.
+• Tridesclous2. The historical C14 notebook uses Tridesclous 1.6.1.dev. The modular paper evaluates TDC 2 on the same benchmark suite as Lupin and SpyKING CIRCUS 2. No exact C14 TDC 2 result located in these sources.
+  The three real recordings in the modular paper are AL032_2020-01-07, sub-UCLA034 (session 3537d970-f515-4786-853f-23de525e110f) and sub-A3702 (session 191126).
+  https://doi.org/10.7554/eLife.110588.2
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC13614784/
+  Authors’ real-recording list: https://github.com/samuelgarcia/sorting_components_benchmark_paper/blob/d93ca4e101c822dfe12b99cc59bdb9d0ca1045b1/notebooks/real_data_figure/sort_all_real_data.py
+• DARTsort. The authors' initial DARTsort benchmark compares performance on simulated recordings with drift and noise. A separate primary study describes its application to Neuropixels Ultra recordings. Neither supplies a result for DARTsort 0.5.33 on C14. No corresponding C14 entry was identified in the reviewed SpikeForest sources.
+  https://doi.org/10.1101/2023.08.11.553023
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC12981004/
+  https://github.com/cwindolf/dartsort
+
+Additional CPU/GPU study sorter
+• SpikeSift. Its authors report paired intracellular validation and MEArec simulations. I found no C14-specific score in the author study or reviewed SpikeForest sources. The 2.50% in our study is a local full-C14 result.
+  https://doi.org/10.1088/1741-2552/adee48
+  Local results: spikesift_c14_30_cpu_351348/summary.json
+
+Evidence boundary
+These findings address published, identifiable runs. The legacy SpikeForest live site and full sorting-output index could not be retrieved during this check. Recording identity and electrode count were verified directly from its public versioned manifest. The 2020 sorter roster and Garcia's public notebook identify earlier implementations. A separately published, private or unindexed run remains possible.

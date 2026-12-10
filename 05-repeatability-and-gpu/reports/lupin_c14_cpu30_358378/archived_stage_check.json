@@ -1,0 +1,78 @@
+[
+  {
+    "job": 293084,
+    "run": 1,
+    "preprocessing": {
+      "WhitenRecording": {
+        "W": "1fe7c8ad4de1cb099cff73e5170a36517016c9936fac70f4b02284fb1b072d9a",
+        "seed": "ed049108bc18f2c64369e8d0ea42850bdd1a7d1dd340cfde716315579702a76c"
+      },
+      "CommonReferenceRecording": {},
+      "BandpassFilterRecording": {},
+      "ChannelSliceRecording": {},
+      "BinaryRecordingExtractor": {}
+    },
+    "noise_array_sha256": "97067e4cd6c84effde6a1b8febc57e6f4d0b9b891b482ef724579c68e7080e1d",
+    "detected": 573534,
+    "selected": 573534,
+    "before_merge": 1311473,
+    "final": 1311364
+  },
+  {
+    "job": 293084,
+    "run": 2,
+    "preprocessing": {
+      "WhitenRecording": {
+        "W": "1fe7c8ad4de1cb099cff73e5170a36517016c9936fac70f4b02284fb1b072d9a",
+        "seed": "ed049108bc18f2c64369e8d0ea42850bdd1a7d1dd340cfde716315579702a76c"
+      },
+      "CommonReferenceRecording": {},
+      "BandpassFilterRecording": {},
+      "ChannelSliceRecording": {},
+      "BinaryRecordingExtractor": {}
+    },
+    "noise_array_sha256": "97067e4cd6c84effde6a1b8febc57e6f4d0b9b891b482ef724579c68e7080e1d",
+    "detected": 609215,
+    "selected": 609215,
+    "before_merge": 1396583,
+    "final": 1396530
+  },
+  {
+    "job": 293311,
+    "run": 1,
+    "preprocessing": {
+      "WhitenRecording": {
+        "W": "1fe7c8ad4de1cb099cff73e5170a36517016c9936fac70f4b02284fb1b072d9a",
+        "seed": "ed049108bc18f2c64369e8d0ea42850bdd1a7d1dd340cfde716315579702a76c"
+      },
+      "CommonReferenceRecording": {},
+      "BandpassFilterRecording": {},
+      "ChannelSliceRecording": {},
+      "BinaryRecordingExtractor": {}
+    },
+    "noise_array_sha256": "97067e4cd6c84effde6a1b8febc57e6f4d0b9b891b482ef724579c68e7080e1d",
+    "detected": 634907,
+    "selected": 634907,
+    "before_merge": 1445578,
+    "final": 1445534
+  },
+  {
+    "job": 293311,
+    "run": 2,
+    "preprocessing": {
+      "WhitenRecording": {
+        "W": "1fe7c8ad4de1cb099cff73e5170a36517016c9936fac70f4b02284fb1b072d9a",
+        "seed": "ed049108bc18f2c64369e8d0ea42850bdd1a7d1dd340cfde716315579702a76c"
+      },
+      "CommonReferenceRecording": {},
+      "BandpassFilterRecording": {},
+      "ChannelSliceRecording": {},
+      "BinaryRecordingExtractor": {}
+    },
+    "noise_array_sha256": "97067e4cd6c84effde6a1b8febc57e6f4d0b9b891b482ef724579c68e7080e1d",
+    "detected": 792923,
+    "selected": 792923,
+    "before_merge": 1683215,
+    "final": 1683163
+  }
+]

@@ -1,0 +1,371 @@
+{
+  "study_job": 360999,
+  "recording": "full C14",
+  "accuracy_tolerance_samples": 30,
+  "known_spikes": 5428,
+  "method": "Original full-run archives only. Template-group labels from template_data unit_ids indexed by matching1.h5 template_inds. Classifier labels from matching1.h5 labels (checked against top GMM candidate on assigned rows). Final native labels and sample times from dartsort_sorting.npz. Score the best group independently at each checkpoint with the one-to-one C14 evaluator. Compare classifier-to-final membership by row using unchanged event order through final refinement, same channel on every row, and recorded time-shift checks. Scores of subsets need not add because a known spike may match only once per group.",
+  "limits": "Original detection event lists, initial clustering labels and the individual final merge decision diagnostics were not preserved. The earliest saved differing stage is the learned template library. These results establish where the final group gained its membership, but do not identify the first differing random draw or the merge criterion that fired.",
+  "runs": {
+    "23": {
+      "template_count": 696,
+      "stage_scores": {
+        "template_match": [
+          {
+            "label": 642,
+            "events": 2295,
+            "matched": 2139,
+            "extra": 156,
+            "missed": 3289,
+            "accuracy_percent": 38.30587392550143
+          },
+          {
+            "label": 637,
+            "events": 2536,
+            "matched": 2187,
+            "extra": 349,
+            "missed": 3241,
+            "accuracy_percent": 37.857019214124975
+          },
+          {
+            "label": 650,
+            "events": 5289,
+            "matched": 644,
+            "extra": 4645,
+            "missed": 4784,
+            "accuracy_percent": 6.393328700486449
+          },
+          {
+            "label": 612,
+            "events": 2119,
+            "matched": 175,
+            "extra": 1944,
+            "missed": 5253,
+            "accuracy_percent": 2.3738469886055347
+          },
+          {
+            "label": 640,
+            "events": 1791,
+            "matched": 167,
+            "extra": 1624,
+            "missed": 5261,
+            "accuracy_percent": 2.3681225184344865
+          }
+        ],
+        "classifier": [
+          {
+            "label": 538,
+            "events": 3639,
+            "matched": 3548,
+            "extra": 91,
+            "missed": 1880,
+            "accuracy_percent": 64.28700851603551
+          },
+          {
+            "label": 540,
+            "events": 1753,
+            "matched": 1334,
+            "extra": 419,
+            "missed": 4094,
+            "accuracy_percent": 22.81511886437489
+          },
+          {
+            "label": 548,
+            "events": 2618,
+            "matched": 244,
+            "extra": 2374,
+            "missed": 5184,
+            "accuracy_percent": 3.1274032299410406
+          },
+          {
+            "label": 521,
+            "events": 1559,
+            "matched": 137,
+            "extra": 1422,
+            "missed": 5291,
+            "accuracy_percent": 2.0
+          },
+          {
+            "label": 574,
+            "events": 7191,
+            "matched": 245,
+            "extra": 6946,
+            "missed": 5183,
+            "accuracy_percent": 1.9799579764021336
+          }
+        ],
+        "final": [
+          {
+            "label": 608,
+            "events": 3637,
+            "matched": 3548,
+            "extra": 89,
+            "missed": 1880,
+            "accuracy_percent": 64.31031357621896
+          },
+          {
+            "label": 609,
+            "events": 1746,
+            "matched": 1334,
+            "extra": 412,
+            "missed": 4094,
+            "accuracy_percent": 22.84246575342466
+          },
+          {
+            "label": 617,
+            "events": 2617,
+            "matched": 244,
+            "extra": 2373,
+            "missed": 5184,
+            "accuracy_percent": 3.127804127675939
+          },
+          {
+            "label": 620,
+            "events": 6323,
+            "matched": 267,
+            "extra": 6056,
+            "missed": 5161,
+            "accuracy_percent": 2.3249738766980146
+          },
+          {
+            "label": 629,
+            "events": 9361,
+            "matched": 321,
+            "extra": 9040,
+            "missed": 5107,
+            "accuracy_percent": 2.2186895217030687
+          }
+        ]
+      },
+      "row_checks": {
+        "same_channels": true,
+        "max_abs_time_shift": 5,
+        "unchanged_times": 1332473,
+        "rows": 1342090
+      },
+      "final_group_source_classifier_labels": [
+        {
+          "classifier_label": 538,
+          "events": 3637,
+          "matched_final_times": 3548,
+          "size_before": 3639,
+          "time_shift_samples": [
+            0
+          ]
+        }
+      ],
+      "destinations_of_best_classifier_group": [
+        [
+          608,
+          3637
+        ],
+        [
+          -1,
+          2
+        ]
+      ],
+      "checkpoint_sha256": {
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "489607df1353124cef93048501f43e387fe97b6b70dcaa9058582ea6bdc6c140",
+        "sorter/_dartsort_internal_config.json": "5e522b7019aca31dc03323d785763ff2d2b13dffc09a5ca1d86d7835c349eb08",
+        "sorter/dartsort_preprocessed_recording.json": "4d784824d5baf61f3aad6225bef4ece3786ff8785d46490ed3a334dad31d0d8c",
+        "sorter/motion.pkl": "cda9da87e7d850a10b0bde5781cef3eb46365bdc3db62d26a9e09815a9a3a6a7"
+      }
+    },
+    "27": {
+      "template_count": 699,
+      "stage_scores": {
+        "template_match": [
+          {
+            "label": 653,
+            "events": 2287,
+            "matched": 2143,
+            "extra": 144,
+            "missed": 3285,
+            "accuracy_percent": 38.46015793251974
+          },
+          {
+            "label": 648,
+            "events": 2537,
+            "matched": 2182,
+            "extra": 355,
+            "missed": 3246,
+            "accuracy_percent": 37.73128134186408
+          },
+          {
+            "label": 634,
+            "events": 5050,
+            "matched": 640,
+            "extra": 4410,
+            "missed": 4788,
+            "accuracy_percent": 6.505387273836146
+          },
+          {
+            "label": 609,
+            "events": 2116,
+            "matched": 188,
+            "extra": 1928,
+            "missed": 5240,
+            "accuracy_percent": 2.55573681348559
+          },
+          {
+            "label": 632,
+            "events": 1767,
+            "matched": 161,
+            "extra": 1606,
+            "missed": 5267,
+            "accuracy_percent": 2.2888825703724764
+          }
+        ],
+        "classifier": [
+          {
+            "label": 534,
+            "events": 2776,
+            "matched": 2697,
+            "extra": 79,
+            "missed": 2731,
+            "accuracy_percent": 48.97403304884692
+          },
+          {
+            "label": 536,
+            "events": 2394,
+            "matched": 2154,
+            "extra": 240,
+            "missed": 3274,
+            "accuracy_percent": 38.00282286520819
+          },
+          {
+            "label": 541,
+            "events": 2853,
+            "matched": 277,
+            "extra": 2576,
+            "missed": 5151,
+            "accuracy_percent": 3.4607696151924037
+          },
+          {
+            "label": 561,
+            "events": 9652,
+            "matched": 311,
+            "extra": 9341,
+            "missed": 5117,
+            "accuracy_percent": 2.105762069198998
+          },
+          {
+            "label": 535,
+            "events": 3343,
+            "matched": 152,
+            "extra": 3191,
+            "missed": 5276,
+            "accuracy_percent": 1.76354565494837
+          }
+        ],
+        "final": [
+          {
+            "label": 617,
+            "events": 5152,
+            "matched": 4840,
+            "extra": 312,
+            "missed": 588,
+            "accuracy_percent": 84.3205574912892
+          },
+          {
+            "label": 623,
+            "events": 2847,
+            "matched": 276,
+            "extra": 2571,
+            "missed": 5152,
+            "accuracy_percent": 3.450431303912989
+          },
+          {
+            "label": 627,
+            "events": 6157,
+            "matched": 255,
+            "extra": 5902,
+            "missed": 5173,
+            "accuracy_percent": 2.2506619593998236
+          },
+          {
+            "label": 616,
+            "events": 3217,
+            "matched": 179,
+            "extra": 3038,
+            "missed": 5249,
+            "accuracy_percent": 2.11433971178833
+          },
+          {
+            "label": 651,
+            "events": 9622,
+            "matched": 310,
+            "extra": 9312,
+            "missed": 5118,
+            "accuracy_percent": 2.1031207598371777
+          }
+        ]
+      },
+      "row_checks": {
+        "same_channels": true,
+        "max_abs_time_shift": 2,
+        "unchanged_times": 1339460,
+        "rows": 1351814
+      },
+      "final_group_source_classifier_labels": [
+        {
+          "classifier_label": 534,
+          "events": 2770,
+          "matched_final_times": 2692,
+          "size_before": 2776,
+          "time_shift_samples": [
+            0
+          ]
+        },
+        {
+          "classifier_label": 536,
+          "events": 2380,
+          "matched_final_times": 2151,
+          "size_before": 2394,
+          "time_shift_samples": [
+            0
+          ]
+        },
+        {
+          "classifier_label": 541,
+          "events": 1,
+          "matched_final_times": 1,
+          "size_before": 2853,
+          "time_shift_samples": [
+            0
+          ]
+        },
+        {
+          "classifier_label": 751,
+          "events": 1,
+          "matched_final_times": 1,
+          "size_before": 1657,
+          "time_shift_samples": [
+            0
+          ]
+        }
+      ],
+      "destinations_of_best_classifier_group": [
+        [
+          617,
+          2770
+        ],
+        [
+          -1,
+          5
+        ],
+        [
+          616,
+          1
+        ]
+      ],
+      "checkpoint_sha256": {
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "489607df1353124cef93048501f43e387fe97b6b70dcaa9058582ea6bdc6c140",
+        "sorter/_dartsort_internal_config.json": "5e522b7019aca31dc03323d785763ff2d2b13dffc09a5ca1d86d7835c349eb08",
+        "sorter/dartsort_preprocessed_recording.json": "4d784824d5baf61f3aad6225bef4ece3786ff8785d46490ed3a334dad31d0d8c",
+        "sorter/motion.pkl": "cda9da87e7d850a10b0bde5781cef3eb46365bdc3db62d26a9e09815a9a3a6a7"
+      }
+    }
+  }
+}

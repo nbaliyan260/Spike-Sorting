@@ -1,0 +1,24 @@
+{
+  "stage": "bandpass_and_common_median_reference",
+  "recording": "C14 first 30 s",
+  "job": "324845",
+  "sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "spikeinterface": "0.105.4",
+  "torch": "2.6.0+cpu",
+  "parameters": {
+    "freq_min": 150,
+    "freq_max": 7000,
+    "ftype": "bessel",
+    "filter_order": 2
+  },
+  "samples": 900000,
+  "connected_channels": 374,
+  "chunk_samples": 30000,
+  "margin_samples": 1000,
+  "values_compared": 336600000,
+  "absolute_tolerance": 0.0001,
+  "relative_tolerance": 1e-06,
+  "maximum_absolute_error": 1.9073486328125e-06,
+  "values_outside_tolerance": 0,
+  "passed": true
+}

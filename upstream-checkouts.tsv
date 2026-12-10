@@ -1,0 +1,7 @@
+workspace_checkout	origin	checkout_commit_at_packaging
+repos/dartsort	https://github.com/cwindolf/dartsort.git	e16ac402a0c5bbb4ca63ecbfc368905da7a1eafd
+repos/lab/torchbci	https://github.com/MBZUAI-Spike-Sorting/torchbci.git	29b5064359a545da66f695020233e3641dd87124
+repos/spikeforest	https://github.com/flatironinstitute/spikeforest.git	a2907b66d16b7bebe23535e16b0934af250dfc0a
+repos/spikeinterface	https://github.com/SpikeInterface/spikeinterface.git	49a72b9cfb541e1b20dc16df141e714a61f6a4ad
+repos/spikesift	https://github.com/vasilisgeorgiadis/spikesift.git	d844391bba628e57d3976e0500e607556ec267d2
+repos/torchbci-official	https://github.com/MBZUAI-Spike-Sorting/torchbci.git	07e304e3c3168e0bfcce237ca919a0bd55d9a639

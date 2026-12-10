@@ -1,0 +1,18 @@
+{
+  "sorter": "Original SpyKING CIRCUS 2 (SpikeInterface 0.105.4)",
+  "recording": "Full C14",
+  "array_job_id": 356890,
+  "verification_job_id": 356891,
+  "runs_requested": 30,
+  "distinct_pairs_expected": 435,
+  "seed": 42,
+  "seed_matched_filter_noise_sampling": true,
+  "deterministic_peaks_detection": true,
+  "worker_device": "CPU",
+  "workers_per_run": 4,
+  "requested_node": "compute-node-05",
+  "remote_run_directory": "~/frontier_lab_sc2_deterministic30_20261208",
+  "run_table": "runs.csv",
+  "comparison_table": "pairs.csv",
+  "verification_report": "summary.json"
+}

@@ -1,0 +1,53 @@
+{
+  "stage": "iterative_hdbscan_clustering",
+  "recording": "C14 first 30 seconds",
+  "job": "325036",
+  "spikeinterface": "0.105.4",
+  "seed": 42,
+  "reference": {
+    "reference_job": 293022,
+    "job": "325031",
+    "clusters": 252,
+    "peaks": 19231,
+    "assigned": 15312,
+    "noise_sha256": "5522e52cbc84e57368fcdd5f03b5bfd914025470250eca958f5b70855b0e235d",
+    "archive_ids_match": true,
+    "archive_labels_match": true,
+    "archive_shifts_match": true
+  },
+  "checks": {
+    "same_stage_input": {
+      "peaks": 19231,
+      "clusters": 252,
+      "assigned": 15312,
+      "rejected": 3919,
+      "matching_assigned": 15312,
+      "matching_rejected": 3919,
+      "assignment_differences": 0,
+      "noise_status_differences": 0,
+      "time_shift_differences": 0,
+      "adjusted_rand_index": 1.0,
+      "exact_partition": true,
+      "identical_numeric_labels": true,
+      "incoming_event_order_matches_archive": true,
+      "selected_event_order_matches_archive": true
+    },
+    "torchbci_signal_path": {
+      "peaks": 19231,
+      "clusters": 252,
+      "assigned": 15312,
+      "rejected": 3919,
+      "matching_assigned": 15312,
+      "matching_rejected": 3919,
+      "assignment_differences": 0,
+      "noise_status_differences": 0,
+      "time_shift_differences": 0,
+      "adjusted_rand_index": 1.0,
+      "exact_partition": true,
+      "identical_numeric_labels": true,
+      "incoming_event_order_matches_archive": false,
+      "selected_event_order_matches_archive": false
+    }
+  },
+  "passed": true
+}

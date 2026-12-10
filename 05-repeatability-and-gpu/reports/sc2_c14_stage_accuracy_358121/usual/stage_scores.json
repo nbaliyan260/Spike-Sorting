@@ -1,0 +1,105 @@
+{
+  "stage_best_groups": {
+    "clustering": {
+      "matched_unit": 157,
+      "tp": 4120,
+      "fp": 5772,
+      "fn": 1308,
+      "accuracy": 0.3678571428571429,
+      "precision": 0.41649818034775576,
+      "recall": 0.759027266028003,
+      "f1": 0.5378590078328982,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 494741,
+      "total_sorted_units": 489
+    },
+    "matching": {
+      "matched_unit": 157,
+      "tp": 5117,
+      "fp": 9040,
+      "fn": 311,
+      "accuracy": 0.35367708045341445,
+      "precision": 0.3614466341739069,
+      "recall": 0.9427044952100221,
+      "f1": 0.5225427623181006,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 869031,
+      "total_sorted_units": 280
+    },
+    "final": {
+      "matched_unit": 157,
+      "tp": 5117,
+      "fp": 9040,
+      "fn": 311,
+      "accuracy": 0.35367708045341445,
+      "precision": 0.3614466341739069,
+      "recall": 0.9427044952100221,
+      "f1": 0.5225427623181006,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 868983,
+      "total_sorted_units": 271
+    }
+  },
+  "final_unit": 157,
+  "premerge_parent_ids": [
+    157
+  ],
+  "final_unit_lineage": {
+    "clustering": {
+      "individual": {
+        "157": {
+          "tp": 4120,
+          "fp": 5772,
+          "fn": 1308,
+          "accuracy": 0.3678571428571429,
+          "precision": 0.41649818034775576,
+          "recall": 0.759027266028003,
+          "f1": 0.5378590078328982
+        }
+      },
+      "combined": {
+        "tp": 4120,
+        "fp": 5772,
+        "fn": 1308,
+        "accuracy": 0.3678571428571429,
+        "precision": 0.41649818034775576,
+        "recall": 0.759027266028003,
+        "f1": 0.5378590078328982
+      },
+      "final_extras_also_extra_at_same_sample": 2251,
+      "final_extras_also_extra_within_1ms": 3377
+    },
+    "matching": {
+      "individual": {
+        "157": {
+          "tp": 5117,
+          "fp": 9040,
+          "fn": 311,
+          "accuracy": 0.35367708045341445,
+          "precision": 0.3614466341739069,
+          "recall": 0.9427044952100221,
+          "f1": 0.5225427623181006
+        }
+      },
+      "combined": {
+        "tp": 5117,
+        "fp": 9040,
+        "fn": 311,
+        "accuracy": 0.35367708045341445,
+        "precision": 0.3614466341739069,
+        "recall": 0.9427044952100221,
+        "f1": 0.5225427623181006
+      },
+      "final_extras_also_extra_at_same_sample": 9040,
+      "final_extras_also_extra_within_1ms": 9040
+    }
+  },
+  "events_removed_in_final_cleanup": 0,
+  "ground_truth_count": 5428,
+  "tolerance_samples": 30,
+  "checkpoint_hashes": {
+    "clustering": "f96b993c9e873f0e58bd6c42ba27d4e3eb0154f2f75fdd120dd3022742389dd2",
+    "matching": "769ab274f3ac0959050fa890d98a83ffc35f9280fe240a329f0250bf0281d463",
+    "final": "5baa165dfacaac69a5025c0080dbf1d1a594a0c3cf7a4f2892be8cc99578c701"
+  }
+}

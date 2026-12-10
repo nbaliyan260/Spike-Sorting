@@ -1,0 +1,1397 @@
+diff --git a/tests/test_spykingcircus2_cleaning.py b/tests/test_spykingcircus2_cleaning.py
+new file mode 100644
+index 0000000..a6333a2
+--- /dev/null
++++ b/tests/test_spykingcircus2_cleaning.py
+@@ -0,0 +1,58 @@
++import numpy as np
++from importlib.util import find_spec
++from unittest import skipUnless
++
++from torchbci.spykingcircus2 import GreedyMerging
++from torchbci.spykingcircus2.matching import SPIKE_DTYPE
++
++
++def test_candidate_screen_applies_exact_boundaries():
++    # The first pair is exactly at 50 um, 100 spikes and 20% contamination.
++    positions = np.array([[0., 0.], [30., 40.], [0., 0.], [0., 0.], [51., 0.]])
++    similarities = np.ones((5, 5))
++    result = GreedyMerging.candidate_mask([100, 100, 99, 100, 100], [.2, .2, 0., .21, 0.],
++                                          positions, similarities, 50., .25)
++    assert np.argwhere(result).tolist() == [[0, 1], [1, 4]]
++    similarities[0, 1] = .75
++    assert not GreedyMerging.candidate_mask([100]*5, [0.]*5, positions, similarities, 50., .25)[0, 1]
++
++
++@skipUnless(find_spec("spikeinterface"), "Requires the pinned SC2 runtime")
++def test_merge_and_censor_spikes():
++    """Two copies of a unit with known close spike pairs exercise an actual merge."""
++    import spikeinterface as si
++    from probeinterface import Probe
++    from spikeinterface.sorters.internal.spyking_circus2 import final_cleaning_circus
++    from spikeinterface.core.base import minimum_spike_dtype
++
++    fs = 30000
++    rec = si.NumpyRecording(np.zeros((160000, 4), dtype="f4"), fs)
++    probe = Probe(ndim=2)
++    probe.set_contacts(positions=[[0., 0.], [0., 20.], [0., 40.], [0., 60.]], shapes="circle",
++                       shape_params={"radius": 5.})
++    probe.set_device_channel_indices(np.arange(4))
++    rec.set_probe(probe, in_place=True)
++    wave = np.exp(-((np.arange(60) - 15) / 3.)**2)
++    shapes = np.tile(-wave[:, None] * [10., 5., 2., 1.], (2, 1, 1)).astype("f4")
++    bank = si.Templates(shapes, fs, 15, sparsity_mask=np.ones((2, 4), bool), channel_ids=rec.channel_ids,
++                        unit_ids=np.array([7, 19]), probe=probe)
++    frames = np.arange(100, 150000, 1000)
++    later = frames + 400
++    later[::10] = frames[::10] + 60  # 2 ms, inside the merge censor window
++    spikes = np.zeros(2*len(frames), dtype=SPIKE_DTYPE)
++    spikes["sample_index"][::2], spikes["sample_index"][1::2] = frames, later
++    spikes["cluster_index"][1::2] = 1
++    spikes["amplitude"] = 1
++    v = np.zeros(len(spikes), dtype=minimum_spike_dtype)
++    v["sample_index"], v["unit_index"] = spikes["sample_index"], spikes["cluster_index"]
++    base = si.NumpySorting(v, fs, bank.unit_ids)
++    noise = np.ones(4)
++    expected = final_cleaning_circus(rec, base, bank, amplitude_scalings=spikes["amplitude"], noise_levels=noise,
++                                     job_kwargs={"n_jobs": 1})
++    actual = GreedyMerging()(rec, bank, spikes, noise_levels=noise, job_kwargs={"n_jobs": 1})
++    assert len(actual.merge_history) == 1
++    assert actual.merge_history[0][1] == [7, 19]
++    np.testing.assert_array_equal(expected.unit_ids, actual.sorting.unit_ids)
++    output = actual.sorting.to_spike_vector()
++    np.testing.assert_array_equal(output, expected.sorting.to_spike_vector())
++    assert len(output) == len(spikes) - len(later[::10])
+diff --git a/tests/test_spykingcircus2_clustering.py b/tests/test_spykingcircus2_clustering.py
+new file mode 100644
+index 0000000..7ae9095
+--- /dev/null
++++ b/tests/test_spykingcircus2_clustering.py
+@@ -0,0 +1,29 @@
++import numpy as np
++import pytest
++
++from torchbci.spykingcircus2 import IterativeHDBSCAN
++
++
++def events(frames):
++    peaks = np.zeros(len(frames), dtype=[("sample_index", "i8"), ("segment_index", "i8")])
++    peaks["sample_index"] = frames
++    return peaks
++
++
++def test_selection_retains_seeded_order_for_simultaneous_peaks():
++    peaks = events([6, 2, 2, 5, 2, 3, 6])
++    # The upstream selector draws without replacement even below the cap.
++    shuffled = np.random.default_rng(42).choice(len(peaks), len(peaks), replace=False)
++    expected = sorted(shuffled, key=lambda i: peaks[i]["sample_index"])
++    selected = IterativeHDBSCAN().select_indices(peaks, 3)
++    np.testing.assert_array_equal(selected, expected)
++    assert len(set(selected)) == len(peaks)
++
++
++@pytest.mark.parametrize("channels, limit", [(2, 100000), (21, 105000)])
++def test_selection_caps_large_recordings(channels, limit):
++    peaks = events(np.arange(110000))
++    selected = IterativeHDBSCAN().select_indices(peaks, channels)
++    assert len(selected) == limit
++    assert (np.diff(selected) > 0).all()
++    assert IterativeHDBSCAN().select_indices(peaks[:0], channels).size == 0
+diff --git a/tests/test_spykingcircus2_detection.py b/tests/test_spykingcircus2_detection.py
+new file mode 100644
+index 0000000..171db36
+--- /dev/null
++++ b/tests/test_spykingcircus2_detection.py
+@@ -0,0 +1,58 @@
++import numpy as np
++import pytest
++import torch
++
++from torchbci.spykingcircus2 import MatchedFilterDetection
++
++
++def detector():
++    return MatchedFilterDetection(torch.tensor([0., -1., 0.]), [[0., 0.], [0., 20.], [0., 100.]],
++                                  1000, ms_before=1., exclude_sweep_ms=2., radius_um=30.)
++
++
++def test_correlation_alignment_and_split_at_absolute_frames():
++    block = detector()
++    block.thresholds.fill_(2.)
++    data = torch.zeros(96, 3)
++    data[14, 0], data[48, 2], data[54, 2], data[78, 1] = -7., -9., -8., -6.
++    # SI crops the valid convolution on both sides of each chunk. With
++    # this 3-sample prototype its first frame falls in that cropped region.
++    batches = list(block.detect_chunks(lambda lo, hi: data[lo:hi], len(data), chunk_frames=48))
++    frames, channels, _, amps = (torch.cat(col) for col in zip(*batches))
++    assert frames.tolist() == [14, 54, 78]
++    assert channels.tolist() == [0, 2, 1]
++    assert amps.tolist() == [-7., -8., -6.]
++
++
++def test_normalized_competition_with_ties_and_distant_channels():
++    block = detector()
++    block.thresholds.fill_(1)
++    block.thresholds[2, 1] = 4
++    scores = torch.zeros(5, 3, 26)
++    scores[0, 0, 8] = scores[1, 0, 8] = 6
++    scores[2, 1, 9] = 20  # higher raw value, lower normalized score
++    scores[3, 2, 9] = 3   # distant channel survives
++    scores[0, 1, 10] = 6  # loses a tie to the earlier peak
++    z, c, t = block._winners(scores)
++    assert list(zip(t.tolist(), c.tolist(), z.tolist())) == [(8, 0, 0), (9, 2, 3)]
++
++
++def test_seeded_mad_calibration_and_even_sample_medians():
++    block = detector()
++    samples = torch.from_numpy(np.random.default_rng(253).normal(size=(1800, 3)).astype("float32"))
++    starts = []
++    def read(start, end):
++        starts.append(start)
++        return samples[start:end]
++    block.calibrate(read, len(samples), seed=42)
++    expected_starts = np.sort(np.random.default_rng(42).integers(0, 1301, size=5))
++    np.testing.assert_array_equal(starts, expected_starts)
++    data = torch.cat([samples[s:s+500] for s in starts])
++    scores = block._scores(data).numpy()
++    mad = np.median(np.abs(scores - np.median(scores, axis=1, keepdims=True)), axis=1)
++    np.testing.assert_allclose(block.thresholds.numpy().ravel(), mad / .6744897501960817 * 5, rtol=1e-6)
++
++
++def test_uncalibrated_detector_rejects_call():
++    with pytest.raises(ValueError, match="Calibrate"):
++        detector()(torch.randn(100, 3), 0)
+diff --git a/tests/test_spykingcircus2_matching.py b/tests/test_spykingcircus2_matching.py
+new file mode 100644
+index 0000000..f1bcef8
+--- /dev/null
++++ b/tests/test_spykingcircus2_matching.py
+@@ -0,0 +1,76 @@
++"""Known-template checks independent of the external template fitter."""
++import numpy as np
++import pytest
++import torch
++
++from torchbci.spykingcircus2 import OrthogonalMatchingPursuit
++
++
++class Recording:
++    def __init__(self, samples):
++        self.samples = samples
++
++    def get_num_segments(self):
++        return 1
++
++    def get_num_frames(self):
++        return len(self.samples)
++
++    def get_traces(self, start_frame, end_frame):
++        return self.samples[start_frame:end_frame]
++
++
++def impulse_matcher():
++    # Two independent, unit-norm templates with a unit impulse at their centre.
++    block = OrthogonalMatchingPursuit.__new__(OrthogonalMatchingPursuit)
++    torch.nn.Module.__init__(block)
++    block.width, block.before, block.channels = 3, 1, 2
++    block.unit_ids = np.array([12, 91])
++    block.spatial = np.eye(2, dtype="f4")[None, :, :]
++    block.singular = np.ones((1, 2, 1), dtype="f4")
++    block.temporal = np.array([[[0, 1, 0], [0, 1, 0]]], dtype="f4")
++    block.norms = np.ones(2, dtype="f4")
++    block.neighbours = {0: np.array([0]), 1: np.array([1])}
++    block.lookup = {0: np.array([0, 0]), 1: np.array([0, 0])}
++    block.overlaps = [np.array([[0, 0, 1, 0, 0]], dtype="f4")] * 2
++    return block
++
++
++def test_match_handles_segment_ends_chunk_edges_and_simultaneous_units():
++    block = impulse_matcher()
++    samples = np.zeros((32, 2), dtype="f4")
++    samples[[0, 7, 8, 31], 0] = 1
++    samples[[8, 16], 1] = 1.5
++    result = block.match_recording(Recording(samples), chunk_frames=8)
++    assert sorted(zip(result["sample_index"], block.unit_ids[result["cluster_index"]])) == [
++        (0, 12), (7, 12), (8, 12), (8, 91), (16, 91), (31, 12)]
++    np.testing.assert_allclose(result["amplitude"], np.where(result["cluster_index"] == 0, 1, 1.5), atol=1e-5)
++
++
++def test_subthreshold_and_empty_recording():
++    block = impulse_matcher()
++    samples = np.zeros((15, 2), dtype="f4")
++    samples[7, 1] = .5
++    assert not len(block.match_recording(Recording(samples), 10))
++    assert not len(block.match_recording(Recording(samples[:0]), 10))
++    with pytest.raises(ValueError):
++        block.match_recording(Recording(samples), 0)
++
++
++def test_joint_amplitudes_for_simultaneous_overlapping_templates():
++    block = impulse_matcher()
++    # The two unit-norm shapes share a channel, so a single correlation
++    # overestimates the first spike's amplitude until the joint fit.
++    block.spatial = np.array([[[1., 0.], [.6, .8]]], dtype="f4")
++    block.neighbours = {u: np.array([0, 1]) for u in range(2)}
++    block.lookup = block.neighbours
++    gram = block.spatial[0] @ block.spatial[0].T
++    block.overlaps = [np.zeros((2, 5), dtype="f4") for _ in range(2)]
++    for unit in range(2):
++        block.overlaps[unit][:, 2] = gram[unit]
++    samples = np.zeros((18, 2), dtype="f4")
++    samples[8] = [1.2 + .6, .8]
++    result = block.match_recording(Recording(samples), 9)
++    np.testing.assert_array_equal(result["sample_index"], [8, 8])
++    result.sort(order="cluster_index")
++    np.testing.assert_allclose(result["amplitude"], [1.2, 1.], atol=2e-6)
+diff --git a/tests/test_spykingcircus2_motion.py b/tests/test_spykingcircus2_motion.py
+new file mode 100644
+index 0000000..d3ccea9
+--- /dev/null
++++ b/tests/test_spykingcircus2_motion.py
+@@ -0,0 +1,49 @@
++import numpy as np
++import pytest
++import torch
++
++from torchbci.spykingcircus2 import MotionCorrection
++
++
++def test_depth_interpolation_signed_drift_and_time_bin_boundary():
++    # Channel depths straddle the fitted depth range. The last frame falls
++    # exactly on the time-bin boundary and uses the second displacement row.
++    y = np.array([0., 10., 20., 30., 40.])
++    positions = np.column_stack([np.zeros_like(y), y])
++    block = MotionCorrection(positions, [[-2., 4.], [3., -6.]], [10., 30.], [0., 1., 2.], 2)
++    x = torch.arange(15, dtype=torch.float32).reshape(3, 5)
++    source_cov = np.exp(-((y[:, None] - y) / 20.)**2)
++    expected = []
++    for row, offsets in zip(x.numpy(), [[-2., -2., 1., 4., 4.]] * 2 + [[3., 3., -1.5, -6., -6.]]):
++        moved = y + offsets
++        cross_cov = np.exp(-((moved[:, None] - y) / 20.)**2)
++        weights = np.linalg.solve(source_cov + 1e-6 * np.eye(5), cross_cov.T)
++        inside = (moved >= y.min()) & (moved <= y.max())
++        weights[:, inside] /= weights[:, inside].sum(0)
++        expected.append(row @ weights)
++    np.testing.assert_allclose(block(x, 0).numpy(), expected, atol=2e-6)
++    torch.testing.assert_close(block(x[2:], 2), block(x, 0)[2:])
++
++
++def test_single_depth_and_extrapolation_after_last_time_bin():
++    block = MotionCorrection([[0, 0], [0, 20]], [[0.], [10.]], [5.], [0., 1., 2.], 10)
++    ones = torch.ones(2, 2)
++    result = block(ones, 20)
++    torch.testing.assert_close(result[:, 0], ones[:, 0])
++    assert (result[:, 1] < 1).all()
++    assert block(ones[:0], 0).shape == (0, 2)
++
++
++def test_invalid_motion_grid():
++    with pytest.raises(ValueError, match="increasing"):
++        MotionCorrection([[0, 0]], [[1., 2.]], [3., 3.], [0., 1.], 10)
++
++
++def test_outer_edges_shift_evaluation_times_inward():
++    geometry = [[0, 0], [0, 20]]
++    # For the two half-width outer bins SI evaluates at 0.75s and 2.25s.
++    fitted = MotionCorrection(geometry, [[0], [4], [8]], [0], [.5, 1., 2., 2.5], 10,
++                              time_centers_s=[.5, 1.5, 2.5])
++    expected = MotionCorrection(geometry, [[1], [4], [7]], [0], [.5, 1., 2., 2.5], 10)
++    samples = torch.eye(2).repeat(15, 1)
++    torch.testing.assert_close(fitted(samples, 0), expected(samples, 0))
+diff --git a/tests/test_spykingcircus2_preprocessing.py b/tests/test_spykingcircus2_preprocessing.py
+new file mode 100644
+index 0000000..308de9c
+--- /dev/null
++++ b/tests/test_spykingcircus2_preprocessing.py
+@@ -0,0 +1,21 @@
++import numpy as np
++import pytest
++import torch
++from scipy.signal import iirfilter, sosfiltfilt
++
++from torchbci.spykingcircus2 import BandpassCMR
++
++
++@pytest.mark.parametrize("channels", [1, 31, 32, 35, 374])
++@pytest.mark.parametrize("margins", [(0, 0), (120, 31)])
++def test_filter_and_reference(channels, margins):
++    rng = np.random.default_rng(42)
++    raw = rng.integers(-1200, 1200, (1300, channels), dtype=np.int16)
++    coefficients = iirfilter(2, [150, 7000], fs=30000, btype="bandpass", ftype="bessel", output="sos")
++    left, right = margins
++    expected = sosfiltfilt(coefficients, raw, axis=0)[left:len(raw) - right].astype("float32")
++    if channels >= 32:
++        expected -= np.median(expected, axis=1, keepdims=True)
++    block = BandpassCMR()
++    actual = block(torch.from_numpy(raw), left, right)
++    np.testing.assert_allclose(actual.numpy(), expected, rtol=1e-6, atol=1e-4)
+diff --git a/tests/test_spykingcircus2_whitening.py b/tests/test_spykingcircus2_whitening.py
+new file mode 100644
+index 0000000..ae13cda
+--- /dev/null
++++ b/tests/test_spykingcircus2_whitening.py
+@@ -0,0 +1,32 @@
++import numpy as np
++import pytest
++import torch
++
++from torchbci.spykingcircus2 import LocalWhitening
++
++
++@pytest.mark.parametrize("scale", [0.005, 5.0])
++def test_fit_uses_seeded_slices_and_local_uncentered_covariance(scale):
++    signals = np.random.default_rng(14).normal(size=(400, 4)).astype("float32") * scale
++    signals[:, 1] += signals[:, 0] + scale
++    positions = np.array([[0, 0], [0, 100], [0, 101], [0, 250]])
++    observed = []
++
++    def read(start, end):
++        observed.append(start)
++        return torch.from_numpy(signals[start:end])
++
++    block = LocalWhitening.fit(read, 400, 100, positions, seed=10)
++    starts = np.sort(np.random.default_rng(10).integers(0, 351, size=20))
++    np.testing.assert_array_equal(observed, starts)
++    x = np.concatenate([signals[s:s+50] for s in starts])
++    cov = x.T @ x / len(x)
++    median = np.median(x*x)
++    eps = max(1e-16, median*1e-3) if 0 < median < 1 else 1e-16
++    w = np.zeros_like(cov)
++    for channel, point in enumerate(positions):
++        idx = np.flatnonzero(np.linalg.norm(positions-point, axis=1) <= 100)
++        u, s, vh = np.linalg.svd(cov[np.ix_(idx, idx)])
++        w[idx, channel] = ((u / np.sqrt(s+eps)) @ vh)[idx == channel][0]
++    np.testing.assert_allclose(block(torch.from_numpy(signals)).numpy(), signals @ w, atol=2e-5)
++    assert block.weights[0, 2] == 0
+diff --git a/torchbci/spykingcircus2/__init__.py b/torchbci/spykingcircus2/__init__.py
+new file mode 100644
+index 0000000..65ca8db
+--- /dev/null
++++ b/torchbci/spykingcircus2/__init__.py
+@@ -0,0 +1,13 @@
++"""Modular signal conditioning for SpyKING CIRCUS 2."""
++
++from .cleaning import GreedyMerging
++from .clustering import IterativeHDBSCAN
++from .detection import MatchedFilterDetection
++from .matching import OrthogonalMatchingPursuit, matching_templates
++from .motion import MotionCorrection
++from .preprocessing import BandpassCMR
++from .sorter import run_spykingcircus2
++from .whitening import LocalWhitening
++
++__all__ = ["BandpassCMR", "LocalWhitening", "MotionCorrection", "MatchedFilterDetection", "IterativeHDBSCAN",
++           "OrthogonalMatchingPursuit", "matching_templates", "GreedyMerging", "run_spykingcircus2"]
+diff --git a/torchbci/spykingcircus2/cleaning.py b/torchbci/spykingcircus2/cleaning.py
+new file mode 100644
+index 0000000..1607bff
+--- /dev/null
++++ b/torchbci/spykingcircus2/cleaning.py
+@@ -0,0 +1,101 @@
++"""Final SC2 cleaning for a single segment, using the pinned C14 merge criteria."""
++from dataclasses import dataclass
++
++import numpy as np
++import torch
++from scipy.sparse import csr_matrix
++from scipy.sparse.csgraph import connected_components
++
++from ..block.block import Block
++
++
++@dataclass
++class CleaningResult:
++    sorting: object
++    # Each entry records one accepted group before it is assigned a new unit ID.
++    merge_history: list
++
++
++class GreedyMerging(Block):
++    """TorchBCI candidate selection and recursive merging, with SI statistical kernels.
++
++    The inputs are the motion-corrected recording, the OMP template bank in its
++    original unit order, and the uncensored OMP spike vector. The output retains
++    the sorter's unit IDs, including the new IDs assigned to merged units.
++    """
++
++    @staticmethod
++    def candidate_mask(counts, contamination, locations, similarity, distance_um, diff_threshold):
++        counts = torch.as_tensor(counts)
++        contamination = torch.as_tensor(contamination)
++        # The reference excludes values strictly above 0.2. A missing estimate
++        # (NaN) is left for the later cross-contamination significance test.
++        eligible = (counts >= 100) & ~(contamination > .2)
++        positions = torch.as_tensor(locations, dtype=torch.float64)[:, :2]
++        distances = torch.cdist(positions, positions, compute_mode="donot_use_mm_for_euclid_dist")
++        similar = (1 - torch.as_tensor(similarity)) < diff_threshold
++        return torch.triu(eligible[:, None] & eligible[None, :] & (distances <= distance_um) & similar,
++                          diagonal=1).numpy()
++
++    @staticmethod
++    def _groups(analyzer, distance_um, threshold):
++        from spikeinterface.curation.auto_merge import compute_cross_contaminations, check_improve_contaminations_score
++        from spikeinterface.metrics.quality.misc_metrics import compute_refrac_period_violations
++
++        sorting = analyzer.sorting
++        contamination, _ = compute_refrac_period_violations(analyzer, refractory_period_ms=1., censored_period_ms=.3)
++        levels = np.array([contamination[u] for u in sorting.unit_ids])
++        mask = GreedyMerging.candidate_mask(
++            sorting.count_num_spikes_per_unit(outputs="array"), levels,
++            analyzer.get_extension("unit_locations").get_data(), analyzer.get_extension("template_similarity").get_data(),
++            distance_um, threshold)
++        if not mask.any():
++            return []
++        _, p = compute_cross_contaminations(analyzer, mask, .1, (.3, 1.), levels)
++        mask, _ = check_improve_contaminations_score(analyzer, mask & (p > .2), levels, 1.5, 1., .3)
++        count, labels = connected_components(csr_matrix(mask), directed=False)
++        sizes = np.bincount(labels, minlength=count)
++        return [list(sorting.unit_ids[labels == k]) for k in np.flatnonzero(sizes > 1)]
++
++    def forward(self, recording, templates, spikes, *, noise_levels=None, max_motion_um=0., job_kwargs=None):
++        from spikeinterface.core import NumpySorting
++        from spikeinterface.core.base import minimum_spike_dtype
++        from spikeinterface.sortingcomponents.tools import create_sorting_analyzer_with_existing_templates
++
++        if recording.get_num_segments() != 1 or recording.sampling_frequency != templates.sampling_frequency:
++            raise ValueError("Expected one segment with the template sampling frequency")
++        if not np.array_equal(templates.channel_ids, recording.channel_ids):
++            raise ValueError("Template and recording channel orders differ")
++        if not np.isfinite(max_motion_um) or max_motion_um < 0:
++            raise ValueError("Expected a finite, non-negative maximum motion magnitude")
++        frame, unit = spikes["sample_index"], spikes["cluster_index"]
++        if (np.any(spikes["segment_index"] != 0) or np.any(frame < 0) or np.any(frame >= recording.get_num_frames())
++                or np.any(frame[1:] < frame[:-1]) or np.any(unit < 0) or np.any(unit >= len(templates.unit_ids))):
++            raise ValueError("Invalid or unsorted matching events")
++        vector = np.zeros(len(spikes), dtype=minimum_spike_dtype)
++        vector["sample_index"], vector["unit_index"] = frame, unit
++        sorting = NumpySorting(vector, recording.sampling_frequency, templates.unit_ids)
++        history = []
++        if not len(spikes):
++            return CleaningResult(sorting, history)
++        jobs = job_kwargs or {}
++        analyzer = create_sorting_analyzer_with_existing_templates(
++            sorting, recording, templates, amplitude_scalings=spikes["amplitude"], noise_levels=noise_levels)
++        analyzer.compute("unit_locations", method="center_of_mass", **jobs)
++        analyzer.compute("template_similarity", method="l1", support="union", max_lag_ms=.1)
++        distance = max(50., 2 * max_motion_um)
++        for threshold in np.arange(.05, .5, .05):
++            while True:
++                groups = self._groups(analyzer, distance, threshold)
++                if not groups:
++                    break
++                supported = analyzer.are_units_mergeable(groups, merging_mode="soft", sparsity_overlap=.5)
++                groups = [group for group in groups if supported[tuple(group)]]
++                if not groups:
++                    break
++                analyzer, new_ids = analyzer.merge_units(
++                    groups, merging_mode="soft", sparsity_overlap=.5, censor_ms=3.,
++                    new_id_strategy="append", return_new_unit_ids=True, **jobs)
++                for group, new_id in zip(groups, new_ids):
++                    history.append((float(threshold), list(group), new_id))
++        return CleaningResult(analyzer.sorting, history)
+diff --git a/torchbci/spykingcircus2/clustering.py b/torchbci/spykingcircus2/clustering.py
+new file mode 100644
+index 0000000..7d1eb19
+--- /dev/null
++++ b/torchbci/spykingcircus2/clustering.py
+@@ -0,0 +1,116 @@
++"""Single-segment SC2 peak selection and iterative HDBSCAN clustering."""
++from collections import deque
++from dataclasses import dataclass
++
++import numpy as np
++import torch
++
++from ..block.block import Block
++
++
++@dataclass
++class ClusterResult:
++    selected_indices: np.ndarray  # indices into the incoming detector vector
++    unit_ids: np.ndarray
++    peak_labels: np.ndarray       # aligned with selected_indices; -1 means unassigned
++    time_shifts: np.ndarray
++    svd_model: object
++    peaks_svd: np.ndarray
++    sparse_mask: np.ndarray
++
++
++class IterativeHDBSCAN(Block):
++    """CPU clustering block for the SC2 reference settings on C14.
++
++    The block owns peak selection, local feature alignment, recursive subdivision
++    and label bookkeeping. SpikeInterface supplies waveform features, template
++    reconstruction, cleanup and merge primitives. sklearn and hdbscan supply the
++    numerical solvers.
++    """
++
++    def __init__(self, seed=42):
++        super().__init__()
++        self.seed = seed
++
++    def select_indices(self, peaks, num_channels):
++        # SI permutes even when every peak is selected. Its stable time sort
++        # retains the resulting order between peaks at exactly the same frame.
++        count = min(len(peaks), max(100000, 5000 * num_channels))
++        draw = np.random.default_rng(self.seed).choice(len(peaks), count, replace=False)
++        return draw[np.lexsort((peaks["sample_index"][draw], peaks["segment_index"][draw]))]
++
++    def _split(self, channels, features, sparse_mask, positions):
++        from hdbscan import HDBSCAN
++        from sklearn.decomposition import TruncatedSVD
++        from threadpoolctl import threadpool_limits
++
++        labels = np.asarray(channels, dtype=np.int64).copy()
++        if not labels.size:
++            return labels
++        positions = torch.as_tensor(positions, dtype=torch.float64)
++        neighbours = torch.cdist(positions, positions) <= 75.
++        sparse = torch.as_tensor(sparse_mask)
++        # Every descendant of a channel starts with the same sparse layout.
++        # Align the 100-um waveform support to the 75-um splitting neighbourhood.
++        slots = [torch.where(neighbours[c, sparse[c]])[0] for c in range(len(positions))]
++        values = torch.as_tensor(features)
++        pending = deque((np.flatnonzero(labels == c), int(c), 1) for c in np.unique(labels))
++        next_label = int(labels.max()) + 1
++        with threadpool_limits(limits=1):
++            while pending:
++                rows, channel, depth = pending.popleft()
++                if len(rows) < 40:
++                    continue
++                aligned = values[rows].index_select(2, slots[channel]).reshape(len(rows), -1).numpy()
++                if aligned.shape[1] > 3:
++                    aligned = TruncatedSVD(n_components=3, random_state=self.seed).fit_transform(aligned)
++                local = HDBSCAN(min_cluster_size=20, allow_single_cluster=True,
++                                core_dist_n_jobs=1).fit_predict(aligned)
++                children = np.unique(local[local >= 0])
++                if len(children) < 2:
++                    continue
++                labels[rows] = np.where(local < 0, -1, local + next_label)
++                next_label += int(children[-1]) + 1
++                if depth < 3:
++                    pending.extend((rows[local == child], channel, depth + 1) for child in children)
++        return labels
++
++    def forward(self, recording, peaks, noise_levels=None, job_kwargs=None):
++        from spikeinterface.core import get_noise_levels
++        from spikeinterface.sortingcomponents.waveforms.peak_svd import extract_peaks_svd
++        from spikeinterface.sortingcomponents.clustering.tools import get_templates_from_peaks_and_svd
++        from spikeinterface.sortingcomponents.clustering.merging_tools import merge_peak_labels_from_templates
++        from spikeinterface.sortingcomponents.tools import clean_templates
++
++        channels = recording.get_num_channels()
++        if recording.get_num_segments() != 1 or np.any(peaks["segment_index"] != 0):
++            raise ValueError("Expected a single recording segment")
++        if (np.any(peaks["channel_index"] < 0) or np.any(peaks["channel_index"] >= channels)
++                or np.any(peaks["sample_index"] < 0) or np.any(peaks["sample_index"] >= recording.get_num_frames())):
++            raise ValueError("Peak frame or channel lies outside the recording")
++        selected = self.select_indices(peaks, channels)
++        events = peaks[selected]
++        if not len(events):
++            return ClusterResult(selected, np.empty(0, dtype=int), np.empty(0, dtype=int),
++                                 np.empty(0, dtype=np.int32), None, np.empty((0, 5, 0), dtype=np.float32),
++                                 np.zeros((channels, channels), dtype=bool))
++        if noise_levels is None:
++            noise_levels = get_noise_levels(recording, return_in_uV=False, random_slices_kwargs={"seed": self.seed},
++                                            **(job_kwargs or {}))
++        features, mask, model = extract_peaks_svd(recording, events, ms_before=.5, ms_after=1.5,
++                                                  radius_um=100., seed=self.seed, job_kwargs=job_kwargs)
++        labels = self._split(events["channel_index"], features, mask, recording.get_channel_locations())
++        templates, support, spread = get_templates_from_peaks_and_svd(
++            recording, events, labels, .5, 1.5, model, features, mask, operator="median",
++            return_max_std_per_channel=True)
++        clean = clean_templates(templates.to_sparse(support), noise_levels=noise_levels,
++                                max_std_per_channel=spread, sparsify_threshold=1., min_snr=5.,
++                                max_jitter_ms=.2, mean_sd_ratio_threshold=3, remove_empty=True, verbose=False)
++        labels[~np.isin(labels, clean.unit_ids)] = -1
++        ids = clean.unit_ids
++        shifts = np.zeros(len(events), dtype=np.int32)
++        if len(ids):
++            labels, _, _, ids, shifts = merge_peak_labels_from_templates(
++                events, labels, ids, clean.to_dense().templates_array, clean.sparsity.mask,
++                similarity_thresh=.8, num_shifts=3, use_lags=True)
++        return ClusterResult(selected, ids, labels, shifts, model, features, mask)
+diff --git a/torchbci/spykingcircus2/detection.py b/torchbci/spykingcircus2/detection.py
+new file mode 100644
+index 0000000..343f8d5
+--- /dev/null
++++ b/torchbci/spykingcircus2/detection.py
+@@ -0,0 +1,182 @@
++"""Matched-filter peak detection for the negative-spike, single-segment SC2 pipeline."""
++from functools import lru_cache
++
++import numpy as np
++import torch
++
++from ..block.block import Block
++
++
++@lru_cache(maxsize=1)
++def _reference_frame_sort():
++    # Numba's quicksort has a specific equal-key order. The upstream peak
++    # sampler subsequently draws rows by index, making that order observable.
++    from numba import njit
++
++    @njit
++    def argsort(frames):
++        return np.argsort(frames)
++
++    return argsort
++
++
++class MatchedFilterDetection(Block):
++    """Use a calibrated prototype to find local maxima that win against nearby channels."""
++
++    def __init__(self, prototype, positions_um, sampling_frequency, ms_before=0.5,
++                 exclude_sweep_ms=1.5, radius_um=50., reference_tie_order=False):
++        super().__init__()
++        prototype = torch.as_tensor(prototype, dtype=torch.float32)
++        positions = torch.as_tensor(positions_um, dtype=torch.float64, device=prototype.device)
++        if positions.ndim != 2 or not len(positions) or not positions.isfinite().all():
++            raise ValueError("Expected finite probe coordinates in channel order")
++        if sampling_frequency <= 0 or exclude_sweep_ms <= 0 or radius_um < 0:
++            raise ValueError("Invalid sampling frequency, exclusion interval or probe radius")
++        self.reference_tie_order = reference_tie_order
++        self.nbefore = int(round(ms_before * sampling_frequency / 1000))
++        self.sweep = int(exclude_sweep_ms * sampling_frequency / 1000)
++        if (prototype.ndim != 1 or not 0 <= self.nbefore < len(prototype) or
++                not prototype.isfinite().all() or prototype[self.nbefore] >= 0):
++            raise ValueError("Expected a finite waveform with a negative spike at ms_before")
++        self.register_buffer("prototype", prototype / torch.linalg.vector_norm(prototype))
++        self.sampling_frequency = float(sampling_frequency)
++        distances = torch.cdist(positions, positions)
++        self.register_buffer("neighbours", distances <= radius_um)
++        depths = torch.linspace(0, 120, 5, dtype=positions.dtype, device=positions.device)
++        distance3d = (distances.square() + depths[:, None, None].square()).sqrt()
++        weights = (-distance3d / 2.5).exp().float()
++        # Each hypothetical source is first normalized over observed channels.
++        # The float32 operations (including very small weights) follow the reference.
++        def normalize(w):
++            return torch.nan_to_num(w / w.square().sum(1, keepdim=True).sqrt(), posinf=0.)
++        weights = normalize(weights)
++        weights[weights < 0.5 / len(positions)**0.5] = 0
++        weights = normalize(weights)
++        self.register_buffer("weights", weights.flatten(0, 1).to_sparse_csr())
++        self.register_buffer("thresholds", torch.zeros((len(depths), len(positions)), device=positions.device))
++        self.margin = self.sweep + len(prototype) + 1
++
++    @classmethod
++    def fit(cls, recording, noise_levels=None, seed=42, deterministic_prototype=True,
++            calibration_seed=42, job_kwargs=None, reference_tie_order=False):
++        """Fit on a corrected SI recording, reusing its SC2 prototype-training routines.
++
++        Pass pre-cache corrected-signal noise levels if available. Otherwise
++        estimate them from the supplied motion-corrected recording. The
++        default reproduces the controlled benchmark. For upstream sampling use
++        deterministic_prototype=False and calibration_seed=None.
++        """
++        from spikeinterface.core import get_noise_levels
++        from spikeinterface.sortingcomponents.peak_detection import detect_peaks
++        from spikeinterface.sortingcomponents.tools import (
++            get_prototype_and_waveforms_from_peaks, get_prototype_and_waveforms_from_recording,
++        )
++
++        if recording.get_num_segments() != 1:
++            raise ValueError("Expected one corrected recording segment")
++        if noise_levels is None:
++            noise_levels = get_noise_levels(recording, return_in_uV=False, force_recompute=True,
++                                           random_slices_kwargs={"seed": seed}, **(job_kwargs or {}))
++        detection = dict(noise_levels=noise_levels, detect_threshold=5, radius_um=50.,
++                         exclude_sweep_ms=1.5, peak_sign="neg")
++        training = dict(n_peaks=10000, ms_before=0.5, ms_after=1.5, seed=seed, job_kwargs=job_kwargs)
++        if deterministic_prototype:
++            coarse = detect_peaks(recording, method="locally_exclusive", method_kwargs=detection,
++                                 job_kwargs=job_kwargs)
++            prototype, _, _ = get_prototype_and_waveforms_from_peaks(recording, coarse, **training)
++        else:
++            prototype, _, _ = get_prototype_and_waveforms_from_recording(recording, **training, **detection)
++        block = cls(prototype, recording.get_channel_locations(), recording.sampling_frequency,
++                    reference_tie_order=reference_tie_order)
++        def read(start, end):
++            return recording.get_traces(start_frame=start, end_frame=end)
++        return block.calibrate(read, recording.get_num_frames(), seed=calibration_seed)
++
++    def _scores(self, traces):
++        # Valid cross-correlation at the start frame of each template.
++        width = len(self.prototype)
++        if traces.ndim != 2 or traces.shape[1] != self.neighbours.shape[0] or len(traces) < width:
++            raise ValueError("Expected a trace chunk at least as long as the prototype, in fitted channel order")
++        size = 1 << (len(traces) + width - 2).bit_length()
++        template_fft = torch.fft.rfft(self.prototype.flip((0,)), n=size)
++        spectrum = torch.fft.rfft(traces.to(self.prototype).T.contiguous(), n=size)
++        temporal = torch.fft.irfft(spectrum * template_fft, n=size)[:, width - 1:len(traces)].contiguous()
++        return torch.sparse.mm(self.weights, temporal)
++
++    def calibrate(self, read, num_frames, seed=42, detect_threshold=5.):
++        """Fit thresholds on five half-second slices of the corrected recording.
++
++        read(start, end) returns samples by channels. A fixed seed reproduces the
++        controlled SC2 baseline; seed=None retains independent random sampling.
++        """
++        if num_frames < 2 or detect_threshold <= 0:
++            raise ValueError("Expected positive calibration duration and threshold")
++        length = int(0.5 * self.sampling_frequency)
++        if length > num_frames:
++            length = num_frames - 1
++        starts = np.sort(np.random.default_rng(seed).integers(0, num_frames - length + 1, size=5))
++        data = torch.cat([torch.as_tensor(read(int(s), int(s) + length)) for s in starts])
++        scores = self._scores(data)
++        # Bound sorting scratch space while retaining the exact even-sample median.
++        fitted = []
++        for group in scores.split(16):
++            med = torch.quantile(group, 0.5, dim=1, keepdim=True)
++            mad = torch.quantile((group - med).abs(), 0.5, dim=1)
++            fitted.append(mad / 0.6744897501960817 * detect_threshold)
++        thresholds = torch.cat(fitted).reshape_as(self.thresholds)
++        if not thresholds.isfinite().all() or (thresholds <= 0).any():
++            raise ValueError("Matched-filter calibration requires nonzero noise on each template")
++        self.thresholds.copy_(thresholds)
++        return self
++
++    def _winners(self, scores):
++        """Return depth, channel and time indices. Every candidate can suppress its neighbours."""
++        mid = scores[..., 1:-1]
++        depth, channel, frame = torch.where((mid >= self.thresholds[..., None]) &
++                                             (mid > scores[..., :-2]) & (mid >= scores[..., 2:]))
++        frame = frame + 1
++        if self.reference_tie_order:
++            order = torch.as_tensor(_reference_frame_sort()(frame.cpu().numpy()), device=frame.device)
++        else:
++            order = torch.argsort(frame, stable=True)
++        depth, channel, frame = depth[order], channel[order], frame[order]
++        strength = scores[depth, channel, frame] / self.thresholds[depth, channel]
++        lo = torch.searchsorted(frame, frame - self.sweep)
++        hi = torch.searchsorted(frame, frame + self.sweep, right=True)
++        winner = (frame > self.sweep) & (frame < scores.shape[-1] - self.sweep - 1)
++        # Compare all candidate pairs within the short temporal window in bounded batches.
++        for start in range(0, len(frame), 512):
++            end = min(start + 512, len(frame))
++            lengths = hi[start:end] - lo[start:end]
++            ids = torch.arange(start, end, device=frame.device)
++            left = torch.repeat_interleave(ids, lengths)
++            offsets = lo[start:end] - (lengths.cumsum(0) - lengths)
++            right = torch.arange(len(left), device=frame.device) + offsets[left-start]
++            higher = strength[right] > strength[left]
++            tied = strength[right] == strength[left]
++            earlier = (frame[right] < frame[left]) | ((frame[right] == frame[left]) & (depth[right] < depth[left]))
++            loses = self.neighbours[channel[left], channel[right]] & (higher | (tied & earlier))
++            winner[left[loses]] = False
++        return depth[winner], channel[winner], frame[winner]
++
++    def forward(self, padded_traces, first_frame):
++        """Detect in one margin-extended chunk. first_frame is the absolute frame of its first row."""
++        if not (self.thresholds > 0).all():
++            raise ValueError("Calibrate the matched filter before detection")
++        width = len(self.prototype)
++        scores = self._scores(padded_traces)[:, width:-width]
++        depth, channel, index = self._winners(scores.reshape(*self.thresholds.shape, scores.shape[-1]))
++        index = index + width + self.nbefore
++        amplitudes = padded_traces[index, channel]
++        return index + first_frame, channel, depth, amplitudes
++
++    def detect_chunks(self, read, num_frames, chunk_frames):
++        """Yield (frame, channel, depth index, amplitude) tensor vectors in recording coordinates."""
++        if chunk_frames <= 0 or num_frames < 0:
++            raise ValueError("Expected a positive chunk size and nonnegative recording length")
++        for start in range(0, num_frames, chunk_frames):
++            end = min(num_frames, start + chunk_frames)
++            lo, hi = max(0, start-self.margin), min(num_frames, end+self.margin)
++            traces = torch.as_tensor(read(lo, hi), device=self.prototype.device, dtype=self.prototype.dtype)
++            padded = torch.nn.functional.pad(traces, (0, 0, self.margin-start+lo, end+self.margin-hi))
++            yield self(padded, start-self.margin)
+diff --git a/torchbci/spykingcircus2/matching.py b/torchbci/spykingcircus2/matching.py
+new file mode 100644
+index 0000000..1151752
+--- /dev/null
++++ b/torchbci/spykingcircus2/matching.py
+@@ -0,0 +1,154 @@
++"""CPU orthogonal template matching for the pinned SC2 configuration."""
++import numpy as np
++import torch
++from scipy.linalg import get_blas_funcs, get_lapack_funcs, solve_triangular
++from scipy.ndimage import maximum_filter1d
++from scipy.signal import oaconvolve
++
++from ..block.block import Block
++
++
++SPIKE_DTYPE = np.dtype([(k, "f8" if k == "amplitude" else "i8") for k in
++                        ("sample_index", "channel_index", "cluster_index", "amplitude", "segment_index")])
++
++
++def matching_templates(recording, detector_peaks, clusters, noise_levels):
++    """Make the sparse median-waveform bank using the SI 0.105.4 calibration kernels."""
++    from spikeinterface.sortingcomponents.clustering.tools import get_templates_from_peaks_and_svd, remove_small_cluster
++    from spikeinterface.sortingcomponents.tools import clean_templates
++
++    peaks = detector_peaks[clusters.selected_indices]
++    labels = clusters.peak_labels.copy()
++    if not np.any(labels >= 0):
++        raise ValueError("Template matching needs at least one assigned cluster")
++    dense, mask, spread = get_templates_from_peaks_and_svd(
++        recording, peaks, labels, .5, 1.5, clusters.svd_model, clusters.peaks_svd, clusters.sparse_mask,
++        operator="median", return_max_std_per_channel=True)
++    bank = clean_templates(dense.to_sparse(mask), noise_levels=noise_levels, max_std_per_channel=spread,
++                           min_snr=5, max_jitter_ms=.2, sparsify_threshold=1, mean_sd_ratio_threshold=3,
++                           remove_empty=True, verbose=False)
++    labels[~np.isin(labels, bank.unit_ids)] = -1
++    _, keep = remove_small_cluster(recording, peaks, labels, min_firing_rate=.1,
++                                   subsampling_factor=len(detector_peaks) / len(peaks))
++    return bank.select_units(keep)
++
++
++class OrthogonalMatchingPursuit(Block):
++    """CPU SC2 pursuit. Output cluster indices refer to positions in unit_ids.
++
++    SI supplies rank-five template compression and the shifted template overlaps.
++    The block scores and selects events, jointly refits nearby amplitudes, and
++    stitches the cropped results from successive recording chunks.
++    """
++    def __init__(self, recording, templates):
++        from spikeinterface.sortingcomponents.matching.circus import CircusOMPPeeler
++
++        super().__init__()
++        if recording.get_num_segments() != 1 or not np.array_equal(templates.channel_ids, recording.channel_ids):
++            raise ValueError("Expected one segment with the template bank's channel order")
++        self.unit_ids = np.asarray(templates.unit_ids).copy()
++        self.width = templates.num_samples
++        self.before = templates.nbefore
++        self.channels = recording.get_num_channels()
++        if len(self.unit_ids):
++            calibration = CircusOMPPeeler(recording, templates, engine="numpy", shared_memory=False)
++            self.spatial = calibration.spatial
++            self.temporal = calibration.temporal
++            self.singular = calibration.singular
++            self.norms = calibration.norms
++            self.overlaps = calibration.overlaps
++            self.neighbours = calibration.unit_overlaps_indices
++            self.lookup = calibration.unit_overlaps_tables
++
++    def _pursue(self, scores):
++        residual = scores.copy()
++        amplitudes = np.zeros_like(scores)
++        units, frames = [], []
++        factor = np.zeros((len(scores), len(scores)), dtype=np.float32)
++        potrs = get_lapack_funcs("potrs", dtype=np.float32)
++        nrm2 = get_blas_funcs("nrm2", dtype=np.float32)
++        epsilon = np.finfo(np.float32).eps
++        width = self.width
++        previous, remaining = 0, 5
++        while remaining:
++            products, indices = torch.from_numpy(residual).max(dim=0)
++            values, best = products.numpy(), indices.numpy()
++            maxima = maximum_filter1d(values, size=2 * width, mode="constant", cval=0)
++            candidates = np.flatnonzero((values / self.norms[best] > .25) & (np.abs(values - maxima) < 1e-9))
++            if not len(candidates):
++                break
++            for frame in candidates:
++                unit = best[frame]
++                n = len(frames)
++                if n == len(factor):
++                    factor = np.pad(factor, ((0, n), (0, n)))
++                delta = np.asarray(frames, dtype=int) - frame
++                near = np.flatnonzero(np.abs(delta) < 2 * width)
++                if near.size:
++                    prior_units = np.asarray(units)
++                    shared = near[(np.abs(delta[near]) < width) & np.isin(prior_units[near], self.neighbours[unit])]
++                    factor[n, shared] = self.overlaps[unit][self.lookup[unit][prior_units[shared]], width - 1 + delta[shared]]
++                    # A column-major factor selects the same triangular BLAS operation as
++                    # the reference. Tiny changes here can alter later pursuit decisions.
++                    local_factor = np.asfortranarray(factor[np.ix_(near, near)])
++                    row = solve_triangular(local_factor, factor[n, near], lower=True, check_finite=False)
++                    factor[n, near] = row
++                    diagonal = 1 - nrm2(row) ** 2
++                    if diagonal <= epsilon:
++                        break
++                    factor[n, n] = np.sqrt(diagonal)
++                else:
++                    factor[n, n] = 1
++                units.append(unit)
++                frames.append(frame)
++                near = np.append(near, n)
++                us, ts = np.asarray(units)[near], np.asarray(frames)[near]
++                fitted, info = potrs(factor[np.ix_(near, near)], scores[us, ts], lower=True)
++                if info:
++                    raise RuntimeError(f"OMP amplitude solve failed with LAPACK code {info}")
++                fitted /= self.norms[us]
++                changes = fitted - amplitudes[us, ts]
++                amplitudes[us, ts] = fitted
++                for index in np.flatnonzero(np.abs(changes) > epsilon):
++                    u, t = us[index], ts[index]
++                    origin = t - width + 1
++                    lo, hi = max(0, origin), min(scores.shape[1], t + width)
++                    update = (changes[index] * self.norms[u]) * self.overlaps[u][:, lo-origin:hi-origin]
++                    residual[self.neighbours[u], lo:hi] -= update
++            valid = (amplitudes > .6) & (amplitudes < np.inf)
++            count = np.count_nonzero(valid)
++            remaining = 5 if count > previous else remaining - 1
++            previous = count
++        us, ts = np.where((amplitudes > .6) & (amplitudes < np.inf))
++        events = np.zeros(len(us), dtype=SPIKE_DTYPE)
++        events["sample_index"], events["cluster_index"], events["amplitude"] = ts + self.before, us, amplitudes[us, ts]
++        return events[np.argsort(events["sample_index"])]
++
++    def forward(self, traces):
++        """Match one float32 chunk including its left and right context."""
++        traces = np.asarray(traces, dtype=np.float32)
++        if traces.ndim != 2 or traces.shape[1] != self.channels:
++            raise ValueError("Expected samples by recording channels")
++        if not len(self.unit_ids) or len(traces) < self.width:
++            return np.empty(0, dtype=SPIKE_DTYPE)
++        projection = (self.spatial @ traces.T[None]) * self.singular
++        scores = oaconvolve(projection, self.temporal, axes=2, mode="valid").sum(axis=0)
++        return self._pursue(scores)
++
++    def match_recording(self, recording, chunk_frames):
++        if chunk_frames < 1 or recording.get_num_segments() != 1:
++            raise ValueError("Expected a positive chunk size and one segment")
++        total = recording.get_num_frames()
++        margin = 2 * self.width
++        chunks = []
++        for start in range(0, total, chunk_frames):
++            end = min(total, start + chunk_frames)
++            left, right = max(0, start - margin), min(total, end + margin)
++            traces = recording.get_traces(start_frame=left, end_frame=right)
++            traces = np.pad(traces, ((left-start+margin, end+margin-right), (0, 0)))
++            events = self.forward(traces)
++            time = events["sample_index"]
++            keep = events[(time >= margin) & (time < margin + end - start)]
++            keep["sample_index"] += start - margin
++            chunks.append(keep)
++        return np.concatenate(chunks) if chunks else np.empty(0, dtype=SPIKE_DTYPE)
+diff --git a/torchbci/spykingcircus2/motion.py b/torchbci/spykingcircus2/motion.py
+new file mode 100644
+index 0000000..cb34f5e
+--- /dev/null
++++ b/torchbci/spykingcircus2/motion.py
+@@ -0,0 +1,128 @@
++"""Single-segment y-drift correction for the SC2 dredge_fast configuration."""
++import math
++
++import torch
++
++from ..block.block import Block
++
++
++class MotionCorrection(Block):
++    """Apply a fitted displacement field to whitened chunks in recording coordinates.
++
++    The DREDGE fit uses optional SpikeInterface components. Kernel construction,
++    depth interpolation, time-bin selection and signal resampling use PyTorch.
++    Frame zero denotes time zero, as on C14.
++    """
++
++    def __init__(self, positions_um, displacement_um, depths_um, time_edges_s, sampling_frequency,
++                 time_centers_s=None):
++        super().__init__()
++        positions, shifts, depths, edges = [
++            torch.as_tensor(x, dtype=torch.float64)
++            for x in (positions_um, displacement_um, depths_um, time_edges_s)
++        ]
++        if positions.ndim != 2 or positions.shape[1] != 2 or not len(positions):
++            raise ValueError("Expected channel positions in x, y order")
++        if depths.ndim != 1 or not len(depths) or edges.ndim != 1 or len(edges) < 2:
++            raise ValueError("Expected nonempty time and depth grids")
++        if shifts.shape != (len(edges) - 1, len(depths)):
++            raise ValueError("Displacement must have one row per time bin and one column per depth")
++        if any(not torch.isfinite(x).all() for x in (positions, shifts, depths, edges)):
++            raise ValueError("Motion grids and coordinates must be finite")
++        if (depths.diff() <= 0).any() or (edges.diff() <= 0).any():
++            raise ValueError("Time and depth grids must be strictly increasing")
++        if not math.isfinite(sampling_frequency) or sampling_frequency <= 0:
++            raise ValueError("Expected a positive sampling frequency")
++        # SI 0.105.4 passes the bin *edges* to trace interpolation. Its
++        # outer edges equal the first and last fitted centers, so even for
++        # uniform DREDGE bins the two outer evaluation times shift inward.
++        query = (edges[1:] + edges[:-1]) / 2
++        centers = query if time_centers_s is None else torch.as_tensor(time_centers_s, dtype=edges.dtype,
++                                                                        device=edges.device)
++        if centers.shape != query.shape or not centers.isfinite().all() or (centers.diff() <= 0).any():
++            raise ValueError("Expected one increasing motion sample time per bin")
++        self.register_buffer("time_centers_s", centers)
++        self.sampling_frequency = float(sampling_frequency)
++        self.register_buffer("positions", positions)
++        self.register_buffer("time_edges_s", edges)
++        self.register_buffer("depths_um", depths)
++        self.register_buffer("displacement_um", shifts)
++        covariance = self._covariance(positions, positions)
++        covariance.diagonal().add_(1e-6)
++        self.register_buffer("precision", torch.linalg.inv(covariance))
++
++    @staticmethod
++    def _covariance(a, b):
++        return torch.exp(-(torch.cdist(a, b) / 20.0).square())
++
++    @classmethod
++    def fit(cls, whitened_recording, seed=42, motion_folder=None, **job_kwargs):
++        """Fit the reference DREDGE estimator on a whitened SI BaseRecording."""
++        from spikeinterface.core import get_noise_levels
++        from spikeinterface.preprocessing.motion import compute_motion
++
++        if whitened_recording.get_num_segments() != 1 or whitened_recording.sample_index_to_time(0) != 0:
++            raise ValueError("Expected one recording segment starting at time zero")
++        get_noise_levels(whitened_recording, return_in_uV=False, force_recompute=True,
++                         random_slices_kwargs={"seed": seed}, **job_kwargs)
++        field = compute_motion(whitened_recording, preset="dredge_fast", folder=motion_folder, raise_error=True, **job_kwargs)
++        return cls(whitened_recording.get_channel_locations(), field.displacement[0],
++                   field.spatial_bins_um, field.temporal_bin_edges_s[0], whitened_recording.sampling_frequency,
++                   time_centers_s=field.temporal_bins_s[0])
++
++    @classmethod
++    def fit_from_raw(cls, recording, seed=42, motion_folder=None, **job_kwargs):
++        """Calibrate DREDGE with reference CPU whitening after TorchBCI filter/CMR.
++
++        The resulting block operates on ordinary TorchBCI-whitened chunks.
++        Reproducing the calibration arithmetic matters near DREDGE depth-bin edges.
++        """
++        from spikeinterface.preprocessing import whiten
++        from .recording import BandpassRecording
++
++        calibration = whiten(BandpassRecording(recording), mode="local", regularize=False,
++                             dtype="float32", seed=seed)
++        return cls.fit(calibration, seed=seed, motion_folder=motion_folder, **job_kwargs)
++
++    def _kernel(self, bin_index):
++        if len(self.time_centers_s) == 1:
++            shifts = self.displacement_um[0]
++        else:
++            time = self.time_edges_s[bin_index:bin_index + 2].mean()
++            time = time.clamp(self.time_centers_s[0], self.time_centers_s[-1])
++            hi = torch.searchsorted(self.time_centers_s, time).clamp(1, len(self.time_centers_s) - 1)
++            lo = hi - 1
++            fraction = (time - self.time_centers_s[lo]) / (self.time_centers_s[hi] - self.time_centers_s[lo])
++            shifts = torch.lerp(self.displacement_um[lo], self.displacement_um[hi], fraction)
++        targets = self.positions.clone()
++        if len(self.depths_um) == 1:
++            targets[:, 1] += shifts[0]
++        else:
++            depths = targets[:, 1].clamp(self.depths_um[0], self.depths_um[-1])
++            hi = torch.searchsorted(self.depths_um, depths.contiguous()).clamp(1, len(shifts) - 1)
++            lo = hi - 1
++            fraction = (depths - self.depths_um[lo]) / (self.depths_um[hi] - self.depths_um[lo])
++            targets[:, 1] += torch.lerp(shifts[lo], shifts[hi], fraction)
++        weights = self._covariance(targets, self.positions) @ self.precision
++        # Only targets inside the probe bounds have unit-sum weights.
++        inside = ((targets >= self.positions.amin(0)) & (targets <= self.positions.amax(0))).all(1)
++        weights[inside] /= weights[inside].sum(1, keepdim=True)
++        return weights.T.contiguous()
++
++    def forward(self, traces, start_frame):
++        """Correct a float32 samples-by-channels chunk starting at an absolute frame."""
++        if traces.ndim != 2 or traces.shape[1] != len(self.positions) or traces.dtype != torch.float32:
++            raise ValueError("Expected float32 traces in fitted channel order")
++        if start_frame < 0 or not isinstance(start_frame, int):
++            raise ValueError("Expected a nonnegative integer start_frame")
++        times = torch.arange(start_frame, start_frame + len(traces), device=self.positions.device,
++                             dtype=torch.float64) / self.sampling_frequency
++        bins = torch.bucketize(times, self.time_edges_s[1:-1], right=True)
++        indices, lengths = torch.unique_consecutive(bins, return_counts=True)
++        corrected = torch.empty_like(traces)
++        start = 0
++        for index, length in zip(indices.tolist(), lengths.tolist()):
++            end = start + length
++            corrected[start:end] = traces[start:end] @ self._kernel(index).to(traces)
++            start = end
++        return corrected
+diff --git a/torchbci/spykingcircus2/preprocessing.py b/torchbci/spykingcircus2/preprocessing.py
+new file mode 100644
+index 0000000..184e5ad
+--- /dev/null
++++ b/torchbci/spykingcircus2/preprocessing.py
+@@ -0,0 +1,67 @@
++"""SpyKING CIRCUS 2 bandpass filtering and global common-median reference."""
++from functools import lru_cache
++
++import numpy as np
++import torch
++from scipy.fft import next_fast_len
++from scipy.signal import iirfilter, sosfilt
++
++from ..block.block import Block
++
++
++class BandpassCMR(Block):
++    """Filter a samples-by-connected-channels block, including its real margins.
++
++    Supply up to margin_samples on both sides, clipped at recording boundaries.
++    The returned float32 tensor includes only the requested samples. SciPy
++    designs the Bessel response; the forward and reverse signal passes use torch.
++    """
++
++    def __init__(self, sampling_frequency=30000.0, freq_min=150.0, freq_max=7000.0):
++        super().__init__()
++        self._sos = iirfilter(2, [freq_min, freq_max], fs=sampling_frequency,
++                              btype="bandpass", ftype="bessel", output="sos")
++        self.margin_samples = int((5 * (1000.0 / freq_min)) * sampling_frequency / 1000.0)
++        self._pad = 3 * (2 * len(self._sos) + 1)
++
++    @lru_cache(maxsize=4)
++    def _response(self, length, device):
++        # A causal convolution needs only the first 'length' impulse samples.
++        impulse = np.zeros(length)
++        impulse[0] = 1.0
++        response = torch.as_tensor(sosfilt(self._sos, impulse), device=device)
++        fft_size = next_fast_len(2 * length - 1)
++        return torch.fft.rfft(response, n=fft_size), fft_size
++
++    def forward(self, traces, left_margin=0, right_margin=0):
++        if traces.ndim != 2 or traces.shape[1] == 0 or traces.shape[0] <= self._pad:
++            raise ValueError("Expected samples by channels with enough samples for filter padding")
++        if min(left_margin, right_margin) < 0 or left_margin + right_margin >= len(traces):
++            raise ValueError("Invalid margins for this chunk")
++        pad = self._pad
++        # Odd reflection matches the reference filter's boundary treatment.
++        left = 2 * traces[:1] - traces[1:pad + 1].flip((0,))
++        right = 2 * traces[-1:] - traces[-pad - 1:-1].flip((0,))
++        padded = torch.cat((left, traces, right), dim=0)
++        length = len(padded)
++        spectrum, fft_size = self._response(length, traces.device)
++        pieces = []
++        for columns in padded.split(32, dim=1):
++            signal = columns.T.to(torch.float64).contiguous()
++            for _ in range(2):
++                # Subtract the initial constant to initialize at steady state.
++                # A bandpass has zero DC gain, so no constant is added back.
++                bins = torch.fft.rfft(signal - signal[:, :1], n=fft_size)
++                signal = torch.fft.irfft(bins * spectrum, n=fft_size)[:, :length].flip((1,))
++            pieces.append(signal[:, pad + left_margin:length - pad - right_margin].T.float())
++        filtered = torch.cat(pieces, dim=1)
++        if filtered.shape[1] >= 32:
++            # NumPy median averages the middle pair for an even channel count.
++            middle = filtered.shape[1] // 2
++            lower = filtered.kthvalue((filtered.shape[1] + 1) // 2, dim=1, keepdim=True).values
++            median = lower
++            if filtered.shape[1] % 2 == 0:
++                upper = filtered.kthvalue(middle + 1, dim=1, keepdim=True).values
++                median = (lower + upper) * 0.5
++            filtered = filtered - median
++        return filtered
+diff --git a/torchbci/spykingcircus2/recording.py b/torchbci/spykingcircus2/recording.py
+new file mode 100644
+index 0000000..fed5321
+--- /dev/null
++++ b/torchbci/spykingcircus2/recording.py
+@@ -0,0 +1,76 @@
++"""Lazy adapter for passing TorchBCI whitening output to the DREDGE estimator."""
++import numpy as np
++import torch
++from spikeinterface.preprocessing.basepreprocessor import BasePreprocessor, BasePreprocessorSegment
++
++from .preprocessing import BandpassCMR
++from .whitening import LocalWhitening
++
++
++class WhitenedRecording(BasePreprocessor):
++    """Single-segment CPU input with original frame numbering and probe geometry."""
++
++    # Forking an initialized PyTorch CPU thread pool can deadlock workers.
++    def get_preferred_mp_context(self):
++        return "spawn" if torch.get_num_threads() > 1 else None
++
++    def __init__(self, recording, seed=42, weights=None):
++        if recording.get_num_segments() != 1:
++            raise ValueError("Expected one segment")
++        super().__init__(recording, dtype="float32")
++        segment = _WhitenedSegment(recording, seed, weights)
++        self.add_recording_segment(segment)
++        self.annotate(is_filtered=True)
++        # Worker processes can reconstruct the recording without refitting.
++        self._kwargs = dict(recording=recording, seed=seed, weights=segment.whitening.weights.numpy())
++
++
++class _BandpassSegment(BasePreprocessorSegment):
++    def __init__(self, recording):
++        super().__init__(recording._recording_segments[0])
++        self.num_channels = recording.get_num_channels()
++        self.front = BandpassCMR(recording.sampling_frequency)
++        self.front.enable_runtime_measure(False)
++
++    def read_filtered(self, start, end):
++        lo = max(0, start - self.front.margin_samples)
++        hi = min(self.get_num_samples(), end + self.front.margin_samples)
++        raw = self.parent_recording_segment.get_traces(lo, hi, slice(None))
++        return self.front(torch.from_numpy(raw), start - lo, hi - end)
++
++    def get_traces(self, start_frame, end_frame, channel_indices):
++        if start_frame == end_frame:
++            return np.empty((0, self.num_channels), dtype=np.float32)[:, channel_indices]
++        return self.read_filtered(start_frame, end_frame).numpy()[:, channel_indices]
++
++
++class _WhitenedSegment(_BandpassSegment):
++    def __init__(self, recording, seed, weights):
++        super().__init__(recording)
++        fs = recording.sampling_frequency
++        if weights is None:
++            self.whitening = LocalWhitening.fit(self.read_filtered, self.get_num_samples(), fs,
++                                                recording.get_channel_locations(), seed=seed)
++        else:
++            self.whitening = LocalWhitening(torch.as_tensor(weights, dtype=torch.float32))
++        self.whitening.enable_runtime_measure(False)
++
++    def get_traces(self, start_frame, end_frame, channel_indices):
++        if start_frame == end_frame:
++            return np.empty((0, len(self.whitening.weights)), dtype=np.float32)[:, channel_indices]
++        return self.whitening(self.read_filtered(start_frame, end_frame)).numpy()[:, channel_indices]
++
++
++class BandpassRecording(BasePreprocessor):
++    """TorchBCI filter and CMR exposed to reference CPU whitening for DREDGE."""
++
++    def __init__(self, recording):
++        if recording.get_num_segments() != 1:
++            raise ValueError("Expected one segment")
++        super().__init__(recording, dtype="float32")
++        self.add_recording_segment(_BandpassSegment(recording))
++        self.annotate(is_filtered=True)
++        self._kwargs = dict(recording=recording)
++
++    def get_preferred_mp_context(self):
++        return "spawn" if torch.get_num_threads() > 1 else None
+diff --git a/torchbci/spykingcircus2/sorter.py b/torchbci/spykingcircus2/sorter.py
+new file mode 100644
+index 0000000..a45ad9f
+--- /dev/null
++++ b/torchbci/spykingcircus2/sorter.py
+@@ -0,0 +1,82 @@
++"""Compose the modular CPU SC2 port for one raw, single-segment C14 recording."""
++from dataclasses import dataclass
++from pathlib import Path
++
++import numpy as np
++import torch
++
++from .cleaning import GreedyMerging
++from .clustering import IterativeHDBSCAN
++from .detection import MatchedFilterDetection
++from .matching import OrthogonalMatchingPursuit, matching_templates
++from .motion import MotionCorrection
++
++
++@dataclass
++class SorterResult:
++    sorting: object
++    stage_counts: dict
++
++
++def run_spykingcircus2(recording, work_dir, *, seed=42, n_jobs=4, mp_context=None):
++    """Run all stages from raw traces in a new directory, using one-second chunks.
++
++    The output sorting uses frames in the input recording and native unit IDs.
++    The scratch directory retains the fitted motion field and corrected signal.
++    For controlled C14 on Linux, use four fork workers and one thread per worker.
++    """
++    from spikeinterface.core import BinaryRecordingExtractor, get_noise_levels
++    from .recording import WhitenedRecording
++
++    if recording.get_num_segments() != 1 or n_jobs < 1:
++        raise ValueError("Expected one recording segment and a positive worker count")
++    if mp_context == "fork" and torch.get_num_threads() != 1:
++        raise ValueError("Set PyTorch CPU threads to one before starting fork workers")
++    folder = Path(work_dir).resolve()
++    folder.mkdir(parents=True, exist_ok=False)
++    jobs = dict(n_jobs=n_jobs, chunk_duration="1s", max_threads_per_worker=1, progress_bar=False)
++    if mp_context is not None:
++        jobs["mp_context"] = mp_context
++    fs = recording.sampling_frequency
++    chunk_frames = int(fs)
++    frames = recording.get_num_frames()
++    motion = MotionCorrection.fit_from_raw(recording, seed=seed, motion_folder=folder / "motion", **jobs)
++    motion.enable_runtime_measure(False)
++    whitened = WhitenedRecording(recording, seed=seed)
++    corrected_path = folder / "corrected.bin"
++    with corrected_path.open("xb") as stream:
++        for start in range(0, frames, chunk_frames):
++            traces = whitened.get_traces(start_frame=start, end_frame=min(start + chunk_frames, frames))
++            motion(torch.from_numpy(traces), start).numpy().tofile(stream)
++    corrected = BinaryRecordingExtractor(file_paths=[corrected_path], dtype="float32", sampling_frequency=fs,
++                                         num_channels=recording.get_num_channels(), channel_ids=recording.channel_ids)
++    recording.copy_metadata(corrected)
++    noise = get_noise_levels(corrected, return_in_uV=False, force_recompute=True,
++                             random_slices_kwargs={"seed": seed}, **jobs)
++    detector = MatchedFilterDetection.fit(corrected, noise_levels=noise, seed=seed, calibration_seed=seed,
++                                          reference_tie_order=True, job_kwargs=jobs)
++    detector.enable_runtime_measure(False)
++    peak_dtype = [("sample_index", "i8"), ("channel_index", "i8"), ("amplitude", "f8"),
++                  ("segment_index", "i8"), ("z", "f4")]
++
++    def read(start, end):
++        return corrected.get_traces(start_frame=start, end_frame=end)
++
++    chunks = []
++    for times, channels, depths, amplitudes in detector.detect_chunks(read, frames, chunk_frames):
++        part = np.zeros(len(times), dtype=peak_dtype)
++        part["sample_index"], part["channel_index"] = times.numpy(), channels.numpy()
++        part["amplitude"], part["z"] = amplitudes.numpy(), depths.numpy()
++        chunks.append(part)
++    peaks = np.concatenate(chunks)
++    clusters = IterativeHDBSCAN(seed=seed)(corrected, peaks, noise_levels=noise, job_kwargs=jobs)
++    bank = matching_templates(corrected, peaks, clusters, noise)
++    matcher = OrthogonalMatchingPursuit(corrected, bank)
++    matcher.enable_runtime_measure(False)
++    matches = matcher.match_recording(corrected, chunk_frames)
++    cleaned = GreedyMerging()(corrected, bank, matches, noise_levels=noise,
++                              max_motion_um=float(motion.displacement_um.abs().max()), job_kwargs=jobs)
++    counts = dict(detected=len(peaks), selected=len(clusters.selected_indices), clusters=len(clusters.unit_ids),
++                  assigned=int((clusters.peak_labels >= 0).sum()), templates=len(bank.unit_ids),
++                  matched=len(matches), merge_groups=len(cleaned.merge_history))
++    return SorterResult(cleaned.sorting, counts)
+diff --git a/torchbci/spykingcircus2/whitening.py b/torchbci/spykingcircus2/whitening.py
+new file mode 100644
+index 0000000..d3f8337
+--- /dev/null
++++ b/torchbci/spykingcircus2/whitening.py
+@@ -0,0 +1,53 @@
++"""Local, uncentered whitening for the SpyKING CIRCUS 2 reference configuration."""
++import numpy as np
++import torch
++
++from ..block.block import Block
++
++
++class LocalWhitening(Block):
++    """Fit once on filtered calibration slices and reuse the weights on every chunk."""
++
++    def __init__(self, weights):
++        super().__init__()
++        if weights.ndim != 2 or weights.shape[0] != weights.shape[1]:
++            raise ValueError("Expected a square whitening matrix")
++        self.register_buffer("weights", weights)
++
++    @classmethod
++    def fit(cls, read_filtered, num_samples, sampling_frequency, positions_um, seed=42, radius_um=100.0):
++        """Fit one recording segment. read_filtered(start, end) returns samples by channels."""
++        if num_samples < 2 or sampling_frequency < 2 or radius_um < 0:
++            raise ValueError("Invalid segment length, sampling frequency or channel radius")
++        length = int(0.5 * sampling_frequency)
++        if length > num_samples:
++            length = num_samples - 1
++        starts = np.random.default_rng(seed).integers(0, num_samples - length + 1, size=20)
++        data = torch.cat([read_filtered(int(s), int(s) + length) for s in np.sort(starts)]).float()
++        positions = torch.as_tensor(positions_um, dtype=torch.float64, device=data.device)
++        if positions.ndim != 2 or data.ndim != 2 or len(positions) != data.shape[1]:
++            raise ValueError("Channel coordinates must follow the trace column order")
++        if not torch.isfinite(positions).all() or not torch.isfinite(data).all():
++            raise ValueError("Whitening requires finite coordinates and calibration traces")
++        covariance = (data.T @ data) / len(data)
++        # Match the reference's scale-dependent epsilon and even-count median.
++        epsilon = 1e-16
++        if int((data.abs() >= 1).sum()) <= data.numel() // 2:
++            squared = data.square().reshape(-1)
++            middle = squared.numel() // 2
++            hi = squared.kthvalue(middle + 1).values
++            lo = squared.kthvalue((squared.numel() + 1) // 2).values
++            median = float((hi + lo) * 0.5)
++            if 0 < median < 1:
++                epsilon = max(epsilon, median * 1e-3)
++        weights = torch.zeros_like(covariance)
++        for channel, point in enumerate(positions):
++            indices = torch.where(torch.linalg.vector_norm(positions - point, dim=1) <= radius_um)[0]
++            local = covariance[indices[:, None], indices]
++            u, values, vh = torch.linalg.svd(local, full_matrices=False)
++            row = u[indices == channel] * torch.rsqrt(values + epsilon)
++            weights[indices, channel] = (row @ vh).squeeze(0)
++        return cls(weights)
++
++    def forward(self, traces):
++        return traces.to(self.weights) @ self.weights

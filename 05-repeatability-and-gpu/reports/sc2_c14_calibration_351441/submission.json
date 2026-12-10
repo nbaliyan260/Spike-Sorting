@@ -1,0 +1,36 @@
+{
+  "submission_date": "2026-12-04",
+  "dataset": "full C14",
+  "sorter": "original SpyKING CIRCUS 2",
+  "device": "CPU",
+  "node": "compute-node-05",
+  "trials_per_condition": 30,
+  "workers_per_trial": 4,
+  "sorter_seed": 42,
+  "deterministic_peaks_detection": false,
+  "calibration_conditions": [
+    "usual five noise chunks, calibration RNG unseeded",
+    "same five-chunk sampling procedure with calibration RNG seed 42"
+  ],
+  "order": "ABBA repeated across 60 array indices",
+  "jobs": {
+    "input": 351440,
+    "trials": 351441,
+    "scoring": 351442,
+    "figure": 351446,
+    "early_trial_recovery": 351743
+  },
+  "remote_folder": "~/frontier_lab_sc2_repeat_study_20261204",
+  "expected_outputs": [
+    "summary.json",
+    "accuracy_by_run.csv",
+    "accuracy_with_error_bars.png"
+  ],
+  "planned_metrics": [
+    "known-neuron accuracy per run and mean with sample SD",
+    "weighted repeatability across 435 within-condition pairs",
+    "exact saved spike-time and group-label equality across 435 within-condition pairs"
+  ],
+  "status_at_submission": "Input checksum passed. Scheduler started trials 0 and 1 and limited concurrency to two jobs.",
+  "storage_recovery": "The first two attempts failed while saving an analyzer. Later trials use job-local temporary scratch and publish only verified files to Lustre. Recovery array 351743 covers indices 0 through 3, and verifies and skips any successful output. Scoring waits for both arrays."
+}

@@ -1,0 +1,58 @@
+SpyKING CIRCUS 2 on full C14
+8 December 2026
+
+The earlier TorchBCI port reproduced the original template-matching step
+exactly on both sets of inputs we tested. The difference in accuracy for
+the known neuron followed the set of learned spike shapes.
+
+What we compared
+We ran the archived TorchBCI port and the deterministic original on CPU
+with seed 42. Each reproduced its earlier final spike output. We saved
+the signal after motion correction and the spike shapes learned by each
+version. We then changed one input at a time.
+
+Accuracy for the known neuron immediately after matching
+All four rows use the original matcher. Accuracy allows one millisecond
+of timing difference and counts each known spike at most once.
+
+Corrected signal   Learned shapes    Matched    Extra    Missed   Accuracy
+Original           Original            5,060    8,260       368     36.97%
+TorchBCI           Original            5,060    8,263       368     36.96%
+Original           TorchBCI            5,040    7,280       388     39.66%
+TorchBCI           TorchBCI            5,040    7,280       388     39.66%
+
+On the original signal, using the port’s learned shapes removed 980 extra
+spikes from the known neuron’s group and lost 20 correct matches. The
+result was a gain of 2.69 percentage points. Changing only the corrected
+signal changed the extra count by three with the original shapes and by
+zero with the port shapes. Both versions chose group 157 in every row.
+The two native rows also give the final known-neuron scores after merging.
+
+When we switched just the matcher, both implementations produced identical
+spike times, group assignments, channel fields and fitted amplitudes. This
+held for all 872,514 events with the original inputs and all 873,077 with
+the port inputs, before merging. Across all groups, changing only the
+corrected signal gave pooled spike-time F1 of 99.986–99.989%. Changing
+only the learned shapes gave 92.32% on either signal. Timing F1 allows
+one sample of difference and ignores group labels.
+
+What to investigate next
+The original kept 289 learned shapes and the port kept 283. For the known
+neuron’s group, both started with exactly the same 9,834 candidate times
+and channels and kept the same nine channels in the template. Their
+resulting waveforms still differed (relative L2 difference 2.63%). The
+swap replaced every template together. To locate the next change, compare
+how the two versions align waveforms and estimate the median spike shape
+for group 157, then swap
+just that shape while holding the surrounding shapes fixed. The tests so
+far do not establish which individual shape caused the shift in accuracy.
+
+Scope and verification
+This is one labelled neuron on full C14. The 36.97% comparison is the
+deterministic original. In the separate 30-run study with the same seeds
+and usual detection, original accuracy averaged 39.23%. These experiments
+address different questions. All six jobs completed on the HPC. Seventeen
+transferred files passed checksum verification. Two independent scoring
+methods agreed on the group, matches, extras, misses and accuracy in each
+of the four rows. See comparison.json for the measured values, study.txt
+for the job-to-condition mapping and SHA256SUMS for the file checksums.

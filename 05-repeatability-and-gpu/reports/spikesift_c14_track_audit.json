@@ -1,0 +1,63 @@
+{
+  "job": 296783,
+  "tolerance_samples": 30,
+  "interpretation": "Each track scored separately against all 5428 reference spikes. Excluded tracks are diagnostic only.",
+  "run_1": {
+    "segment_diagnostic": {
+      "segments_with_reference": 84,
+      "median_best_accuracy_percent": 7.194637537239325,
+      "maximum_best_accuracy_percent": 28.235294117647058,
+      "segments_at_least_50_percent": 0
+    },
+    "segments": 84,
+    "exported_tracks": 3,
+    "excluded_tracks": 373,
+    "best_exported": {
+      "first_segment_zero_based": 0,
+      "starting_unit": 24,
+      "segments": 84,
+      "matched": 279,
+      "extra": 5717,
+      "missed": 5149,
+      "accuracy_percent": 2.503364737550471
+    },
+    "best_excluded": {
+      "first_segment_zero_based": 51,
+      "starting_unit": 47,
+      "segments": 33,
+      "matched": 333,
+      "extra": 2210,
+      "missed": 5095,
+      "accuracy_percent": 4.359780047132757
+    }
+  },
+  "run_2": {
+    "segment_diagnostic": {
+      "segments_with_reference": 84,
+      "median_best_accuracy_percent": 7.194637537239325,
+      "maximum_best_accuracy_percent": 28.235294117647058,
+      "segments_at_least_50_percent": 0
+    },
+    "segments": 84,
+    "exported_tracks": 3,
+    "excluded_tracks": 373,
+    "best_exported": {
+      "first_segment_zero_based": 0,
+      "starting_unit": 24,
+      "segments": 84,
+      "matched": 279,
+      "extra": 5717,
+      "missed": 5149,
+      "accuracy_percent": 2.503364737550471
+    },
+    "best_excluded": {
+      "first_segment_zero_based": 51,
+      "starting_unit": 47,
+      "segments": 33,
+      "matched": 333,
+      "extra": 2210,
+      "missed": 5095,
+      "accuracy_percent": 4.359780047132757
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "preprocessed_signal": "f1da66cf74a781329f465bb952869d2b02e78a1dff5fdbf5156bc56edaa66894",
+  "selection_order": "aaf5bf98be0cd7d362a622b7a5fabf884b748e61d2dbb8ba4942068a79ac013b",
+  "training_id_order": "9b31c63babbb9e84f62ca38d1c6f91c77fa08e37911d0bf13b37520b6dfe822c",
+  "training_waveforms": "90bd0490c8bd58abaeb8382ff6bcc4e8a60f09e9b572ebc9ae8954e9faa82ff1",
+  "waveform_model": "30904f778351b0d85776e32c09adb3a47e18d036050591bc5accaa38fd19b2ab",
+  "feature_mask": "5d78f33e2515b28f96e4694e0983c4a2b938d71af0f6302156daf3d540f52e21",
+  "waveform_features": "cbc3d188dbc9c469c5f28de112896a9c153b0b0b42abb48f4b01e702cd7e50cf",
+  "channel_groups": "187207e96a4d5055d0f5bacebbe65f7f10b41d3cf5ed85d2f9f6b28e7225894e",
+  "recursive_split": "e725dac5df980356e108b9c17a3052d80eef5a209dd69b947c99e7f89735552b",
+  "split_templates": "284fbc8d4239d80f26866c2cb8699965bf06bb144e3a7fd9ca640b743488718c",
+  "after_template_cleaning": "1d52969aa636bea055769fa40c6efe145cae65e36945264c2b9d1152f63fdcdf",
+  "after_merging": "53d26b0942139a3b7b74a48c0913d904ab4f3131d2ca11aa5febf6d51fcb6ea4",
+  "final_clustering": "2db513270edb9f2a707e7e15f2fb6529f20dc3383feff5052f3ddc84c411264c",
+  "matches_previous_run": {
+    "detections": 726451,
+    "groups_A": 470,
+    "groups_B": 470,
+    "assigned_both": 690623,
+    "unassigned_both": 35828,
+    "assigned_A_only": 0,
+    "assigned_B_only": 0,
+    "same_matched_group": 690623,
+    "assigned_both_different_matched_group": 0,
+    "different_assignment_or_rejection": 0,
+    "identical_up_to_renaming": true,
+    "raw_labels_identical": true
+  }
+}

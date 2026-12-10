@@ -1,0 +1,201 @@
+{
+  "jobs": {
+    "reference": "359361",
+    "port": "359362"
+  },
+  "observations": {
+    "group_events": 9834,
+    "same_group_times": true,
+    "same_group_channels": true,
+    "strongest_sample_changed": 0,
+    "raw_group_waveforms": {
+      "relative_l2": 9.597960320237662e-07,
+      "max_abs": 1.7523765563964844e-05,
+      "identical": false
+    },
+    "candidates_per_path": 689484,
+    "shared_candidates": 689482,
+    "original_only_candidate_keys": [
+      3385995291,
+      10823062549
+    ],
+    "port_only_candidate_keys": [
+      3385995289,
+      5189902706
+    ],
+    "calibration_events": 5000,
+    "shared_calibration_events": 2812,
+    "changed_row_time": 2192,
+    "changed_row_channel_at_same_time": 17,
+    "verified_same_random_row_numbers": true,
+    "shared_calibration_waveforms": {
+      "relative_l2": 7.562062508367281e-07,
+      "max_abs": 4.1961669921875e-05,
+      "identical": false
+    }
+  },
+  "shared_selection_controls": {
+    "reference": {
+      "same_ordered_examples": true,
+      "shared_examples": 5000,
+      "kept_after_center_check": {
+        "reference": 2310,
+        "port": 2310
+      },
+      "same_center_check": true,
+      "training_waveforms": {
+        "relative_l2": 7.481383294830044e-07,
+        "max_abs": 4.1961669921875e-05,
+        "identical": false
+      },
+      "shape_distance": {
+        "relative_l2": 1.047526535070886e-06,
+        "max_abs": 5.0067901611328125e-06,
+        "identical": false
+      }
+    },
+    "port": {
+      "same_ordered_examples": true,
+      "shared_examples": 5000,
+      "kept_after_center_check": {
+        "reference": 2364,
+        "port": 2364
+      },
+      "same_center_check": true,
+      "training_waveforms": {
+        "relative_l2": 7.329875058041598e-07,
+        "max_abs": 4.1961669921875e-05,
+        "identical": false
+      },
+      "shape_distance": {
+        "relative_l2": 1.449544690579779e-06,
+        "max_abs": 5.245208740234375e-06,
+        "identical": false
+      }
+    },
+    "stable": {
+      "same_ordered_examples": true,
+      "shared_examples": 5000,
+      "kept_after_center_check": {
+        "reference": 2360,
+        "port": 2360
+      },
+      "same_center_check": true,
+      "training_waveforms": {
+        "relative_l2": 7.496517812079103e-07,
+        "max_abs": 4.00543212890625e-05,
+        "identical": false
+      },
+      "shape_distance": {
+        "relative_l2": 1.1267081647645371e-06,
+        "max_abs": 3.5762786865234375e-06,
+        "identical": false
+      }
+    }
+  },
+  "shapes_on_nine_archived_channels": {
+    "native_archives": {
+      "relative_l2": 0.02634923088414914,
+      "max_abs": 0.0702357292175293,
+      "identical": false
+    },
+    "port_with_original_examples_vs_original_archive": {
+      "relative_l2": 1.044877058413095e-06,
+      "max_abs": 5.0067901611328125e-06,
+      "identical": false
+    },
+    "port_with_stable_examples_vs_original_archive": {
+      "relative_l2": 0.06802358186705074,
+      "max_abs": 0.21765801683068275,
+      "identical": false
+    },
+    "original_with_port_examples_vs_port_archive": {
+      "relative_l2": 1.4495439836556057e-06,
+      "max_abs": 5.245208740234375e-06,
+      "identical": false
+    },
+    "native_reconstruction": {
+      "reference": {
+        "relative_l2": 3.386631620550569e-08,
+        "max_abs": 2.384185791015625e-07,
+        "identical": false
+      },
+      "port": {
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "identical": true
+      }
+    }
+  },
+  "full_C14_scores_before_merging": {
+    "reference": {
+      "native": {
+        "events": 872514,
+        "matched_unit": 157,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512
+      },
+      "port": {
+        "tracked_group": {
+          "tp": 5054,
+          "fp": 8226,
+          "fn": 374,
+          "accuracy": 0.37014794199501977
+        },
+        "best": {
+          "matched_unit": 157,
+          "tp": 5054,
+          "fp": 8226,
+          "fn": 374,
+          "accuracy": 0.37014794199501977
+        },
+        "events": 872609
+      }
+    },
+    "port": {
+      "native": {
+        "events": 873077,
+        "matched_unit": 157,
+        "tp": 5040,
+        "fp": 7280,
+        "fn": 388,
+        "accuracy": 0.39660056657223797
+      },
+      "reference": {
+        "tracked_group": {
+          "tp": 5041,
+          "fp": 7324,
+          "fn": 387,
+          "accuracy": 0.39531053952321205
+        },
+        "best": {
+          "matched_unit": 157,
+          "tp": 5041,
+          "fp": 7324,
+          "fn": 387,
+          "accuracy": 0.39531053952321205
+        },
+        "events": 872813
+      },
+      "stable": {
+        "tracked_group": {
+          "tp": 5022,
+          "fp": 7336,
+          "fn": 406,
+          "accuracy": 0.3934503290504544
+        },
+        "best": {
+          "matched_unit": 157,
+          "tp": 5022,
+          "fp": 7336,
+          "fn": 406,
+          "accuracy": 0.3934503290504544
+        },
+        "events": 872736
+      }
+    }
+  },
+  "premerge_accuracy_tolerance_samples": 30
+}

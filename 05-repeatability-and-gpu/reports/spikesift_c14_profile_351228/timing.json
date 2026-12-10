@@ -1,0 +1,31 @@
+{
+  "job": "351228",
+  "node": "compute-node-01",
+  "mode": "timing",
+  "window": "full C14",
+  "version": "0.1.1",
+  "seconds_sort_and_public_export": 120.0760467920918,
+  "exact_saved_baseline": true,
+  "known_spikes": 5428,
+  "stage_seconds": {
+    "input_filtering_and_segmentation": 98.78497514408082,
+    "initial_channel_scoring": 1.5500890724360943,
+    "peak_search": 1.4533021885436028,
+    "waveform_and_feature_extraction": 1.7557582301087677,
+    "within_segment_clustering": 12.447483485331759,
+    "waveform_subtraction": 0.6223281235434115,
+    "post_subtraction_statistics": 0.5963759571313858,
+    "link_segments": 0.7307269007433206,
+    "remaining_sorter_and_timer_overhead": 2.1350076901726425
+  },
+  "calls": {
+    "input_filtering_and_segmentation": 253,
+    "initial_channel_scoring": 84,
+    "peak_search": 47627,
+    "waveform_and_feature_extraction": 39005,
+    "within_segment_clustering": 39005,
+    "waveform_subtraction": 9384,
+    "post_subtraction_statistics": 185748,
+    "link_segments": 83
+  }
+}

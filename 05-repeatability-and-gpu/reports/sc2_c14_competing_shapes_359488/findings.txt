@@ -1,0 +1,88 @@
+Which shapes compete with SpyKING CIRCUS 2 group 157 on full C14?
+9 December 2026 — archived TorchBCI port, CPU
+
+Full C14 contains 5,428 known firing times from one neuron. Its best port
+group, 157, contained 5,040 matches and 7,280 extra spikes (39.66% accuracy).
+The group had exactly the same spike times before and after the final merge.
+
+We replayed matching with the corrected C14 signal and the port's learned
+shapes, omitting group 157's shape. We asked which other shape newly picked
+up an event at each of those 12,320 times. The earlier same-input test
+verified that the original and port matchers gave identical events with
+this signal and bank. All replays here used that original CPU matcher.
+
+Alternative shape    Extra spikes it picked up    Known matches it picked up
+701                                   3,450                           1,960
+688                                     995                             644
+156                                     354                             379
+Other unique alternative                177                              51
+More than one possible assignment     1,070                           1,629
+No new nearby assignment              1,234                             377
+Total                                 7,280                           5,040
+
+The three leading shapes account for 4,799 extra events (66%). They also
+take 2,983 real matches. These are alternative sorter assignments. Only
+one neuron has known firing times, so the source neurons of the extra
+spikes cannot be identified from these comparisons.
+
+The reverse experiment kept shape 157 and removed each rival separately:
+
+Shape omitted       Correct matches       Extras       Missed       Accuracy
+None                          5,040        7,280          388         39.66%
+701                           5,141       10,074          287         33.16%
+688                           5,077        8,254          351         37.11%
+156                           5,157        9,850          271         33.75%
+
+Keep all three shapes. Removing any one increased contamination in group 157.
+
+What to improve in TorchBCI
+Expose the fitted amplitude and add an optional flag for small-amplitude
+assignments. The amplitude is the scale factor the matcher fitted to the
+stored spike shape. A real spike can have a small amplitude too.
+
+We tried cutoffs from 0.65 to 1.00 in steps of 0.05. We chose the cutoff
+on the first half that gave the best accuracy while retaining at least 95%
+of the original correct matches there. The selected cutoff was 1.00.
+All reported flags were applied after matching, with no refit or change
+to another group's spike train. The table scores the later half of C14;
+the sorter had already learned its original shapes on the whole recording.
+
+Later half of C14                   Correct matches     Extras     Accuracy
+Earlier port                                  3,365      3,638       46.09%
+Keep fitted amplitude above 1.00              2,810      1,156       58.31%
+Flag only small fits with a top rival         3,018      1,982       53.46%
+Flag all events with a top rival              1,176      1,237       24.00%
+Separate group 157 into two waveform groups   2,474      1,795       45.33%
+
+The amplitude-only rule removed 2,482 extras on the later half and lost
+555 correct matches. The first-half 95% retention did not carry over:
+83.5% of the port's later correct matches remained. On the whole recording,
+including the half used to select the cutoff, 4,442 matches and 2,651
+extras remained (54.98% accuracy). A milder cutoff of 0.80 illustrates
+the trade-off on the later half: 3,244 matches, 2,306 extras, 54.35%
+accuracy. The cutoff sweep is in comparison.json. Test on an independent
+recording before choosing a default. The production port was unchanged.
+
+How the comparisons were checked
+* Accuracy uses the standard one-to-one 1 ms window. Events already assigned
+  to a surviving template within one sample in the baseline are excluded
+  from its new assignments. A rival must share at least one electrode with
+  157. We counted one unique rival within six samples (0.2 ms); events with
+  multiple possible identities or with overlapping target windows were
+  classified as ambiguous when unique attribution was impossible.
+* When target times were shifted by 10, 20 and 50 ms in either direction,
+  only 31–52 extras per shift coincided uniquely with new 701 events.
+  Of its 3,450 actual alternatives, 3,411 were outside every known
+  firing time's 1 ms window. Time-window sensitivity is in comparison.json.
+* Both halves independently ranked 701, 688 and 156 as the leading rivals
+  by unique extra events (the three used for flagging were selected on the
+  first half). For the waveform split, six principal components and two
+  k-means centers were fitted to the first half. First-half labels identified
+  the subgroup to score. No second-half labels were used to fit the split
+  or select the amplitude cutoff.
+* Ten downloaded files matched their HPC checksums. An independent spike
+  matching implementation verified the accuracy counts for the baseline,
+  waveform split, amplitude rule, combined flag and the three reverse tests.
+* Jobs 359488, 359489, 359495, 359522 and 359523. The first submission
+  marker was written at 23:29:24 on 8 December and the last replay result
+  at 00:03:23 on 9 December, Dubai time. Elapsed time was about 34 minutes.

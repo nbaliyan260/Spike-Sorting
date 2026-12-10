@@ -1,0 +1,368 @@
+{
+  "usual": {
+    "trials": [
+      {
+        "condition": "usual",
+        "run": 1,
+        "accuracy": {
+          "matched_unit": 35,
+          "tp": 5063,
+          "fp": 8187,
+          "fn": 365,
+          "accuracy": 0.3718692618435549,
+          "precision": 0.3821132075471698,
+          "recall": 0.932756079587325,
+          "f1": 0.5421351322411393,
+          "ground_truth_spikes": 5428,
+          "total_sorted_spikes": 865733,
+          "total_sorted_units": 275
+        },
+        "original_seed": 42,
+        "calibration_seed": 42,
+        "data_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+        "versions": {
+          "spikeinterface": "0.105.4",
+          "torch": "2.6.0+cpu"
+        },
+        "ground_truth": 5428,
+        "node": "compute-node-05",
+        "job": "356753",
+        "spike_times_sha256": "855b295b58b4cb47bb0a5f704e887ece6ed19e1df59474186e70de6738b99d5c",
+        "spike_clusters_sha256": "4209d8ccf6c6b66f281311b6c21be8394fa8f4b8bd5754092bbaa10ceec6b16c"
+      },
+      {
+        "condition": "usual",
+        "run": 2,
+        "accuracy": {
+          "matched_unit": 32,
+          "tp": 5054,
+          "fp": 8241,
+          "fn": 374,
+          "accuracy": 0.3697417514082961,
+          "precision": 0.38014291086874763,
+          "recall": 0.9310980103168754,
+          "f1": 0.5398707472093147,
+          "ground_truth_spikes": 5428,
+          "total_sorted_spikes": 862522,
+          "total_sorted_units": 277
+        },
+        "original_seed": 42,
+        "calibration_seed": 42,
+        "data_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+        "versions": {
+          "spikeinterface": "0.105.4",
+          "torch": "2.6.0+cpu"
+        },
+        "ground_truth": 5428,
+        "node": "compute-node-05",
+        "job": "356751",
+        "spike_times_sha256": "7813468f5a79f29bcb6b735d1910ca7988d1c090f26850b50dd10044881786b9",
+        "spike_clusters_sha256": "aa874f3892cb10337d20bdfa27bdf61b99652d3a0eda4c28e9915c0ddcb24408"
+      }
+    ],
+    "comparisons": [
+      {
+        "stage": "whitening matrix",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "noise levels",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "motion peaks.npy",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "motion peak_locations.npy",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "motion estimate",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "noise levels",
+        "occurrence": 2,
+        "identical": true
+      },
+      {
+        "stage": "preprocessed signal",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "prototype chunk order",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "prototype candidate pool",
+        "occurrence": 1,
+        "identical": false,
+        "counts": [
+          10580,
+          10951
+        ]
+      },
+      {
+        "stage": "prototype selected examples",
+        "occurrence": 1,
+        "identical": false,
+        "counts": [
+          10000,
+          10000
+        ]
+      },
+      {
+        "stage": "prototype waveforms",
+        "occurrence": 1,
+        "identical": false
+      },
+      {
+        "stage": "prototype shape",
+        "occurrence": 1,
+        "identical": false
+      },
+      {
+        "stage": "detected matched_filtering",
+        "occurrence": 1,
+        "identical": false,
+        "counts": [
+          690026,
+          689550
+        ]
+      },
+      {
+        "stage": "selected peaks",
+        "occurrence": 1,
+        "identical": false
+      },
+      {
+        "stage": "selected peaks",
+        "occurrence": 2,
+        "identical": false
+      },
+      {
+        "stage": "clustering",
+        "occurrence": 1,
+        "identical": false
+      },
+      {
+        "stage": "template matching",
+        "occurrence": 1,
+        "identical": false
+      }
+    ],
+    "shared_prototype_events": {
+      "prototype candidate pool": {
+        "counts": [
+          10580,
+          10951
+        ],
+        "same_events": 6188
+      },
+      "prototype selected examples": {
+        "counts": [
+          10000,
+          10000
+        ],
+        "same_events": 5633
+      }
+    },
+    "first_different_checkpoint": "prototype candidate pool",
+    "exact_times": false,
+    "exact_labels": false,
+    "agreement": {
+      "pooled_f1": 0.8982679060671024,
+      "paired_f1": 0.8574548363685608,
+      "recovery": 0.322463768115942,
+      "repeatability": 0.6516210230072216
+    }
+  },
+  "deterministic": {
+    "trials": [
+      {
+        "condition": "deterministic",
+        "run": 1,
+        "accuracy": {
+          "matched_unit": 34,
+          "tp": 5060,
+          "fp": 8260,
+          "fn": 368,
+          "accuracy": 0.369666861484512,
+          "precision": 0.37987987987987987,
+          "recall": 0.9322033898305084,
+          "f1": 0.5397909110305099,
+          "ground_truth_spikes": 5428,
+          "total_sorted_spikes": 872501,
+          "total_sorted_units": 279
+        },
+        "original_seed": 42,
+        "calibration_seed": 42,
+        "data_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+        "versions": {
+          "spikeinterface": "0.105.4",
+          "torch": "2.6.0+cpu"
+        },
+        "ground_truth": 5428,
+        "node": "compute-node-05",
+        "job": "356809",
+        "spike_times_sha256": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters_sha256": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8"
+      },
+      {
+        "condition": "deterministic",
+        "run": 2,
+        "accuracy": {
+          "matched_unit": 34,
+          "tp": 5060,
+          "fp": 8260,
+          "fn": 368,
+          "accuracy": 0.369666861484512,
+          "precision": 0.37987987987987987,
+          "recall": 0.9322033898305084,
+          "f1": 0.5397909110305099,
+          "ground_truth_spikes": 5428,
+          "total_sorted_spikes": 872501,
+          "total_sorted_units": 279
+        },
+        "original_seed": 42,
+        "calibration_seed": 42,
+        "data_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+        "versions": {
+          "spikeinterface": "0.105.4",
+          "torch": "2.6.0+cpu"
+        },
+        "ground_truth": 5428,
+        "node": "compute-node-05",
+        "job": "356752",
+        "spike_times_sha256": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters_sha256": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8"
+      }
+    ],
+    "comparisons": [
+      {
+        "stage": "whitening matrix",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "noise levels",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "motion peaks.npy",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "motion peak_locations.npy",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "motion estimate",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "noise levels",
+        "occurrence": 2,
+        "identical": true
+      },
+      {
+        "stage": "preprocessed signal",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "detected locally_exclusive",
+        "occurrence": 1,
+        "identical": true,
+        "counts": [
+          468608,
+          468608
+        ]
+      },
+      {
+        "stage": "selected peaks",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "prototype selected examples",
+        "occurrence": 1,
+        "identical": true,
+        "counts": [
+          10000,
+          10000
+        ]
+      },
+      {
+        "stage": "prototype waveforms",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "prototype shape",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "detected matched_filtering",
+        "occurrence": 1,
+        "identical": true,
+        "counts": [
+          689484,
+          689484
+        ]
+      },
+      {
+        "stage": "selected peaks",
+        "occurrence": 2,
+        "identical": true
+      },
+      {
+        "stage": "selected peaks",
+        "occurrence": 3,
+        "identical": true
+      },
+      {
+        "stage": "clustering",
+        "occurrence": 1,
+        "identical": true
+      },
+      {
+        "stage": "template matching",
+        "occurrence": 1,
+        "identical": true
+      }
+    ],
+    "shared_prototype_events": {
+      "prototype selected examples": {
+        "counts": [
+          10000,
+          10000
+        ],
+        "same_events": 10000
+      }
+    },
+    "first_different_checkpoint": null,
+    "exact_times": true,
+    "exact_labels": true,
+    "agreement": {
+      "pooled_f1": 1.0,
+      "paired_f1": 1.0,
+      "recovery": 1.0,
+      "repeatability": 1.0
+    }
+  },
+  "matches_prior_deterministic_run": true
+}

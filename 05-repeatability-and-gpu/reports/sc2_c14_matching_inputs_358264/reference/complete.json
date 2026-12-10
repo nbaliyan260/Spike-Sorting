@@ -1,0 +1,11 @@
+{
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "bank_sha256": "4266820eeb59accfa4fa78f197435fb08e90b742b6df71570afd757ca38d9a98",
+  "cluster_sha256": "cbdd2d81022c19b8027be21990ab68c21421a31b38bc99d13ef063cff26f3ead",
+  "native_spikes_sha256": "524c8ea3b5c2f85c471e298297021646b6fcfd3e51c68a7bdefc0611db0b224e",
+  "validated_against_archive": {
+    "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+    "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8"
+  },
+  "job": "358264"
+}

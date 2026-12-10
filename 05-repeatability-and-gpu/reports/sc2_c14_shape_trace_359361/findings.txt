@@ -1,0 +1,65 @@
+Where the SpyKING CIRCUS 2 shapes first differed on C14
+8 December 2026 • Full recording • CPU jobs 359361 and 359362
+
+Both versions used the same 9,834 candidate spikes for the group that
+best matched the known neuron. All had the same time and electrode in
+both versions. Across their waveform windows, the largest peak on the
+detecting electrode stayed at the same sample in all 9,834 comparisons.
+The corrected signal values had a small numerical difference (relative
+L2 difference of 0.000096% across the 18 nearby electrodes).
+
+The important difference came when learning the five common waveform
+patterns used to describe each spike. Both versions chose 5,000 training
+examples from the whole recording. Seed 42 selected the same row numbers
+in both lists. The lists shared 689,482 of 689,484 candidate time and
+electrode pairs, but two different events and differences in the order
+of simultaneous events changed what was at many of those row numbers.
+Only 2,812 of the 5,000 examples were common to both versions. After
+keeping only training waveforms whose largest peak was at the center,
+the original used 2,310 examples and the port used 2,364.
+
+We rebuilt the shape on each corrected signal. The port reproduced its
+archived waveform exactly. The original reproduced its archived waveform
+to within 0.00000024 in signal units. Both reconstructions used the same
+9,834 group events, the pinned projection and median code, and the same
+nine electrodes as the saved template. Shape differences below are
+relative L2 distances over all 60 samples on those nine electrodes.
+
+Training examples                                 Difference in shape
+Each version selected its own                      2.635%
+Port reused the original time and electrode list   0.000104% vs archived original
+Both independently used the stable sampling rule   0.000113% vs each other
+
+For the stable rule we gave each candidate a seeded priority based on
+its sample time and electrode. Both versions chose the same 5,000 on C14
+and kept the same 2,360 after the center check. This selects a new set.
+To reproduce a particular original run, use that run's saved examples.
+
+Full C14 accuracy when changing only this one shape
+Each row uses the original matcher. The signal, other shapes, group IDs
+and nine retained electrodes were held fixed within each set of rows.
+Accuracy is for the known neuron immediately after template matching.
+
+Other shapes   Examples used for group 157     Matched   Extra  Missed  Accuracy
+Port           Port's usual examples             5,040   7,280    388    39.66%
+Port           Original's saved examples         5,041   7,324    387    39.53%
+Port           Stable sampling rule              5,022   7,336    406    39.35%
+Original       Original's usual examples         5,060   8,260    368    36.97%
+Original       Port's saved examples             5,054   8,226    374    37.01%
+
+For port validation, save the training examples as sample time and
+electrode and allow both versions to replay them. The stable sampling
+rule is a second option for comparing two independent fits. Matching the
+original shape closely changed port accuracy by only 0.13 percentage
+points here. Improving C14 accuracy calls for checking which other
+learned shapes compete for the extra spikes. A production change and
+results on other neurons or recordings would need their own tests.
+
+Verification
+All 18 transferred HPC files passed their checksums. Independent
+one-to-one matching against C14's 5,428 labelled spikes at a 1 ms
+tolerance reproduced the reported counts for every new scoring replay.
+All runs kept group 157 as the best match. The numerical results are
+in comparison.json. The previous full-bank controls are in
+../sc2_c14_matching_inputs_358264/comparison.json. The job scripts
+are scripts/sc2_c14_shape_trace.py and scripts/sc2_c14_shape_trace.sbatch.

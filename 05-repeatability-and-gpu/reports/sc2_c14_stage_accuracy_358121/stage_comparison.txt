@@ -1,0 +1,19 @@
+SpyKING CIRCUS 2 on full C14
+Where extra spikes entered the known neuron’s group
+
+One fresh CPU run per detection setting. Both used four workers on compute-node-05 and seed 42 for the sorter and matched-filter calibration. SpikeInterface 0.105.4. The same 5,428 known spike times and the same 1 ms tolerance were used for every score.
+
+Detection        Stage          Matched    Extra   Missed   Accuracy
+usual            clustering       4,120    5,772    1,308     36.79%
+usual            matching         5,117    9,040      311     35.37%
+usual            final            5,117    9,040      311     35.37%
+deterministic    clustering       4,113    5,721    1,315     36.89%
+deterministic    matching         5,060    8,260      368     36.97%
+deterministic    final            5,060    8,260      368     36.97%
+
+The same native group (157) was the best match at all three stages of both runs. Within each run, its spike times were identical before and after final merging.
+Matching increased the deterministic group’s count by 947 matched spikes and 2,539 extra spikes, net. In the usual run, the increases were 997 matched and 3,268 extra.
+Stage totals can contain different events. Of the 8,260 final deterministic extras, 3,251 could be paired to an extra in the clustering output within 1 ms. All 8,260 had an exact-sample match among the extras immediately after template matching.
+The deterministic final spike times and labels matched the saved outputs of all 30 earlier deterministic runs. The usual run scored 35.37%. The earlier 30 usual runs averaged 39.23%. This single usual run cannot locate the cause of the earlier difference in means.
+
+Verification: The local files matched the HPC checksums. The scores were independently recalculated from the stage arrays. Slurm array 358121.

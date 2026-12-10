@@ -1,0 +1,31 @@
+{
+  "trial_job": 360999,
+  "pair_job": 361000,
+  "pair_dependency": "afterok:360999",
+  "account": "research-user-b",
+  "reference_job": 295687,
+  "recording": "full C14",
+  "version": "original DARTsort 0.5.33",
+  "node": "compute-node-02",
+  "lupin_node_excluded": "compute-node-03",
+  "seed": 42,
+  "trials": 30,
+  "order": "sequential fresh processes",
+  "cpu_workers": 4,
+  "gpu": "1 NVIDIA RTX 5000 Ada for sorting",
+  "memory_gib": 64,
+  "pair_count": 435,
+  "accuracy_tolerance_samples": 30,
+  "repeatability_tolerance_samples": 1,
+  "remote_folder": "/shared/dartsort_original_c14_30_20261209/measurements",
+  "duplicate_check": "No prior 30-run original study found in shared records, accessible project output folders or active queue. The historical Slurm accounting database was unavailable.",
+  "environment": "The archived dependency lock matched pip freeze. The original worker SHA-256 matched the 295687 submission.",
+  "runtime_scope": "Fresh worker process wall time through sorting and export, excluding scoring and checksumming.",
+  "previous_jobs": [
+    360967,
+    360968
+  ],
+  "started_dubai": "2026-12-09T12:47:17+04:00",
+  "reference_runtime": "The 295687 worker and installed environment were staged on the allocated node. The study uses the full C14 recording already on Nabeel\u2019s account and checks its SHA-256 against the archived reference before running.",
+  "observed_gpu": "NVIDIA RTX 5000 Ada Generation, driver 570.195.03"
+}

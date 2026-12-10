@@ -1,0 +1,38 @@
+{
+  "dataset": "full C46",
+  "unit": 557,
+  "ground_truth": 6803,
+  "c14_rule_sha256": "a6df2c52bb55430f623d9632c49bc32982c07a3e149f8cf2afa065e0eacadbb0",
+  "keep_fitted_amplitude_strictly_above": 1.0,
+  "archive_sha256": "2c239788c248e107271809483b8efcc4038d832e15115def7a0650e8e7578219",
+  "input_sha256": "28a39b47b7c49a4d48b6641b54defd475f6373996a76d5d094657f24cf99eab5",
+  "truth_sha256": "a9d388d3bc45355ca75c105fbd2ec2218172d697e704cba378c294e4afd23313",
+  "native_exports_matched": [
+    1,
+    2
+  ],
+  "saved_events_sha256": "45d36842c0ae16f1c031fb25b04c127018274aa5d66c99e187ab7bba4cee52b6",
+  "total_flagged": 3215,
+  "before": {
+    "tp": 6634,
+    "fp": 27,
+    "fn": 169,
+    "accuracy": 0.971303074670571,
+    "precision": 0.9959465545713857,
+    "recall": 0.9751580185212406,
+    "f1": 0.9854426619132501
+  },
+  "after": {
+    "tp": 3446,
+    "fp": 0,
+    "fn": 3357,
+    "accuracy": 0.5065412318094958,
+    "precision": 1.0,
+    "recall": 0.5065412318094958,
+    "f1": 0.6724558493511562
+  },
+  "extra_spikes_removed": 27,
+  "known_matches_lost": 3188,
+  "accuracy_change_percentage_points": -46.47618428610751,
+  "job": "359982"
+}

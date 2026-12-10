@@ -1,0 +1,331 @@
+sorter,condition,recording,job,run,accuracy_percent,matched,extra,missed,runtime_seconds,runtime_scope,source_table
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,356078,1,35.606700450450454,5059,8780,369,1735.844078418002,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,351743,2,54.78090094513318,4463,2719,965,1771.094607359002,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,351887,3,30.807505545231102,5139,11253,289,1908.7669319228735,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,351941,4,43.989936638091685,4721,5304,707,2110.6168631610926,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,351976,5,46.14304343464741,4600,4541,828,2096.8630894420203,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352019,6,43.46003353828955,4665,5306,763,1967.3826993729454,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352044,7,34.98449879435067,5078,9087,350,1911.082175790798,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352096,8,46.358828315703825,4558,4404,870,1981.3171232531313,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352190,9,42.03335847791468,5015,6503,413,1879.6895518191159,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352447,10,37.037847298184204,5079,8285,349,1832.9652975369245,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352553,11,54.91202346041055,4494,2756,934,1882.925677916035,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352570,12,47.124248496993985,4703,4552,725,1857.2472167909145,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352585,13,54.671701790717506,4488,2781,940,1841.7994645189028,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352603,14,50.76556651922422,4476,3389,952,1803.29570103297,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352620,15,44.93316902076026,4740,5121,688,1802.0398699811194,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,352644,16,55.87336511428921,4571,2753,857,1712.454146047996,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355325,17,36.407452701244516,5061,8473,367,1854.092060605,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355405,18,37.40417856606042,4977,7878,451,2199.7799717589996,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355485,19,31.154220384334714,5123,11016,305,2156.0874893359996,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355541,20,42.4661271255797,4670,5569,758,2243.2795546459993,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355568,21,41.007840574975496,5021,6816,407,2229.72648329,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355622,22,47.53978986788724,4570,4185,858,2237.961955406001,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355653,23,46.07345184606368,4717,4810,711,2221.0823839250006,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355693,24,36.8138251524833,5070,8344,358,2198.7258211000008,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355731,25,47.395132055929565,4576,4227,852,2206.279451047001,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355772,26,45.15779092702169,4579,4712,849,2275.872919652,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355830,27,42.06041174485319,4985,6424,443,2162.3754671399984,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355923,28,46.0120199653662,4517,4389,911,2219.0596526120025,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,355968,29,37.920144371757274,5043,7871,385,1706.9269344959976,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, usual noise sampling",full C14,351441,30,42.314257479112385,4710,5703,718,1776.9930808200006,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,356080,1,37.16221191370297,5047,8153,381,1722.515160461,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,351728,2,41.105099196589606,5014,6770,414,5588.866003439063,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,351892,3,35.955216430150465,5042,8595,386,1880.6916997749358,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,351937,4,36.834815570782915,5053,8290,375,2116.0081464021932,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,351978,5,37.05990444689453,5042,8177,386,2022.3569694231264,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352017,6,37.298536152595005,5045,8098,383,1950.312585493084,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352047,7,37.079229751580186,5045,8178,383,1912.546726959059,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352094,8,45.262135922330096,4662,4872,766,2004.352289211005,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352192,9,50.733074601121174,4706,3848,722,1894.158637160901,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352419,10,37.02021681804864,5054,8224,374,1835.765348799061,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352554,11,37.30581446959609,5043,8090,385,1869.9442896510009,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352569,12,41.059006465340865,5017,6791,411,1835.244495796971,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352586,13,36.543298598634564,5085,8487,343,1828.018031660933,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352602,14,47.15601842579611,4709,4558,719,1781.3693031049334,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352621,15,41.126070991432066,5040,6827,388,1772.4716913742013,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,352643,16,36.32966875044909,5056,8489,372,1730.2240240620013,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355326,17,50.29604909032188,4672,3861,756,1874.3611644520001,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355404,18,40.942706216984966,5038,6877,390,2146.0767611369997,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355489,19,37.969527832252226,5034,7830,394,2238.0117204139997,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355537,20,37.03540796129316,5052,8213,376,2293.776360605999,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355570,21,39.643443584330285,5070,7361,358,2266.3735577629996,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355619,22,40.36410297537894,5033,7041,395,2209.3818403780006,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355654,23,36.896046852122986,5040,8232,388,2223.822482038,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355690,24,31.980892114895465,5155,10691,273,2225.5206258100006,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355733,25,37.44721831246759,5055,8071,373,2065.156392488003,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355771,26,40.413428411185,5044,7053,384,2240.880203812001,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355831,27,37.49164128092726,5046,8031,382,2146.4079714830004,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355922,28,36.412536756795525,5077,8515,351,2247.3921389829993,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,355969,29,37.2141065368157,5044,8126,384,1709.1834219789998,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, noise sampling seed 42",full C14,356008,30,37.6340083382966,5055,8004,373,1721.4923173819989,sort_seconds,../reports/sc2_c14_calibration_351441/accuracy_by_run.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,1,36.9666861484512,5060,8260,368,1817.8907012290001,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,2,36.9666861484512,5060,8260,368,1828.4502512960025,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,3,36.9666861484512,5060,8260,368,1705.94859030901,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,4,36.9666861484512,5060,8260,368,1701.76017859501,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,5,36.9666861484512,5060,8260,368,1708.4034625409986,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,6,36.9666861484512,5060,8260,368,1705.0998928719928,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,7,36.9666861484512,5060,8260,368,1698.2752121790109,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,8,36.9666861484512,5060,8260,368,1705.100820202002,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,9,36.9666861484512,5060,8260,368,1712.5242674530018,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,10,36.9666861484512,5060,8260,368,1717.6224678019935,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,11,36.9666861484512,5060,8260,368,1713.4571700180095,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,12,36.9666861484512,5060,8260,368,1713.7351624629955,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,13,36.9666861484512,5060,8260,368,1711.844003670005,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,14,36.9666861484512,5060,8260,368,1697.7025391350035,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,15,36.9666861484512,5060,8260,368,1718.2089315940102,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,16,36.9666861484512,5060,8260,368,1706.7321492099873,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,17,36.9666861484512,5060,8260,368,1701.4614429559879,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,18,36.9666861484512,5060,8260,368,1707.3410624230019,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,19,36.9666861484512,5060,8260,368,1696.6340817699966,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,20,36.9666861484512,5060,8260,368,1696.9061845770048,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,21,36.9666861484512,5060,8260,368,1704.853436475998,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,22,36.9666861484512,5060,8260,368,1701.7385042259993,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,23,36.9666861484512,5060,8260,368,1717.5326425810053,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,24,36.9666861484512,5060,8260,368,1707.6259284929984,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,25,36.9666861484512,5060,8260,368,1721.2319690139993,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,26,36.9666861484512,5060,8260,368,1708.077512763004,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,27,36.9666861484512,5060,8260,368,1752.3133189379878,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,28,36.9666861484512,5060,8260,368,1742.750548238997,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,29,36.9666861484512,5060,8260,368,1699.4114515429974,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+SpyKING CIRCUS 2,"CPU, fixed noise seed and deterministic detection",full C14,356890,30,36.9666861484512,5060,8260,368,1708.878552686001,reported trial wall time,../reports/sc2_c14_deterministic30_356890/runs.csv
+Lupin,CPU,full C14,358378,1,63.89653274628508,4644,1840,784,1253.470227735117,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,2,63.99589111453518,3738,413,1690,1245.3056545509025,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,3,58.12042624213635,4527,2361,901,1239.6038394770585,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,4,60.61422413793104,4500,1996,928,1253.3568409848958,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,5,72.72117962466488,4340,540,1088,1291.7176940441132,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,6,74.96402877697842,4168,132,1260,1249.9378721199464,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,7,63.96772398441848,4598,1760,830,1240.6545512019657,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,8,64.65273856578204,4580,1656,848,1231.4098751621787,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,9,61.64347249834328,4651,2117,777,1243.8457978230435,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,10,60.10314731552499,4545,2134,883,1267.8514242139645,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,11,55.605775266792214,4429,2537,999,1252.419439838035,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,12,73.47910421442427,4167,243,1261,1270.8486996751744,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,13,69.69944462593924,4267,694,1161,1258.8786620930769,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,14,63.717063547978015,4522,1669,906,1270.638112441171,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,15,69.69935463560523,4428,925,1000,1245.567014619941,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,16,61.492938802958975,4572,2007,856,1267.4852701819036,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,17,61.28463031586377,3473,239,1955,1270.1240980511066,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,18,66.78218679604922,3854,343,1574,1273.9734636920039,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,19,72.14148135177727,4120,283,1308,1319.0364753052127,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,20,61.1148878314072,4495,1927,933,1279.7626321411226,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,21,63.35838742740007,3709,426,1719,1276.7481409010943,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,22,70.38642109064645,3898,110,1530,1262.417900244007,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,23,58.205268935236006,4242,1860,1186,1265.2775673591532,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,24,70.8224115334207,4323,676,1105,1266.2064115351532,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,25,72.61521972132905,4065,170,1363,1257.4355251989327,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,26,68.61239119303636,4020,431,1408,1242.98004365596,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,27,75.3793965363328,4222,173,1206,1280.6884268780705,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,28,55.61064087061669,4599,2842,829,1267.5609305270482,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,29,71.92794720884609,4033,179,1395,1231.17080038297,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,CPU,full C14,358378,30,65.03486551871353,4570,1599,858,1251.6715406859294,reported trial wall time,../reports/lupin_c14_cpu30_358378/per_run.csv
+Lupin,GPU template scoring,full C14,358482,1,69.04114555011782,3809,89,1619,911.8206843018997,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,2,74.3193395397857,4231,265,1197,958.8394760801457,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,3,56.49118154090969,4260,2113,1168,909.5439918281045,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,4,62.79949558638083,4482,1709,946,950.0479486789554,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,5,70.73213657162971,4019,254,1409,953.146735397866,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,6,64.86907289455061,4583,1637,845,898.7500238378998,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,7,70.75190460417356,4272,610,1156,970.4110764788929,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,8,72.43675099866844,4352,580,1076,916.3528879089281,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,9,75.50329592018528,4238,185,1190,925.8124963599257,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,10,60.74555585035819,4579,2110,849,934.8015849411022,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,11,63.55036171396773,4568,1760,860,897.71739582601,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,12,66.24655946689845,4573,1475,855,917.2461904389784,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,13,62.017400761283305,4562,1928,866,886.0693821469322,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,14,69.95179432244242,3918,173,1510,968.8559112418443,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,15,73.91695128527773,4112,135,1316,936.9851930609439,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,16,57.47752311004179,4539,2469,889,956.0661585039925,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,17,70.01965923984272,4274,676,1154,971.8043462531641,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,18,70.21207706006152,4337,749,1091,959.4815476720687,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,19,66.62595952547103,3819,304,1609,964.0833494919352,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,20,62.8961205058974,4426,1609,1002,916.9098146359902,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,21,70.99687961898505,4323,661,1105,952.894702267833,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,22,63.0515977313598,4558,1801,870,922.5576677750796,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,23,62.6552053486151,4592,1901,836,922.2922385779675,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,24,53.535980148883375,4315,2632,1113,931.7440936320927,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,25,70.27885633603952,3982,238,1446,966.0324813700281,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,26,51.85993111366246,4517,3282,911,976.109703900991,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,27,58.5182351440959,4589,2414,839,924.2259066388942,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,28,64.92455418381344,4733,1862,695,903.1194155961275,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,29,69.57475531555856,4123,498,1305,969.6506744590588,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+Lupin,GPU template scoring,full C14,358482,30,48.74195435927443,4165,3117,1263,963.1539538179059,reported trial wall time,../reports/lupin_c14_gpu30_358482/per_run.csv
+TDC 2,CPU detection,full C14,358189,1,64.24596172118908,4733,1939,695,404.64885664894246,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,2,65.78073089700996,4554,1495,874,423.229015695164,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,3,62.64100862641009,4720,2107,708,423.13649158901535,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,4,65.0909592061742,4723,1828,705,416.5615639279131,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,5,62.02731092436975,4724,2188,704,419.10997802903876,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,6,63.056973375638016,4571,1821,857,421.96401287801564,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,7,65.83474337281444,4669,1664,759,420.9057843920309,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,8,65.19329164297896,4587,1608,841,411.5464641889557,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,9,65.01396648044692,4655,1732,773,430.6661043311469,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,10,68.37779379956741,4742,1507,686,415.33465250302106,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,11,65.88564692012969,4471,1358,957,415.9355967049487,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,12,66.14240777809552,4626,1566,802,427.1476449579932,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,13,63.448560804296925,4607,1833,821,423.8026361349039,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,14,62.76493914945986,4590,1885,838,425.22096832399257,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,15,66.31160346541685,4669,1613,759,411.157795795938,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,16,64.62482946793997,4737,1902,691,407.82052257913165,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,17,63.8447728214335,4623,1813,805,411.0864464379847,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,18,63.502138816061816,4602,1819,826,428.66738498816267,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,19,64.15170738291268,4753,1981,675,417.74064543796703,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,20,63.931482248929406,4628,1811,800,416.1743445629254,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,21,63.05253258094854,4693,2015,735,429.51959784980863,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,22,64.04368524222906,4574,1714,854,416.088546148967,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,23,65.36778201327121,4630,1655,798,426.65576606895775,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,24,64.51795306757138,4564,1646,864,424.06338306097314,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,25,63.55697255336845,4585,1786,843,427.9747855090536,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,26,65.03838101884159,4660,1737,768,414.9451723359525,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,27,65.80909223797691,4502,1413,926,436.1501819519326,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,28,67.45337995337995,4630,1436,798,427.3153987880796,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,29,64.53079785035139,4683,1829,745,419.47050449391827,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,CPU detection,full C14,358189,30,65.00070992474798,4578,1615,850,415.2121483220253,reported trial wall time,../reports/tdc2_c14_matched_358189/per_run.csv
+TDC 2,GPU detection,full C14,356852,1,65.96968846477688,4701,1698,727,442.5575959889684,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,2,67.2769884282994,4593,1399,835,427.8756122600753,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,3,66.00478805802,4687,1673,741,431.23352690413594,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,4,66.76128299744536,4704,1618,724,461.2001561860088,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,5,64.30525164113786,4702,1884,726,481.7005461258814,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,6,66.38422205989774,4544,1417,884,465.32122271484695,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,7,63.34366159234811,4702,1995,726,454.3491217610426,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,8,64.57861990950227,4567,1644,861,457.02422341005877,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,9,66.41044234952864,4579,1467,849,462.8525568128098,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,10,64.69500924214418,4550,1605,878,463.4907303820364,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,11,63.22364002686367,4707,2017,721,470.8924187270459,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,12,65.11726476405765,4609,1650,819,459.62125555519015,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,13,51.57788719785139,4609,3508,819,471.5331137578469,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,14,66.59580498866214,4699,1628,729,457.72953329398297,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,15,68.14923189465983,4658,1407,770,452.6899725298863,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,16,63.567415730337075,4526,1692,902,472.76959509192966,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,17,63.58176358176358,4658,1898,770,456.37727724807337,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,18,65.1895126816757,4575,1590,853,461.1127626518719,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,19,70.62129728087498,4649,1155,779,453.77016301988624,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,20,64.84915582618322,4686,1798,742,466.19966652593575,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,21,67.14854698333087,4552,1351,876,462.60382636403665,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,22,67.0860737775236,4692,1566,736,458.96003284305334,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,23,67.68266005541783,4641,1429,787,450.9259333650116,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,24,63.93666393666394,4684,1898,744,462.1855945829302,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,25,62.56025709694697,4672,2040,756,474.9049930628389,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,26,62.94702877117505,4682,2010,746,465.9481922679115,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,27,65.29640848117698,4527,1505,901,461.7140630639624,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,28,52.09817026405171,4755,3699,673,454.96527118305676,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,29,65.42697754255471,4574,1563,854,450.77374129905365,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+TDC 2,GPU detection,full C14,356852,30,65.09660132562402,4616,1663,812,467.45869547477923,reported trial wall time,../reports/tdc2_c14_gpu_30_356852/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,1,75.92859718716191,4211,118,1217,2020.7081097199116,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,2,79.33031674208145,4383,97,1045,1900.4273680229671,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,3,74.96315703291305,4578,679,850,1894.883784876205,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,4,79.50998185117967,4381,82,1047,1997.6615601868834,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,5,79.08269631688673,4552,328,876,1891.8403912268113,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,6,75.1414309484193,4516,582,912,2030.0020578759722,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,7,77.83010324216627,4297,93,1131,1956.504280419089,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,8,83.06697791344945,4626,141,802,1983.353406433016,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,9,83.10700706137969,4590,95,838,1905.618112346856,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,10,81.4585079631182,4859,537,569,1937.5735256299376,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,11,67.4435542607429,3704,64,1724,1947.3379834331572,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,12,76.6123670212766,4609,588,819,1954.5048892179038,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,13,76.64485641584878,4217,74,1211,1912.3766319788992,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,14,81.15812119039082,4527,150,901,1931.5023505031131,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,15,76.05608484630595,4231,135,1197,1955.90554258693,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,16,82.69991401547722,4809,387,619,1905.5877259019762,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,17,80.72916666666666,4495,140,933,1892.262087824056,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,18,73.03636363636363,4017,72,1411,1928.1478993271012,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,19,78.41218053289832,4326,89,1102,1907.4191960899625,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,20,82.51167618059159,4770,353,658,1950.0219834519085,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,21,83.29507328271234,4717,235,711,1938.1768692950718,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,22,81.60840365076632,4739,379,689,1914.5462021559943,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,23,64.31031357621896,3548,89,1880,1936.629021990113,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,24,76.51938683498646,4243,117,1185,1977.8616177360527,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,25,74.9145222242217,4163,129,1265,1906.5510278851725,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,26,72.06228499004165,3980,95,1448,1913.3242694791406,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,27,84.3205574912892,4840,312,588,1933.8229494350962,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,28,79.63367501260292,4739,523,689,1955.639546785038,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,29,74.08074981975487,4110,120,1318,1921.6476665579248,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+DARTsort,Original CPU + GPU,full C14,360999,30,71.69331395348837,3946,76,1482,1926.6843573451042,reported trial wall time,../reports/dartsort_c14_original30_360999/per_run.csv
+SpikeSift,CPU initial study,full C14,351348,1,2.503364737550471,279,5717,5149,124.67781930905767,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,2,2.503364737550471,279,5717,5149,124.68728567799553,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,3,2.503364737550471,279,5717,5149,124.67950649000704,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,4,2.503364737550471,279,5717,5149,124.68014722317457,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,5,2.503364737550471,279,5717,5149,124.67831574101001,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,6,2.503364737550471,279,5717,5149,124.69097171002068,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,7,2.503364737550471,279,5717,5149,113.32158795697615,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,8,2.503364737550471,279,5717,5149,113.33657515607774,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,9,2.503364737550471,279,5717,5149,113.31196066713892,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,10,2.503364737550471,279,5717,5149,113.3206494890619,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,11,2.503364737550471,279,5717,5149,113.31397760100663,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,12,2.503364737550471,279,5717,5149,113.32589422911406,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,13,2.503364737550471,279,5717,5149,112.92684608208947,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,14,2.503364737550471,279,5717,5149,112.94469155394472,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,15,2.503364737550471,279,5717,5149,112.92956705600955,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,16,2.503364737550471,279,5717,5149,112.93823438300751,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,17,2.503364737550471,279,5717,5149,112.94254440488294,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,18,2.503364737550471,279,5717,5149,112.93641748582013,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,19,2.503364737550471,279,5717,5149,112.98816991620697,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,20,2.503364737550471,279,5717,5149,112.96047321194783,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,21,2.503364737550471,279,5717,5149,112.96022076904774,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,22,2.503364737550471,279,5717,5149,112.9636262608692,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,23,2.503364737550471,279,5717,5149,112.96941050095484,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,24,2.503364737550471,279,5717,5149,112.96904271095991,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,25,2.503364737550471,279,5717,5149,112.91850368701853,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,26,2.503364737550471,279,5717,5149,112.91390036488883,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,27,2.503364737550471,279,5717,5149,112.92397712194361,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,28,2.503364737550471,279,5717,5149,112.90451812907122,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,29,2.503364737550471,279,5717,5149,112.91509585501626,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU initial study,full C14,351348,30,2.503364737550471,279,5717,5149,112.92499902215786,concurrent execution,../reports/spikesift_c14_30_cpu_351348/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,1,2.503364737550471,279,5717,5149,110.97205675696023,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,2,2.503364737550471,279,5717,5149,110.97023629606701,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,3,2.503364737550471,279,5717,5149,110.98347553401254,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,4,2.503364737550471,279,5717,5149,110.98745543300174,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,5,2.503364737550471,279,5717,5149,110.96511398605071,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,6,2.503364737550471,279,5717,5149,110.973432472907,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,7,2.503364737550471,279,5717,5149,111.61086831707507,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,8,2.503364737550471,279,5717,5149,111.64022103277966,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,9,2.503364737550471,279,5717,5149,111.62241788487881,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,10,2.503364737550471,279,5717,5149,111.62127869785763,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,11,2.503364737550471,279,5717,5149,111.62586856796406,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,12,2.503364737550471,279,5717,5149,111.62717763986439,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,13,2.503364737550471,279,5717,5149,112.84014360187575,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,14,2.503364737550471,279,5717,5149,112.8298959529493,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,15,2.503364737550471,279,5717,5149,112.83297031791881,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,16,2.503364737550471,279,5717,5149,112.8291837722063,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,17,2.503364737550471,279,5717,5149,112.83915432682261,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,18,2.503364737550471,279,5717,5149,112.84196915989742,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,19,2.503364737550471,279,5717,5149,112.38414355600253,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,20,2.503364737550471,279,5717,5149,112.37534988601692,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,21,2.503364737550471,279,5717,5149,112.386039046105,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,22,2.503364737550471,279,5717,5149,112.38185497513041,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,23,2.503364737550471,279,5717,5149,112.39044776000082,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,24,2.503364737550471,279,5717,5149,112.39534898311831,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,25,2.503364737550471,279,5717,5149,110.55172941205092,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,26,2.503364737550471,279,5717,5149,110.56042278395034,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,27,2.503364737550471,279,5717,5149,110.56008547684178,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,28,2.503364737550471,279,5717,5149,110.56230990821496,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,29,2.503364737550471,279,5717,5149,110.55363252409734,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,CPU matched control,full C14,351397,30,2.503364737550471,279,5717,5149,110.57259201211855,concurrent execution,../reports/spikesift_c14_30_cpu_351397/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,1,2.503364737550471,279,5717,5149,83.02025851397775,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,2,2.503364737550471,279,5717,5149,83.02860532188788,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,3,2.503364737550471,279,5717,5149,83.01642011408694,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,4,2.503364737550471,279,5717,5149,83.02653244300745,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,5,2.503364737550471,279,5717,5149,83.01193741103634,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,6,2.503364737550471,279,5717,5149,81.02779866103083,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,7,2.503364737550471,279,5717,5149,81.0161487411242,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,8,2.503364737550471,279,5717,5149,80.87034422694705,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,9,2.503364737550471,279,5717,5149,80.88571540405974,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,10,2.503364737550471,279,5717,5149,80.87494411389343,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,11,2.503364737550471,279,5717,5149,80.86373649793677,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,12,2.503364737550471,279,5717,5149,80.85902789584361,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,13,2.503364737550471,279,5717,5149,80.86407635407522,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,14,2.503364737550471,279,5717,5149,80.82692625303753,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,15,2.503364737550471,279,5717,5149,80.85710444720462,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,16,2.503364737550471,279,5717,5149,80.72938787005842,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,17,2.503364737550471,279,5717,5149,80.72375405905768,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,18,2.503364737550471,279,5717,5149,80.73039001692086,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,19,2.503364737550471,279,5717,5149,80.7366647568997,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,20,2.503364737550471,279,5717,5149,80.73384394403547,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,21,2.503364737550471,279,5717,5149,80.62601496721618,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,22,2.503364737550471,279,5717,5149,80.62078647804447,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,23,2.503364737550471,279,5717,5149,80.61522550391965,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,24,2.503364737550471,279,5717,5149,80.642185223056,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,25,2.503364737550471,279,5717,5149,80.59267612802796,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,26,2.503364737550471,279,5717,5149,80.65328066796064,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,27,2.503364737550471,279,5717,5149,80.75035676197149,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,28,2.503364737550471,279,5717,5149,80.75056180683896,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,29,2.503364737550471,279,5717,5149,80.73025233810768,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv
+SpikeSift,GPU bandpass filter,full C14,351393,30,2.503364737550471,279,5717,5149,80.69497511791997,concurrent execution,../reports/spikesift_c14_30_gpu_351393/accuracy_by_run.csv

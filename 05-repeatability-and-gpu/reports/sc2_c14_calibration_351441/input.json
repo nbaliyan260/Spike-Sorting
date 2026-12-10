@@ -1,0 +1,11 @@
+{
+  "versions": {
+    "spikeinterface": "0.105.4",
+    "torch": "2.6.0+cpu"
+  },
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "frames": 32401361,
+  "ground_truth": 5428,
+  "sampling_hz": 30000,
+  "node": "compute-node-05"
+}

@@ -1,0 +1,27 @@
+{
+  "original_filter_params": {
+    "freq_min": 150,
+    "freq_max": 7000,
+    "ftype": "bessel",
+    "filter_order": 2
+  },
+  "version": "0.105.4",
+  "torch": "2.6.0+cpu",
+  "archive_job": "325127",
+  "worker_source_sha256": "b15f96051b25c57e9073918aa05caf8d04ca2ec0a0caf7273566beb5ed35db0b",
+  "code_sha256": {
+    "detection.py": "25e38d0422362c98379ba3423778f912c4c842e1bd11c61af3f6ef932180d17a",
+    "whitening.py": "48ef30a81c3cc2a6dc0e4e9c866e7610e232d4a46ece8d6cd947d61c00f9c03c",
+    "sorter.py": "4b35aad733353c4672fb136f6b59b5922bf2735556d17f9f192c713690a221e5",
+    "__init__.py": "2e291146b229a666fd6142a35fde0cebea3d93340317a43685b8b44290c98a6d",
+    "motion.py": "d18b7629611cddc3b7960d62157eb60a82c9c2dee50e1c44c2a15dcbe827d606",
+    "preprocessing.py": "7970d83b87d7aa8b2548ce2443aa303ab05af0149e4d25f3da4180effe023777",
+    "matching.py": "f8d8fea382c7d03614c782f509acda7608573b13c0b09bcb3d7ea0331c67a2db",
+    "recording.py": "e74490f177d0fe48bd367cee8a93fc71f09a66ba8d110f37b06da14c2c2f5296",
+    "clustering.py": "7ae1fd3e92f6f4e39644bd3c3c236e72d1c8f9ee6ae18b4b6b737a8b440e4ea0",
+    "cleaning.py": "fa559462c48231894b93cf7634c14a55f52fadcd4774d063ed4c818cf4efb551"
+  },
+  "original_filter_and_median_exact_on_3_windows": true,
+  "frames": 32401361,
+  "input_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2"
+}

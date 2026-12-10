@@ -1,0 +1,3 @@
+~/frontier_lab_spikesift_bandpass_20261204/filter.cu: OK
+~/frontier_lab_spikesift_bandpass_20261204/compare.py: OK
+~/frontier_lab_spikesift_bandpass_20261204/run-351256/filter.so: OK

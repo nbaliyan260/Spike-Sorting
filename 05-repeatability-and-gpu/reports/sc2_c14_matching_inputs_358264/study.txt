@@ -1,0 +1,23 @@
+SpyKING CIRCUS 2 on full C14, 8 December 2026
+
+This CPU study compares the archived TorchBCI port with the original sorter
+using seed 42 and deterministic detection. The recording has 5,428 known
+spikes from one neuron. Each test uses the whole recording.
+
+HPC directory
+~/frontier_lab_sc2_full_matching_inputs_20261208
+
+Job     Matcher    Corrected signal    Learned spike shapes
+358264  Original   Original            Original (full sorter)
+358265  TorchBCI   TorchBCI            TorchBCI (full sorter)
+358266  TorchBCI   Original            Original
+358267  Original   TorchBCI            TorchBCI
+358268  Original   TorchBCI            Original
+358269  Original   Original            TorchBCI
+
+Jobs 358264 and 358265 capture the inputs to template matching and check
+the final spike output against the saved runs. The other four jobs replay
+matching with those inputs. A comparison between matchers uses the same
+signal and the same shapes. A comparison between inputs keeps the matcher
+fixed and changes either the signal or the learned shapes. All replay
+scores describe the matching stage before the final merge.

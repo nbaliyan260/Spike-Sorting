@@ -1,0 +1,2 @@
+name, uuid, driver_version, memory.total [MiB], compute_mode
+NVIDIA RTX 5000 Ada Generation, GPU-7e0aa123-0c50-0cb6-a4b3-c7c19a8afead, 570.195.03, 32760 MiB, Default

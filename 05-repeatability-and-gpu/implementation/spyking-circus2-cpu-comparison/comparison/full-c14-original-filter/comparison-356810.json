@@ -1,0 +1,52 @@
+{
+  "job": 356810,
+  "known_neuron_accuracy_tolerance_samples": 30,
+  "runs": [
+    {
+      "run": 1,
+      "score": {
+        "matched_unit": 157,
+        "tp": 5040,
+        "fp": 7280,
+        "fn": 388,
+        "accuracy": 0.39660056657223797
+      },
+      "output_sha256": {
+        "spike_times": "129527cb2243c3f50758aab9fdba9e78f20338a1aa13f36fa1b02b1016858808",
+        "spike_clusters": "bb264f29b0405fe720567e898ae35b29bbd5933908922c3aa5118cd76cf468e4"
+      },
+      "exactly_matches_usual_port": true,
+      "spikes": 873066,
+      "groups": 273
+    },
+    {
+      "run": 2,
+      "score": {
+        "matched_unit": 157,
+        "tp": 5040,
+        "fp": 7280,
+        "fn": 388,
+        "accuracy": 0.39660056657223797
+      },
+      "output_sha256": {
+        "spike_times": "129527cb2243c3f50758aab9fdba9e78f20338a1aa13f36fa1b02b1016858808",
+        "spike_clusters": "bb264f29b0405fe720567e898ae35b29bbd5933908922c3aa5118cd76cf468e4"
+      },
+      "exactly_matches_usual_port": true,
+      "spikes": 873066,
+      "groups": 273
+    }
+  ],
+  "original_pct": [
+    49.23852423852424,
+    44.695518958253544
+  ],
+  "usual_port_pct": [
+    39.6600566572238,
+    39.6600566572238
+  ],
+  "controlled_original_pct": [
+    36.9666861484512,
+    36.9666861484512
+  ]
+}

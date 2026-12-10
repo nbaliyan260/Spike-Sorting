@@ -1,0 +1,268 @@
+{
+  "c14": {
+    "original": {
+      "archive": "c14_full_spykingcircus2_292575",
+      "runs": [
+        {
+          "run": 1,
+          "spikes": 848930,
+          "units": 286,
+          "matched_unit": 54,
+          "tp": 4591,
+          "fp": 3896,
+          "fn": 837,
+          "accuracy": 0.4923852423852424
+        },
+        {
+          "run": 2,
+          "spikes": 830244,
+          "units": 275,
+          "matched_unit": 39,
+          "tp": 4668,
+          "fp": 5016,
+          "fn": 760,
+          "accuracy": 0.44695518958253544
+        }
+      ],
+      "within_version": {
+        "pooled_f1": 0.8227223623043234,
+        "paired_f1": 0.7563225626945496,
+        "recovery": 0.29233511586452765,
+        "repeatability": 0.5840075438844956
+      },
+      "exact_times_and_labels": false,
+      "against_port": [
+        {
+          "original_run": 1,
+          "port_run": 1,
+          "pooled_f1": 0.7749483738638185,
+          "paired_f1": 0.6853460669517517,
+          "recovery": 0.24686940966010734,
+          "repeatability": 0.5278758654175073
+        },
+        {
+          "original_run": 1,
+          "port_run": 2,
+          "pooled_f1": 0.7749483738638185,
+          "paired_f1": 0.6853460669517517,
+          "recovery": 0.24686940966010734,
+          "repeatability": 0.5278758654175073
+        },
+        {
+          "original_run": 2,
+          "port_run": 1,
+          "pooled_f1": 0.8313659874010015,
+          "paired_f1": 0.7811013460159302,
+          "recovery": 0.30656934306569344,
+          "repeatability": 0.6013414731128498
+        },
+        {
+          "original_run": 2,
+          "port_run": 2,
+          "pooled_f1": 0.8313659874010015,
+          "paired_f1": 0.7811013460159302,
+          "recovery": 0.30656934306569344,
+          "repeatability": 0.6013414731128498
+        }
+      ]
+    },
+    "port": {
+      "archive": "c14_full_sc2_port_325127",
+      "runs": [
+        {
+          "run": 1,
+          "spikes": 873066,
+          "units": 273,
+          "matched_unit": 157,
+          "tp": 5040,
+          "fp": 7280,
+          "fn": 388,
+          "accuracy": 0.39660056657223797
+        },
+        {
+          "run": 2,
+          "spikes": 873066,
+          "units": 273,
+          "matched_unit": 157,
+          "tp": 5040,
+          "fp": 7280,
+          "fn": 388,
+          "accuracy": 0.39660056657223797
+        }
+      ],
+      "within_version": {
+        "pooled_f1": 1.0,
+        "paired_f1": 1.0,
+        "recovery": 1.0,
+        "repeatability": 1.0
+      },
+      "exact_times_and_labels": true
+    },
+    "controlled_original": {
+      "archive": "c14_full_spykingcircus2_seeded_parallel_293029",
+      "runs": [
+        {
+          "run": 1,
+          "spikes": 872501,
+          "units": 279,
+          "matched_unit": 34,
+          "tp": 5060,
+          "fp": 8260,
+          "fn": 368,
+          "accuracy": 0.369666861484512
+        },
+        {
+          "run": 2,
+          "spikes": 872501,
+          "units": 279,
+          "matched_unit": 34,
+          "tp": 5060,
+          "fp": 8260,
+          "fn": 368,
+          "accuracy": 0.369666861484512
+        }
+      ],
+      "within_version": {
+        "pooled_f1": 1.0,
+        "paired_f1": 1.0,
+        "recovery": 1.0,
+        "repeatability": 1.0
+      },
+      "exact_times_and_labels": true,
+      "against_port": [
+        {
+          "original_run": 1,
+          "port_run": 1,
+          "pooled_f1": 0.9232484344628421,
+          "paired_f1": 0.9051365852355957,
+          "recovery": 0.4601449275362319,
+          "repeatability": 0.7307622920012995
+        },
+        {
+          "original_run": 1,
+          "port_run": 2,
+          "pooled_f1": 0.9232484344628421,
+          "paired_f1": 0.9051365852355957,
+          "recovery": 0.4601449275362319,
+          "repeatability": 0.7307622920012995
+        },
+        {
+          "original_run": 2,
+          "port_run": 1,
+          "pooled_f1": 0.9232484344628421,
+          "paired_f1": 0.9051365852355957,
+          "recovery": 0.4601449275362319,
+          "repeatability": 0.7307622920012995
+        },
+        {
+          "original_run": 2,
+          "port_run": 2,
+          "pooled_f1": 0.9232484344628421,
+          "paired_f1": 0.9051365852355957,
+          "recovery": 0.4601449275362319,
+          "repeatability": 0.7307622920012995
+        }
+      ]
+    }
+  },
+  "c46": {
+    "original": {
+      "archive": "c46_full_spykingcircus2_original_330391",
+      "runs": [
+        {
+          "run": 1,
+          "spikes": 1234711,
+          "units": 302,
+          "matched_unit": 549,
+          "tp": 6623,
+          "fp": 25,
+          "fn": 180,
+          "accuracy": 0.9699765670767428
+        },
+        {
+          "run": 2,
+          "spikes": 1269237,
+          "units": 302,
+          "matched_unit": 557,
+          "tp": 6623,
+          "fp": 32,
+          "fn": 180,
+          "accuracy": 0.968983174835406
+        }
+      ],
+      "within_version": {
+        "pooled_f1": 0.8500735638280028,
+        "paired_f1": 0.8156957626342773,
+        "recovery": 0.2152317880794702,
+        "repeatability": 0.5823857330510996
+      },
+      "exact_times_and_labels": false,
+      "against_port": [
+        {
+          "original_run": 1,
+          "port_run": 1,
+          "pooled_f1": 0.7900445875621024,
+          "paired_f1": 0.7569206953048706,
+          "recovery": 0.20205479452054795,
+          "repeatability": 0.5415991134425879
+        },
+        {
+          "original_run": 1,
+          "port_run": 2,
+          "pooled_f1": 0.7900445875621024,
+          "paired_f1": 0.7569206953048706,
+          "recovery": 0.20205479452054795,
+          "repeatability": 0.5415991134425879
+        },
+        {
+          "original_run": 2,
+          "port_run": 1,
+          "pooled_f1": 0.7993673863461404,
+          "paired_f1": 0.7714480757713318,
+          "recovery": 0.20205479452054795,
+          "repeatability": 0.5492746253859799
+        },
+        {
+          "original_run": 2,
+          "port_run": 2,
+          "pooled_f1": 0.7993673863461404,
+          "paired_f1": 0.7714480757713318,
+          "recovery": 0.20205479452054795,
+          "repeatability": 0.5492746253859799
+        }
+      ]
+    },
+    "port": {
+      "archive": "c46_full_sc2_port_326146",
+      "runs": [
+        {
+          "run": 1,
+          "spikes": 1309272,
+          "units": 282,
+          "matched_unit": 557,
+          "tp": 6634,
+          "fp": 27,
+          "fn": 169,
+          "accuracy": 0.971303074670571
+        },
+        {
+          "run": 2,
+          "spikes": 1309272,
+          "units": 282,
+          "matched_unit": 557,
+          "tp": 6634,
+          "fp": 27,
+          "fn": 169,
+          "accuracy": 0.971303074670571
+        }
+      ],
+      "within_version": {
+        "pooled_f1": 1.0,
+        "paired_f1": 1.0,
+        "recovery": 1.0,
+        "repeatability": 1.0
+      },
+      "exact_times_and_labels": true
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "dataset": "C46",
+  "source_dataset": "Marques-Smith et al., CRCNS spe-1, doi:10.6080/K0J67F4T",
+  "source_documentation": "https://github.com/kampff-lab/sc.io/tree/master/Paired%20Recordings",
+  "source_folder": "https://drive.google.com/drive/folders/19Zs7_9h2r586k0-ob7wws318f7L86EkY",
+  "raw_download_url": "https://drive.usercontent.google.com/download?id=1lWjNaxEWPzOklxEv3JxvBPFYCzf221ad&export=download&confirm=t",
+  "sampling_frequency_hz": 30000,
+  "n_channels": 384,
+  "connected_channels": 374,
+  "data_dtype": "<i2",
+  "full_samples_per_channel": 24301032,
+  "ground_truth_clock": "Extracellular Neuropixels sample indices at 30 kHz",
+  "ground_truth_neurons": 1,
+  "metadata_sha256": {
+    "chanMap.mat": "d18486b0d7634fc139fec90b10ef1aea0424ec7d70b1f9a07eeebd0848a921a1",
+    "c46_expt_meta.csv": "d2f43030c9ce9ece89b56ce9a9c5a41da29d217ca928b25b3ec55d0188d2070f",
+    "c46_extracellular_spikes.npy": "a9d388d3bc45355ca75c105fbd2ec2218172d697e704cba378c294e4afd23313"
+  },
+  "windows": {
+    "first30s": {
+      "raw_file": "data/c46/c46_npx_first30s.bin",
+      "start_sample": 0,
+      "n_samples_per_channel": 900000,
+      "expected_bytes": 691200000,
+      "ground_truth_count": 227,
+      "sha256": "2f549e6868d63d1c4fc23b17d42a2cd4537b539f142cb406a02f1df4176a74ec"
+    },
+    "full": {
+      "raw_file": "data/c46/c46_npx_raw.bin",
+      "start_sample": 0,
+      "n_samples_per_channel": 24301032,
+      "expected_bytes": 18663192576,
+      "ground_truth_count": 6803,
+      "sha256": "28a39b47b7c49a4d48b6641b54defd475f6373996a76d5d094657f24cf99eab5"
+    }
+  },
+  "probe_file": "data/c46/chanMap.mat",
+  "metadata_file": "data/c46/c46_expt_meta.csv",
+  "ground_truth_file": "data/c46/c46_extracellular_spikes.npy"
+}

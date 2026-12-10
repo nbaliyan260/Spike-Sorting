@@ -1,0 +1,12 @@
+{
+  "frames": 32401361,
+  "channels": 374,
+  "values": 12118109014,
+  "different_values": 11656569657,
+  "maximum_absolute_difference": 6.866455078125e-05,
+  "rms_difference": 8.859444538185708e-07,
+  "reference_rms": 1.0123249903269012,
+  "relative_rms_difference": 8.751581382303726e-07,
+  "corrected_reference_sha256": "246e5fd20f7a4017be18a6513e29c5efb795e73fb6e775562ca00c8f12389ad7",
+  "corrected_port_sha256": "d88699423e4e8470bd0ba6ade723ad870d74fc073bc4d11583eedfdcfa6bd9db"
+}

@@ -1,0 +1,29 @@
+{
+  "condition": "usual",
+  "run": 1,
+  "accuracy": {
+    "matched_unit": 35,
+    "tp": 5063,
+    "fp": 8187,
+    "fn": 365,
+    "accuracy": 0.3718692618435549,
+    "precision": 0.3821132075471698,
+    "recall": 0.932756079587325,
+    "f1": 0.5421351322411393,
+    "ground_truth_spikes": 5428,
+    "total_sorted_spikes": 865733,
+    "total_sorted_units": 275
+  },
+  "original_seed": 42,
+  "calibration_seed": 42,
+  "data_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "versions": {
+    "spikeinterface": "0.105.4",
+    "torch": "2.6.0+cpu"
+  },
+  "ground_truth": 5428,
+  "node": "compute-node-05",
+  "job": "356753",
+  "spike_times_sha256": "855b295b58b4cb47bb0a5f704e887ece6ed19e1df59474186e70de6738b99d5c",
+  "spike_clusters_sha256": "4209d8ccf6c6b66f281311b6c21be8394fa8f4b8bd5754092bbaa10ceec6b16c"
+}

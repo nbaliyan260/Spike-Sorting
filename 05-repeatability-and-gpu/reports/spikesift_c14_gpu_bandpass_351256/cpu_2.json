@@ -1,0 +1,20 @@
+{
+  "job": "351256",
+  "node": "compute-node-03",
+  "mode": "cpu",
+  "filter_seconds": 45.71179606765509,
+  "sort_and_export_seconds": 114.74771646107547,
+  "calls": 109,
+  "values": 12118082460,
+  "exact_saved_baseline": true,
+  "groups": 3,
+  "spikes": 10320,
+  "output_sha256": "6fb3859ec7921972e4b9e5105623d5ce153fe247024676fb2b12effe44a14685",
+  "best_unit": {
+    "unit": 24,
+    "matched": 279,
+    "extra": 5717,
+    "missed": 5149,
+    "accuracy": 0.02503364737550471
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "job_id": 356810,
+  "cluster": "compute-cluster",
+  "directory": "~/frontier_lab_sc2_port/full-c14-original-filter-LyTAVEMK",
+  "node": "compute-node-01",
+  "window": "full C14",
+  "seed": 42,
+  "runs": 2,
+  "cpu_workers_per_run": 4,
+  "change": "SpikeInterface 0.105.4 bandpass in both motion calibration and main signal path, followed by the existing TorchBCI median reference",
+  "reference_archive_jobs": {
+    "original": "c14_full_spykingcircus2_292575",
+    "port": "c14_full_sc2_port_325127",
+    "controlled_original": "c14_full_spykingcircus2_seeded_parallel_293029"
+  },
+  "baseline_accuracy_percent": {
+    "original": [
+      49.23852423852424,
+      44.695518958253544
+    ],
+    "port": [
+      39.6600566572238,
+      39.6600566572238
+    ],
+    "controlled_original": [
+      36.9666861484512,
+      36.9666861484512
+    ]
+  }
+}

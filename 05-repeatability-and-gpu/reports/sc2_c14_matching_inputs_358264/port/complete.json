@@ -1,0 +1,11 @@
+{
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "bank_sha256": "ca73569064dbbd03b5726b8c57c5191ba7a865812107114cee7af944cc0734ed",
+  "cluster_sha256": "3844055fc060cfdc43422888f1dc3a9b7e7c1fdb6d4ac2074bb6c63cb7130cd4",
+  "native_spikes_sha256": "1a5329a573c730d268cfa2a532175919ba1e5c6109c8443fecdee1910223e716",
+  "validated_against_archive": {
+    "corrected_sha256": "d88699423e4e8470bd0ba6ade723ad870d74fc073bc4d11583eedfdcfa6bd9db",
+    "archived_native_sha256": "74680c1f496d09e5f26eee08efe48b7a36823875e46e7742b1dd0e05068cb1c2"
+  },
+  "job": "358265"
+}

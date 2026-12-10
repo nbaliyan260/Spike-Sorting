@@ -1,0 +1,19 @@
+{
+  "scipy": "1.15.3",
+  "torch": "2.11.0",
+  "raw_prefix_sha256": "c3db4080279f923504cf376356ea862288daba1ac94fd31bc36fab7d35c1fdc9",
+  "bandpass": {
+    "values": 11220000,
+    "changed": 49,
+    "max_abs": 4.76837158203125e-07,
+    "first_observed": {
+      "sample": 1293,
+      "connected_channel_index": 223,
+      "raw_channel": 229,
+      "reference": -0.02067510224878788,
+      "port": -0.02067510038614273
+    }
+  },
+  "after_reference": 8,
+  "port_median_recreated_exactly": true
+}

@@ -1,0 +1,27 @@
+{
+  "algorithm": "Original SpikeSift 0.1.1",
+  "recording": "full C14",
+  "job": "351397",
+  "node": "compute-node-06",
+  "cpu_runs": 30,
+  "python_numpy_seed": 42,
+  "cpu_threads_per_run": 1,
+  "parallel_workers": 6,
+  "reference_spikes": 5428,
+  "tolerance_samples": 30,
+  "accuracy_percent_mean": 2.503364737550471,
+  "accuracy_sd_percentage_points": 0.0,
+  "accuracy_percent_range": [
+    2.503364737550471,
+    2.503364737550471
+  ],
+  "exact_matches_to_previous_baseline": 30,
+  "distinct_outputs": 1,
+  "all_pairs": 435,
+  "exact_pairs": 435,
+  "weighted_repeatability_range": [
+    1.0,
+    1.0
+  ],
+  "error_bar": "One sample standard deviation across 30 runs on the same recording."
+}

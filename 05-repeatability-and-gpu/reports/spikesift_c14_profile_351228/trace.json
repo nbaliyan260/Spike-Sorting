@@ -1,0 +1,116 @@
+{
+  "job": "351228",
+  "node": "compute-node-01",
+  "mode": "trace",
+  "window": "full C14",
+  "version": "0.1.1",
+  "seconds_sort_and_public_export": 119.66601608903147,
+  "exact_saved_baseline": true,
+  "known_spikes": 5428,
+  "timing_coincidences": {
+    "threshold_peaks": {
+      "unique_times": 399890,
+      "known_times_matched": 4647,
+      "shifted_controls": [
+        1233,
+        862,
+        1862,
+        2461,
+        844,
+        1149
+      ]
+    },
+    "hierarchical_cluster": {
+      "unique_times": 277827,
+      "known_times_matched": 4498,
+      "shifted_controls": [
+        1115,
+        786,
+        1669,
+        2274,
+        771,
+        1059
+      ]
+    },
+    "unthresholded_refinement_peaks": {
+      "unique_times": 17733061,
+      "known_times_matched": 5426,
+      "shifted_controls": [
+        5427,
+        5428,
+        5428,
+        5426,
+        5428,
+        5427
+      ]
+    },
+    "after_template_projection": {
+      "unique_times": 1536271,
+      "known_times_matched": 5404,
+      "shifted_controls": [
+        2185,
+        1521,
+        3057,
+        3717,
+        1690,
+        2017
+      ]
+    },
+    "final_cluster_before_acceptance": {
+      "unique_times": 1106626,
+      "known_times_matched": 5360,
+      "shifted_controls": [
+        1898,
+        1321,
+        2747,
+        3466,
+        1420,
+        1755
+      ]
+    },
+    "all_within_segment_groups": {
+      "unique_times": 183045,
+      "known_times_matched": 3273,
+      "shifted_controls": [
+        977,
+        674,
+        1468,
+        2067,
+        645,
+        925
+      ]
+    },
+    "all_exported_groups": {
+      "unique_times": 10319,
+      "known_times_matched": 378,
+      "shifted_controls": [
+        79,
+        67,
+        154,
+        194,
+        55,
+        82
+      ]
+    },
+    "best_exported_group": {
+      "unique_times": 5996,
+      "known_times_matched": 279,
+      "shifted_controls": [
+        37,
+        35,
+        90,
+        107,
+        34,
+        51
+      ]
+    }
+  },
+  "control_shifts_samples": [
+    -30000,
+    -15000,
+    -3000,
+    3000,
+    15000,
+    30000
+  ]
+}

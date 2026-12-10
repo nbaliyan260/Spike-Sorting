@@ -1,0 +1,208 @@
+{
+  "sorter": "TorchBCI Lupin",
+  "scope": "Two independent CPU port fits per full recording, seed 42, one labelled neuron per recording. One additional controlled original run per recording.",
+  "recordings": {
+    "C14": {
+      "earlier_port_accuracy": [
+        0.5942879499217527,
+        0.6108190370780299
+      ],
+      "earlier_port_repeatability": 0.5848309042684974,
+      "earlier_port_counts": [
+        {
+          "matched_unit": 813,
+          "tp": 4557,
+          "fp": 2240,
+          "fn": 871,
+          "accuracy": 0.5942879499217527
+        },
+        {
+          "matched_unit": 795,
+          "tp": 4415,
+          "fp": 1800,
+          "fn": 1013,
+          "accuracy": 0.6108190370780299
+        }
+      ],
+      "controlled_original": {
+        "matched_unit": 979,
+        "tp": 4403,
+        "fp": 317,
+        "fn": 1025,
+        "accuracy": 0.7664055700609226
+      },
+      "revised_port": [
+        {
+          "run": 1,
+          "units": 458,
+          "spikes": 1520860,
+          "score": {
+            "matched_unit": 992,
+            "tp": 4086,
+            "fp": 205,
+            "fn": 1342,
+            "accuracy": 0.7253683649920114
+          }
+        },
+        {
+          "run": 2,
+          "units": 458,
+          "spikes": 1520860,
+          "score": {
+            "matched_unit": 992,
+            "tp": 4086,
+            "fp": 205,
+            "fn": 1342,
+            "accuracy": 0.7253683649920114
+          }
+        }
+      ],
+      "repeatability": 1.0,
+      "native_vectors_and_id_maps_identical": true,
+      "port_sort_and_export_seconds": [
+        2743.636876343051,
+        2678.57491186494
+      ],
+      "controlled_original_to_revised_port": {
+        "port_run": 1,
+        "same_spike_times": false,
+        "same_exported_labels": false,
+        "same_unit_ids": false,
+        "pooled_f1": 0.9211455549909018,
+        "paired_f1": 0.8568413853645325,
+        "recovery": 0.43544857768052514,
+        "repeatability": 0.7011450962162035
+      },
+      "original_candidate_count": 686083,
+      "revised_port_stage_counts": {
+        "detected": 686084,
+        "selected": 686084,
+        "clusters": 478,
+        "templates": 471,
+        "matched": 1520992,
+        "merge_groups": 11,
+        "motion_correction": false,
+        "reference_chunk_matches": null
+      },
+      "spike_time_f1_against_two_historical_originals": {
+        "previous_port": [
+          0.83328388203878,
+          0.8757886137523814
+        ],
+        "revised_port": [
+          0.8238769249889839,
+          0.85538306499988
+        ]
+      }
+    },
+    "C46": {
+      "earlier_port_accuracy": [
+        0.976099706744868,
+        0.9775824175824176
+      ],
+      "earlier_port_repeatability": 0.5591516921963788,
+      "earlier_port_counts": [
+        {
+          "matched_unit": 696,
+          "tp": 6657,
+          "fp": 17,
+          "fn": 146,
+          "accuracy": 0.976099706744868
+        },
+        {
+          "matched_unit": 847,
+          "tp": 6672,
+          "fp": 22,
+          "fn": 131,
+          "accuracy": 0.9775824175824176
+        }
+      ],
+      "controlled_original": {
+        "matched_unit": 688,
+        "tp": 6677,
+        "fp": 33,
+        "fn": 126,
+        "accuracy": 0.9767407840842598
+      },
+      "revised_port": [
+        {
+          "run": 1,
+          "units": 451,
+          "spikes": 1885745,
+          "score": {
+            "matched_unit": 684,
+            "tp": 6679,
+            "fp": 29,
+            "fn": 124,
+            "accuracy": 0.9776053864168618
+          }
+        },
+        {
+          "run": 2,
+          "units": 451,
+          "spikes": 1885745,
+          "score": {
+            "matched_unit": 684,
+            "tp": 6679,
+            "fp": 29,
+            "fn": 124,
+            "accuracy": 0.9776053864168618
+          }
+        }
+      ],
+      "repeatability": 1.0,
+      "native_vectors_and_id_maps_identical": true,
+      "port_sort_and_export_seconds": [
+        2013.8565160799772,
+        1934.0437593969982
+      ],
+      "controlled_original_to_revised_port": {
+        "port_run": 1,
+        "same_spike_times": false,
+        "same_exported_labels": false,
+        "same_unit_ids": false,
+        "pooled_f1": 0.9405556154186278,
+        "paired_f1": 0.8850784301757812,
+        "recovery": 0.54,
+        "repeatability": 0.7581424951540381
+      },
+      "original_candidate_count": 689956,
+      "revised_port_stage_counts": {
+        "detected": 689958,
+        "selected": 689958,
+        "clusters": 479,
+        "templates": 455,
+        "matched": 1885761,
+        "merge_groups": 3,
+        "motion_correction": false,
+        "reference_chunk_matches": null
+      },
+      "spike_time_f1_against_two_historical_originals": {
+        "previous_port": [
+          0.7598542349888912,
+          0.8643989886645997
+        ],
+        "revised_port": [
+          0.8037471355736105,
+          0.8768645667035668
+        ]
+      }
+    }
+  },
+  "same_input_checks": {
+    "C14_clustering": {
+      "job": "362793",
+      "detections": 726451,
+      "groups": 462,
+      "assigned": 687705,
+      "unassigned": 38746,
+      "label_mismatches": 0
+    },
+    "C14_first_second_pursuit": {
+      "identical_fields_for_events": 765,
+      "independent_checks": 2
+    },
+    "C14_preprocessing": "The three 1 s windows had very small numerical differences after filtering/referencing and whitening. The contribution to final accuracy was not isolated."
+  },
+  "interpretation": "Seeded sampling improved repeatability in the tested pairs. Known-neuron accuracy rose on C14 and held near its earlier level on C46. Independently fitted original and port outputs still differed. Only seed 42 and two recordings were tested in this validation."
+}

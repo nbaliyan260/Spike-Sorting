@@ -1,0 +1,23 @@
+{
+  "job": "351234",
+  "node": "compute-node-01",
+  "mode": "detail",
+  "window": "full C14",
+  "version": "0.1.1",
+  "seconds_sort_and_public_export": 119.15795682696626,
+  "exact_saved_baseline": true,
+  "known_spikes": 5428,
+  "stage_seconds": {
+    "recording_read": 21.315458214608952,
+    "apply_bandpass_filter": 47.663916141027585,
+    "transpose_and_compute_minima": 20.77782970177941,
+    "compute_drift_heuristic": 1.8858762739691883,
+    "remaining_sorter_and_timer_overhead": 27.51487649558112
+  },
+  "calls": {
+    "recording_read": 109,
+    "apply_bandpass_filter": 109,
+    "transpose_and_compute_minima": 109,
+    "compute_drift_heuristic": 83
+  }
+}

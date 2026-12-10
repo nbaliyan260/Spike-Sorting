@@ -1,0 +1,15 @@
+{
+  "job": 358413,
+  "account": "research-user-a",
+  "recording": "full C14",
+  "runs": 30,
+  "seed": 42,
+  "requested_gpus": 1,
+  "sorter": "SpikeInterface Lupin 0.105.4",
+  "gpu_stage": "Wobble template-scoring convolutions and spatial projection through the torch CUDA backend",
+  "cpu_stages": "signal preparation, peak detection, clustering, remaining pursuit work and cleanup",
+  "gpu_evidence": "Each trial must record CUDA-resident template tensors inside the Wobble objective function and successful CUDA scoring calls.",
+  "study": "~/frontier_lab_lupin_gpu30_20261208/gpu-358413",
+  "status_at_submission": "PENDING (QOSMaxJobsPerUserLimit)",
+  "held_cpu_job": 358378
+}

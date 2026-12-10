@@ -1,0 +1,32 @@
+[
+  {
+    "original_run": 1,
+    "archived_port": {
+      "pooled_f1": 0.7749483738638185,
+      "matched": 667229,
+      "original_events": 848930,
+      "port_events": 873066
+    },
+    "refined_port": {
+      "pooled_f1": 0.75423100254831,
+      "matched": 625391,
+      "original_events": 848930,
+      "port_events": 809424
+    }
+  },
+  {
+    "original_run": 2,
+    "archived_port": {
+      "pooled_f1": 0.8313659874010015,
+      "matched": 708037,
+      "original_events": 830244,
+      "port_events": 873066
+    },
+    "refined_port": {
+      "pooled_f1": 0.8057923921184045,
+      "matched": 660616,
+      "original_events": 830244,
+      "port_events": 809424
+    }
+  }
+]

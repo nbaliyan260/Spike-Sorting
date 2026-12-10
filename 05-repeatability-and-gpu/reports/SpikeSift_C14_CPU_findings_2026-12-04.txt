@@ -1,0 +1,37 @@
+SpikeSift on full C14 | 4 December 2026
+
+Six fresh CPU executions of original SpikeSift 0.1.1 reproduced the saved spike times and group labels from job 296783 exactly. All ran on compute-node-01 with the same connected-channel data (checksum verified), settings and seed. The six executions comprised one untimed-by-stage reference, two broad timing runs, one trace, and two detailed timing runs. These measurements describe this recording and configuration.
+
+Where timing matches changed
+Initial threshold peaks: 4,647 of 5,428 (85.61%)
+Initial within-segment clustering: 4,498 of 5,428 (82.87%)
+Additional peaks considered during refinement: 5,426 of 5,428 (99.96%)
+After template projection: 5,404 of 5,428 (99.56%)
+Before final cluster acceptance: 5,360 of 5,428 (98.75%)
+All accepted segment groups: 3,273 of 5,428 (60.30%)
+All three exported groups: 378 of 5,428 (6.96%)
+Best exported group: 279 of 5,428 (5.14%)
+
+Each row compares unique proposed times with the known neuron's times, allowing one match per spike within 1 ms. Most rows pool all channels or groups. A nearby spike can belong to another neuron. Refinement proposes new peaks, so these rows do not trace a fixed set of events. As a control, moving all known times by six offsets between 0.1 and 1 second in either direction gave 844 to 2,461 threshold-peak matches. The unrestricted refinement pass matched almost every shifted list as well.
+
+Across all accepted segment groups, 3,273 known times matched. After the original export kept only three groups linked through all 84 segments, 378 matched. The single best exported group had 279 matches, 5,717 extra spikes and 5,149 misses. Its accuracy was 2.50%. The export rule explains a large drop in timing coverage. Even when scoring the best group in each segment separately, the median accuracy was only 7.19%.
+
+Where CPU time went
+input_filtering_and_segmentation: 98.78 s (82.27%), 98.29 s (82.32%)
+initial_channel_scoring: 1.55 s (1.29%), 1.55 s (1.30%)
+within_segment_clustering: 12.45 s (10.37%), 12.34 s (10.33%)
+apply_bandpass_filter: 47.71 s (39.98%), 47.66 s (40.00%)
+recording_read: 21.41 s (17.95%), 21.32 s (17.89%)
+transpose_and_compute_minima: 20.68 s (17.33%), 20.78 s (17.44%)
+compute_drift_heuristic: 1.89 s (1.58%), 1.89 s (1.58%)
+
+Timing covers sorting and forming the public output after input preparation. Raw-file conversion, input checksum checks and accuracy evaluation are outside the timer. Broad and detailed timings came from separate runs. Filtering, reading and minimum finding are components of the broad input and segmentation time. Their times overlap that broad figure.
+
+GPU decision
+Initial channel scoring took about 1.55 seconds of a roughly 120-second run. Eliminating its entire CPU cost would save approximately 1.3% before any transfer overhead. No GPU speed, equality, or repeatability measurement is claimed. Bandpass filtering occupied about 40% and is a better candidate for a future same-input comparison.
+
+Evidence
+reports/spikesift_c14_profile_351228/{plain,timing,timing_2,trace}.json
+reports/spikesift_c14_profile_351234/{detail,detail_2}.json
+reports/spikesift_c14_track_audit.json
+scripts/profile_spikesift_c14.py and scripts/profile_spikesift_c14.sbatch

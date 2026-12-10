@@ -1,0 +1,21 @@
+SpikeSift GPU bandpass experiment on full C14
+4 December 2026 | Slurm job 351256 | compute-node-03
+
+Moving only bandpass filtering to the RTX 5000 Ada reduced average filtering time from 45.78 to 5.46 seconds (8.39×) and average sorting plus public-output time from 114.95 to 74.85 seconds (34.9% less time). Two timed runs per configuration on the same node used original SpikeSift 0.1.1, one CPU thread and the same checksum-verified 374-channel input. All other sorting stages ran on the CPU.
+
+                                   CPU run 1 / run 2      GPU filter run 1 / run 2
+Filtering, seconds                 45.85 / 45.71         5.45 / 5.47
+Sort and form output, seconds      115.15 / 114.75       74.73 / 74.97
+
+GPU filtering includes device-buffer allocation on first use, input transfer, GPU computation and return transfer. Times exclude setup of the CUDA context, compilation, recording repacking and accuracy evaluation. Timing order was CPU, GPU, GPU, CPU, each in its own process. Two additional validation runs were excluded from speed estimates.
+
+Across 109 filter calls, all 12,118,082,460 float32 output values matched the CPU bit for bit. Replaying the same chunks on the GPU produced identical values. All 47,627 peak-search calls had the same ordered candidate-time digest. Both timed GPU runs and both timed CPU runs reproduced the saved baseline exactly, with 10,320 spike times in the same three groups. The one known neuron had 279 matches, 5,717 extra spikes and 5,149 misses, giving 2.50% accuracy.
+
+Interpretation
+This is an experimental substitution of one stage for the C14 int16, 30 kHz, negative-polarity configuration. It provides evidence for this recording and machine. The larger 30–35-run study and a test on another recording would address generality.
+
+Files in this folder
+cpu.json, cpu_2.json, gpu.json, gpu_2.json contain the timed runs.
+reftrace.json and validate.json contain the full detector and sample checks.
+pilot.json, build.sha256 and device.txt record the initial slice checks, build and hardware.
+Implementation and Slurm script are in scripts/spikesift_bandpass. The job also stages scripts/profile_spikesift_c14.py for input verification.

@@ -1,0 +1,464 @@
+{
+  "recording": "Full C14",
+  "known_spikes": 5428,
+  "scope": "Each run is scored on its best-matching group for the one neuron with known firing times. Accuracy is averaged over the 30 individual run scores.",
+  "settings": "Four CPU workers on compute-node-05. Both conditions used seed 42 for the sorter and matched-filter noise sampling.",
+  "source_files": {
+    "usual_detection": "reports/sc2_c14_calibration_351441/summary.json",
+    "deterministic_detection": "reports/sc2_c14_deterministic30_356890/summary.json"
+  },
+  "usual_detection": {
+    "mean": {
+      "matched": 5002.5,
+      "extra": 7478.433333333333,
+      "missed": 425.5,
+      "accuracy_percent": 39.22571449230373
+    },
+    "runs": [
+      {
+        "run": 1,
+        "matched": 5047,
+        "extra": 8153,
+        "missed": 381,
+        "accuracy_percent": 37.16221191370297
+      },
+      {
+        "run": 2,
+        "matched": 5014,
+        "extra": 6770,
+        "missed": 414,
+        "accuracy_percent": 41.105099196589606
+      },
+      {
+        "run": 3,
+        "matched": 5042,
+        "extra": 8595,
+        "missed": 386,
+        "accuracy_percent": 35.955216430150465
+      },
+      {
+        "run": 4,
+        "matched": 5053,
+        "extra": 8290,
+        "missed": 375,
+        "accuracy_percent": 36.834815570782915
+      },
+      {
+        "run": 5,
+        "matched": 5042,
+        "extra": 8177,
+        "missed": 386,
+        "accuracy_percent": 37.05990444689453
+      },
+      {
+        "run": 6,
+        "matched": 5045,
+        "extra": 8098,
+        "missed": 383,
+        "accuracy_percent": 37.298536152595005
+      },
+      {
+        "run": 7,
+        "matched": 5045,
+        "extra": 8178,
+        "missed": 383,
+        "accuracy_percent": 37.079229751580186
+      },
+      {
+        "run": 8,
+        "matched": 4662,
+        "extra": 4872,
+        "missed": 766,
+        "accuracy_percent": 45.262135922330096
+      },
+      {
+        "run": 9,
+        "matched": 4706,
+        "extra": 3848,
+        "missed": 722,
+        "accuracy_percent": 50.733074601121174
+      },
+      {
+        "run": 10,
+        "matched": 5054,
+        "extra": 8224,
+        "missed": 374,
+        "accuracy_percent": 37.02021681804864
+      },
+      {
+        "run": 11,
+        "matched": 5043,
+        "extra": 8090,
+        "missed": 385,
+        "accuracy_percent": 37.30581446959609
+      },
+      {
+        "run": 12,
+        "matched": 5017,
+        "extra": 6791,
+        "missed": 411,
+        "accuracy_percent": 41.059006465340865
+      },
+      {
+        "run": 13,
+        "matched": 5085,
+        "extra": 8487,
+        "missed": 343,
+        "accuracy_percent": 36.543298598634564
+      },
+      {
+        "run": 14,
+        "matched": 4709,
+        "extra": 4558,
+        "missed": 719,
+        "accuracy_percent": 47.15601842579611
+      },
+      {
+        "run": 15,
+        "matched": 5040,
+        "extra": 6827,
+        "missed": 388,
+        "accuracy_percent": 41.126070991432066
+      },
+      {
+        "run": 16,
+        "matched": 5056,
+        "extra": 8489,
+        "missed": 372,
+        "accuracy_percent": 36.32966875044909
+      },
+      {
+        "run": 17,
+        "matched": 4672,
+        "extra": 3861,
+        "missed": 756,
+        "accuracy_percent": 50.29604909032188
+      },
+      {
+        "run": 18,
+        "matched": 5038,
+        "extra": 6877,
+        "missed": 390,
+        "accuracy_percent": 40.942706216984966
+      },
+      {
+        "run": 19,
+        "matched": 5034,
+        "extra": 7830,
+        "missed": 394,
+        "accuracy_percent": 37.969527832252226
+      },
+      {
+        "run": 20,
+        "matched": 5052,
+        "extra": 8213,
+        "missed": 376,
+        "accuracy_percent": 37.03540796129316
+      },
+      {
+        "run": 21,
+        "matched": 5070,
+        "extra": 7361,
+        "missed": 358,
+        "accuracy_percent": 39.643443584330285
+      },
+      {
+        "run": 22,
+        "matched": 5033,
+        "extra": 7041,
+        "missed": 395,
+        "accuracy_percent": 40.36410297537894
+      },
+      {
+        "run": 23,
+        "matched": 5040,
+        "extra": 8232,
+        "missed": 388,
+        "accuracy_percent": 36.896046852122986
+      },
+      {
+        "run": 24,
+        "matched": 5155,
+        "extra": 10691,
+        "missed": 273,
+        "accuracy_percent": 31.980892114895465
+      },
+      {
+        "run": 25,
+        "matched": 5055,
+        "extra": 8071,
+        "missed": 373,
+        "accuracy_percent": 37.44721831246759
+      },
+      {
+        "run": 26,
+        "matched": 5044,
+        "extra": 7053,
+        "missed": 384,
+        "accuracy_percent": 40.413428411185
+      },
+      {
+        "run": 27,
+        "matched": 5046,
+        "extra": 8031,
+        "missed": 382,
+        "accuracy_percent": 37.49164128092726
+      },
+      {
+        "run": 28,
+        "matched": 5077,
+        "extra": 8515,
+        "missed": 351,
+        "accuracy_percent": 36.412536756795525
+      },
+      {
+        "run": 29,
+        "matched": 5044,
+        "extra": 8126,
+        "missed": 384,
+        "accuracy_percent": 37.2141065368157
+      },
+      {
+        "run": 30,
+        "matched": 5055,
+        "extra": 8004,
+        "missed": 373,
+        "accuracy_percent": 37.6340083382966
+      }
+    ]
+  },
+  "deterministic_detection": {
+    "mean": {
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "accuracy_percent": 36.9666861484512
+    },
+    "runs": [
+      {
+        "run": 1,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 2,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 3,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 4,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 5,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 6,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 7,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 8,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 9,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 10,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 11,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 12,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 13,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 14,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 15,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 16,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 17,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 18,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 19,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 20,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 21,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 22,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 23,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 24,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 25,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 26,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 27,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 28,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 29,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      },
+      {
+        "run": 30,
+        "matched": 5060,
+        "extra": 8260,
+        "missed": 368,
+        "accuracy_percent": 36.9666861484512
+      }
+    ]
+  },
+  "change_in_means": {
+    "matched": 57.5,
+    "extra": 781.5666666666666,
+    "missed": -57.5,
+    "accuracy_percent": -2.2590283438525276
+  },
+  "earlier_runs_with_fewer_extras_than_deterministic": 24,
+  "earlier_runs_with_more_misses_than_deterministic": 26,
+  "earlier_runs_with_higher_accuracy_than_deterministic": 23,
+  "score_arithmetic": {
+    "method": "For each earlier run, replace one count with the deterministic value. Recalculate accuracy as 100 times matched divided by (5,428 plus extra), then average those 30 scores. These are arithmetic checks on saved counts.",
+    "percent_with_deterministic_matched_only": 39.803827262057155,
+    "percent_with_deterministic_extra_only": 36.54661016949153
+  }
+}

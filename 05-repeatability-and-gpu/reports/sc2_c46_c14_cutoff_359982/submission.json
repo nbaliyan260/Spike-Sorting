@@ -1,0 +1,17 @@
+{
+  "slurm_job_id": "359982",
+  "submitted_on": "2026-12-09",
+  "observed_cpu_node": "compute-node-01",
+  "ssh_alias": "compute-cluster",
+  "remote_directory": "~/frontier_lab_sc2_c46_c14_cutoff_20261209",
+  "expected_result": "cutoff_result.json",
+  "expected_events": "unit557_fitted_amplitudes.npz",
+  "reference_runs": "results/c46_full_sc2_port_326146",
+  "c14_rule": "reports/sc2_c14_competing_shapes_359488/comparison.json",
+  "keep_fitted_amplitude_strictly_above": 1.0,
+  "recording": "full C46",
+  "unit": 557,
+  "baseline_matched": 6634,
+  "baseline_extra": 27,
+  "baseline_missed": 169
+}

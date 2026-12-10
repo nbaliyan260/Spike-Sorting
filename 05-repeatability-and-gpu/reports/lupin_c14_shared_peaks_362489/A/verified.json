@@ -1,0 +1,38 @@
+{
+  "run": "A",
+  "job": "362489",
+  "source": "~/frontier_lab_lupin_detection_replay_358378/replay-362383/A/native_peaks.npy",
+  "input_sha256": "bcfb9a21a0054f4eafaeab8d92e06a9b48d7f3a27b98092a3e72cacd048e53df",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "preprocessed_sha256": "f1da66cf74a781329f465bb952869d2b02e78a1dff5fdbf5156bc56edaa66894",
+  "frames": 32401361,
+  "detections_used": 726451,
+  "accuracy": {
+    "matched_unit": 314,
+    "tp": 4165,
+    "fp": 587,
+    "fn": 1263,
+    "accuracy": 0.6924355777223608,
+    "precision": 0.876473063973064,
+    "recall": 0.7673176123802505,
+    "f1": 0.8182711198428291,
+    "ground_truth_spikes": 5428,
+    "total_sorted_spikes": 1565278,
+    "total_sorted_units": 442
+  },
+  "hashes": {
+    "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+    "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+    "cluster_for_each_detection.npy": "b73e45811d439e8b41021e8e96942c14c1b2289c87cfe2f7102834169d0c21b0",
+    "spike_times.npy": "7bd85a182d2c4e9f041076b3f4b6c04a7492fbc68f6dcf2ff02a28e0f2f864df",
+    "spike_clusters.npy": "74fe7bcd147f8c1e93a55d1dcad26cd8a7cdb8fbe1af29eab66852ed4f7ced2e",
+    "unit_id_mapping.json": "9bb104b1ee77bf16d18cd3a5276f35818945330cd0726364560ff684dbee76b1"
+  },
+  "export": {
+    "verified": true,
+    "units": 442,
+    "spikes": 1565278,
+    "native_sha256": "e13faa7f8bad57a888cbfeea227fcce16812cdffde0f7fe22359e32e535bd461",
+    "method": "Direct NumPy parsing of final upstream sorting; every spike and unit mapping checked; zero-based sample clock"
+  }
+}

@@ -1,0 +1,1022 @@
+[
+  {
+    "run": 1,
+    "seconds": 911.8206843018997,
+    "accuracy": {
+      "matched_unit": 427,
+      "tp": 3809,
+      "fp": 89,
+      "fn": 1619,
+      "accuracy": 0.6904114555011782,
+      "precision": 0.9771677783478707,
+      "recall": 0.701731761238025,
+      "f1": 0.816856101222389,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1408796,
+      "total_sorted_units": 456
+    },
+    "hashes": {
+      "spike_times.npy": "cdc2e70009cddb23f0292a4df5cb4787cb967d43973dd5e25a37cc6e32902705",
+      "spike_clusters.npy": "03a3956fddf6ff6a68798ba99ea65b27a0375224739ff00efdbe7723fb483cd0",
+      "unit_id_mapping.json": "66aec1208fe40fc7c4aee55285225f0011e0a5ac0786e342ef1e78301f271713",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "7f186d4a0f2256014a9a77b29f564b62901bbda55b83507359beb61e474d6fe6"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 987307520
+    }
+  },
+  {
+    "run": 2,
+    "seconds": 958.8394760801457,
+    "accuracy": {
+      "matched_unit": 424,
+      "tp": 4231,
+      "fp": 265,
+      "fn": 1197,
+      "accuracy": 0.743193395397857,
+      "precision": 0.94105871886121,
+      "recall": 0.7794767870302137,
+      "f1": 0.8526803708182185,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1503161,
+      "total_sorted_units": 453
+    },
+    "hashes": {
+      "spike_times.npy": "91958dfc731ad7c7c19a23ad20ea459d9439425928b063c190a29768b1c27819",
+      "spike_clusters.npy": "f6ebc2a468efb74206e2e99ad2d6e194c619e42bbc5d5c50565c7217ea72251c",
+      "unit_id_mapping.json": "c99a719388c494a5efdd82212940627e69b2039db90f20e31136f572a1e89b82",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "743a0878bc41bc684214ea45fa4bee26690cd769cc6238426b05bd15485f508c"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 980748800
+    }
+  },
+  {
+    "run": 3,
+    "seconds": 909.5439918281045,
+    "accuracy": {
+      "matched_unit": 426,
+      "tp": 4260,
+      "fp": 2113,
+      "fn": 1168,
+      "accuracy": 0.564911815409097,
+      "precision": 0.6684450023536795,
+      "recall": 0.7848194546794399,
+      "f1": 0.7219727141767647,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1363148,
+      "total_sorted_units": 449
+    },
+    "hashes": {
+      "spike_times.npy": "e4cb65a35bafeb4d03eac628c7cc08f48645879e44db90415eaa5c9499ef726a",
+      "spike_clusters.npy": "850b64b5dd87ea6a2f3b221fb448a4fd46148e0fc2c1053a39284106425fe7b5",
+      "unit_id_mapping.json": "3abf0e096d0eada8712b6584327711cc592acdda91a0bb3070aa390a5cb00c5b",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "a3bad71d116e421de90d4dde7aca39e393a4960c3c03b389a3ecf296c1f25a0e"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 970298880
+    }
+  },
+  {
+    "run": 4,
+    "seconds": 950.0479486789554,
+    "accuracy": {
+      "matched_unit": 330,
+      "tp": 4482,
+      "fp": 1709,
+      "fn": 946,
+      "accuracy": 0.6279949558638083,
+      "precision": 0.7239541269584882,
+      "recall": 0.8257184966838614,
+      "f1": 0.7714949651432997,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1497359,
+      "total_sorted_units": 448
+    },
+    "hashes": {
+      "spike_times.npy": "fcdae64db2b9d6d1ba8ba4fc8b0bada23bcb20409d6a447c8d1cb60a9d76764e",
+      "spike_clusters.npy": "9d525b27311ed2ae5aeecbfb6d5228ca2d1202f9188a76f4948822ea20e57ae8",
+      "unit_id_mapping.json": "4c9ac7e059867ef6c87f860e221fd2e6dc6da88fc359767d21cbfd8a844b72a7",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "b372ee48e3443b12c3601ed8cf0c73153d0aab89cbc3cba0f7b058697f072d75"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 974643200
+    }
+  },
+  {
+    "run": 5,
+    "seconds": 953.146735397866,
+    "accuracy": {
+      "matched_unit": 421,
+      "tp": 4019,
+      "fp": 254,
+      "fn": 1409,
+      "accuracy": 0.7073213657162971,
+      "precision": 0.9405569857243155,
+      "recall": 0.7404200442151806,
+      "f1": 0.8285743737758994,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1458243,
+      "total_sorted_units": 458
+    },
+    "hashes": {
+      "spike_times.npy": "4be9df020d5d082d7097c9dddace794f301697cabe79763d50d7d7bff17813fc",
+      "spike_clusters.npy": "88b1be075046e3b72b336e675539b7ac8a36d6747c4d8b776929929f573ec384",
+      "unit_id_mapping.json": "4f080e845422e9ff0cf3bc19d102e2c9542fb01bd38f642b0f061f652fbf1825",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "e29f0a7921e4d2679f23d8155e05ff3b8d45be22108cc43122e745a895742d46"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 994887168
+    }
+  },
+  {
+    "run": 6,
+    "seconds": 898.7500238378998,
+    "accuracy": {
+      "matched_unit": 338,
+      "tp": 4583,
+      "fp": 1637,
+      "fn": 845,
+      "accuracy": 0.6486907289455061,
+      "precision": 0.7368167202572348,
+      "recall": 0.8443257184966838,
+      "f1": 0.7869162087912088,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1318614,
+      "total_sorted_units": 456
+    },
+    "hashes": {
+      "spike_times.npy": "d63655aa56534375396a5064acfd2e7512d42026ddae5eff0d90ec1b361e9a6f",
+      "spike_clusters.npy": "f80b8f46f3beaca278b31ac1c5e342b1147ea0ad3d61a4ae1864f01e15dc921c",
+      "unit_id_mapping.json": "d5500c6e5e36a3cc3eed77936c3ce9b7cee7f412bade296dc85a1fbf124f539a",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "c1dc582f06af9272b25ef26909dfdbe7fefb34634b4d4bf94baab118f581d739"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 982378496
+    }
+  },
+  {
+    "run": 7,
+    "seconds": 970.4110764788929,
+    "accuracy": {
+      "matched_unit": 423,
+      "tp": 4272,
+      "fp": 610,
+      "fn": 1156,
+      "accuracy": 0.7075190460417357,
+      "precision": 0.8750512085210979,
+      "recall": 0.787030213706706,
+      "f1": 0.8287099903006789,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1583486,
+      "total_sorted_units": 452
+    },
+    "hashes": {
+      "spike_times.npy": "e0ba88aa8862eeb302405173d0bd62e4e346999503f221477794dcd7fe15c6c1",
+      "spike_clusters.npy": "e7cb7b57c766c67097e3315c876bd55d6743abd560a6a2c11c0a355c5d546e62",
+      "unit_id_mapping.json": "2d02c8576b95692e7f9cd20fa7b40245554bfe638640f46a30bf09fe2dc106d9",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "b372ee48e3443b12c3601ed8cf0c73153d0aab89cbc3cba0f7b058697f072d75"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 974643200
+    }
+  },
+  {
+    "run": 8,
+    "seconds": 916.3528879089281,
+    "accuracy": {
+      "matched_unit": 430,
+      "tp": 4352,
+      "fp": 580,
+      "fn": 1076,
+      "accuracy": 0.7243675099866844,
+      "precision": 0.8824006488240065,
+      "recall": 0.8017686072218129,
+      "f1": 0.8401544401544402,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1316749,
+      "total_sorted_units": 463
+    },
+    "hashes": {
+      "spike_times.npy": "4dd58c90d71cd9f6a67e6a7237f644587a0574cdf16be0747bf3ef94669e8560",
+      "spike_clusters.npy": "495988b2869d9470f4e47bddb4b85f5d747e1e8b66df27235d6f02dfafbb6bf2",
+      "unit_id_mapping.json": "ede0b5ed31871a0062dbe44569b52601c1d7b2930f324ab7462ad261e3ff1363",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "6335e66351c835576ef41cd51254b2cae4a5646369b9f509e193cc86c7994b6c"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 1002474496
+    }
+  },
+  {
+    "run": 9,
+    "seconds": 925.8124963599257,
+    "accuracy": {
+      "matched_unit": 432,
+      "tp": 4238,
+      "fp": 185,
+      "fn": 1190,
+      "accuracy": 0.7550329592018529,
+      "precision": 0.9581731856206195,
+      "recall": 0.7807663964627856,
+      "f1": 0.8604202619023449,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1398183,
+      "total_sorted_units": 457
+    },
+    "hashes": {
+      "spike_times.npy": "6941098a4db5558d6b2188212a19140dc114e8f2d56c0008ca00508d849a6880",
+      "spike_clusters.npy": "6e133b85974e03e85ae73817a8c55e873d79523c2464b86aaac97e03800341c2",
+      "unit_id_mapping.json": "78116246a78f99ec87b09204f8ab303278d5df565e7461b61371cece70520231",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "4f0242d1c70c4ca391f31a7cecaa8a421394977f19b57d32148470cb9cfb5c04"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 989572096
+    }
+  },
+  {
+    "run": 10,
+    "seconds": 934.8015849411022,
+    "accuracy": {
+      "matched_unit": 317,
+      "tp": 4579,
+      "fp": 2110,
+      "fn": 849,
+      "accuracy": 0.6074555585035819,
+      "precision": 0.6845567349379579,
+      "recall": 0.8435887988209285,
+      "f1": 0.7557976396797887,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1414899,
+      "total_sorted_units": 460
+    },
+    "hashes": {
+      "spike_times.npy": "d5bd7ef7c6e4c7f17859e1580b39dcd2ade378ee9a19b31c4149fe5bb3b98be2",
+      "spike_clusters.npy": "127028f048927383d1693f04abac9f8fbc0e7450f66eb534995660799987f432",
+      "unit_id_mapping.json": "177ccceebba05571e10d319edd16fd5917c59d3ced0c71857a81158cecd47a75",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "e29f0a7921e4d2679f23d8155e05ff3b8d45be22108cc43122e745a895742d46"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 994887168
+    }
+  },
+  {
+    "run": 11,
+    "seconds": 897.71739582601,
+    "accuracy": {
+      "matched_unit": 326,
+      "tp": 4568,
+      "fp": 1760,
+      "fn": 860,
+      "accuracy": 0.6355036171396773,
+      "precision": 0.7218710493046776,
+      "recall": 0.8415622697126013,
+      "f1": 0.7771350799591698,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1346755,
+      "total_sorted_units": 451
+    },
+    "hashes": {
+      "spike_times.npy": "79a422f8a86e85ee8579ba0307c17881811ef8b505272aedbd0edcfe443944f2",
+      "spike_clusters.npy": "6bf0726d6e23ce5686e2be8694a9f1a74d8ed54f44d20e6b4d28282018848042",
+      "unit_id_mapping.json": "04d18974312cf4d074b067708b832d058dedc0fce192ad04e904999da4a440e6",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "8599a9185ab7e4812a4c7691851ec235f6690ec1c382bdc8eea6f3f6ccbb9ea2"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 974421504
+    }
+  },
+  {
+    "run": 12,
+    "seconds": 917.2461904389784,
+    "accuracy": {
+      "matched_unit": 310,
+      "tp": 4573,
+      "fp": 1475,
+      "fn": 855,
+      "accuracy": 0.6624655946689845,
+      "precision": 0.7561177248677249,
+      "recall": 0.8424834193072955,
+      "f1": 0.7969675845242244,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1349484,
+      "total_sorted_units": 448
+    },
+    "hashes": {
+      "spike_times.npy": "de3d1a098c0902d9214f9384f8252108b31e096afba0909858b65689ed5e2e0a",
+      "spike_clusters.npy": "6bb2a5602c51359db2ad233f054805415e979f43667d4ffca716950f5f591d21",
+      "unit_id_mapping.json": "cedc78d31115739502b004c90fb0ec6ffdc8bcb49b7f462f540a6d6268010b82",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "8599a9185ab7e4812a4c7691851ec235f6690ec1c382bdc8eea6f3f6ccbb9ea2"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 974421504
+    }
+  },
+  {
+    "run": 13,
+    "seconds": 886.0693821469322,
+    "accuracy": {
+      "matched_unit": 317,
+      "tp": 4562,
+      "fp": 1928,
+      "fn": 866,
+      "accuracy": 0.620174007612833,
+      "precision": 0.7029275808936826,
+      "recall": 0.8404568901989683,
+      "f1": 0.7655646920624266,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1296586,
+      "total_sorted_units": 449
+    },
+    "hashes": {
+      "spike_times.npy": "756c15e1a97ed64a6eb42b4b50fada02edc92534893c9f364e2f3452e7beae1b",
+      "spike_clusters.npy": "1135f6e9e225b4fed533ee8bccae89e6b343ad8b7d128a3e1f9c6f33fbf0b613",
+      "unit_id_mapping.json": "a90124d79209b27ca59c58e11ccb23ad6b7fa33226000f51fb864e2418bce5de",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "741e78eabc68458d7ee3260af5f130267c6c3e8c7597525452042d6e8c6cdae5"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 968743424
+    }
+  },
+  {
+    "run": 14,
+    "seconds": 968.8559112418443,
+    "accuracy": {
+      "matched_unit": 428,
+      "tp": 3918,
+      "fp": 173,
+      "fn": 1510,
+      "accuracy": 0.6995179432244242,
+      "precision": 0.9577120508433146,
+      "recall": 0.7218128224023581,
+      "f1": 0.823195713835487,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1529362,
+      "total_sorted_units": 460
+    },
+    "hashes": {
+      "spike_times.npy": "6bf4fd4ec000d5ad7e1af21705aeb237672e37b2702a34d97c142c4326e292c7",
+      "spike_clusters.npy": "c6cf451e42cb1e78ae480df8e0e9998f9acaded5e093f51c424a068265b57d4f",
+      "unit_id_mapping.json": "dc0a9b48c952d42495db17e3c832d4869ad9e799b26b49aadc03b47b7026835b",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "32846c17d641b1209525df986e690bdaa4e7fcc7aa6c591c0d17d23f85a0d593"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 996645888
+    }
+  },
+  {
+    "run": 15,
+    "seconds": 936.9851930609439,
+    "accuracy": {
+      "matched_unit": 433,
+      "tp": 4112,
+      "fp": 135,
+      "fn": 1316,
+      "accuracy": 0.7391695128527773,
+      "precision": 0.9682128561337414,
+      "recall": 0.7575534266764923,
+      "f1": 0.8500258397932816,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1435210,
+      "total_sorted_units": 459
+    },
+    "hashes": {
+      "spike_times.npy": "808b820e936d18a1d63dce44e11a18a3b22a9568aada8b907b9223fab9e45aeb",
+      "spike_clusters.npy": "8a2faf5f4e291c7bcd2257022088cb1e9e7c125e7f887e8fa7bf8942d06933a9",
+      "unit_id_mapping.json": "0d7a6d14e704fcf64f549b185dc8160f0c432b675511d0bedaa6df077fc84644",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "4f0242d1c70c4ca391f31a7cecaa8a421394977f19b57d32148470cb9cfb5c04"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 989572096
+    }
+  },
+  {
+    "run": 16,
+    "seconds": 956.0661585039925,
+    "accuracy": {
+      "matched_unit": 328,
+      "tp": 4539,
+      "fp": 2469,
+      "fn": 889,
+      "accuracy": 0.5747752311004178,
+      "precision": 0.6476883561643836,
+      "recall": 0.8362196020633751,
+      "f1": 0.7299774847217755,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1579563,
+      "total_sorted_units": 445
+    },
+    "hashes": {
+      "spike_times.npy": "5fc5f1b31dae5d1ee3559373fd34d727dba2596aaa2180e44e3632111ef91a5f",
+      "spike_clusters.npy": "186f591b8fbe5d988c6bf0e8f0e4ecc048939b8f510b9efd4f981cf19a37747b",
+      "unit_id_mapping.json": "8fcedfca888afb4778bea0556b866f315cca68381199c2be72610a76ce6996e8",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "317a9ad19d9b31153f1cb8fc8fd0b426bbc6acb1c6112dc69e60f5c1a701d280"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 967460864
+    }
+  },
+  {
+    "run": 17,
+    "seconds": 971.8043462531641,
+    "accuracy": {
+      "matched_unit": 340,
+      "tp": 4274,
+      "fp": 676,
+      "fn": 1154,
+      "accuracy": 0.7001965923984272,
+      "precision": 0.8634343434343434,
+      "recall": 0.7873986735445836,
+      "f1": 0.8236654461360571,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1579004,
+      "total_sorted_units": 448
+    },
+    "hashes": {
+      "spike_times.npy": "1be756ab04744fc4403b35d5b4a9d3628dca49b010216c2e1d4ed6457c74ca13",
+      "spike_clusters.npy": "c4102c3c774fa598af0bb894062fb88ed246b5de47e12f410ed4b08a46f4a66a",
+      "unit_id_mapping.json": "5b57244c6c751eb443c4f41121e2fd5010ce92de395daa255032b9cad6ee5916",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "a3bad71d116e421de90d4dde7aca39e393a4960c3c03b389a3ecf296c1f25a0e"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 970298880
+    }
+  },
+  {
+    "run": 18,
+    "seconds": 959.4815476720687,
+    "accuracy": {
+      "matched_unit": 427,
+      "tp": 4337,
+      "fp": 749,
+      "fn": 1091,
+      "accuracy": 0.7021207706006152,
+      "precision": 0.8527329925285096,
+      "recall": 0.7990051584377302,
+      "f1": 0.8249952444359901,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1526737,
+      "total_sorted_units": 450
+    },
+    "hashes": {
+      "spike_times.npy": "fbef963c038c7df24309bbfc33da78f9bb214be816f38c29890c7b3891f15265",
+      "spike_clusters.npy": "c2ba1e2498ac152c5f111d0d3a17bcf41c8cac21f00fd529744544cba9ffd6ea",
+      "unit_id_mapping.json": "e2014d6398128af7468b851735f3e73d563c5aa319f15a4580495c56cee8d44e",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "b372ee48e3443b12c3601ed8cf0c73153d0aab89cbc3cba0f7b058697f072d75"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 974643200
+    }
+  },
+  {
+    "run": 19,
+    "seconds": 964.0833494919352,
+    "accuracy": {
+      "matched_unit": 327,
+      "tp": 3819,
+      "fp": 304,
+      "fn": 1609,
+      "accuracy": 0.6662595952547103,
+      "precision": 0.9262672811059908,
+      "recall": 0.7035740604274134,
+      "f1": 0.7997068369804209,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1481740,
+      "total_sorted_units": 457
+    },
+    "hashes": {
+      "spike_times.npy": "b97f233c3c1aab8c226acaec19b67d3cb7d98c3ec81535e02411548f87f33cab",
+      "spike_clusters.npy": "cb12192e812fd7ac8ee8738d7ecc0690a82fd4d09f0ac893c2f021857c7168b4",
+      "unit_id_mapping.json": "2c002ff68c1c5a15109eae5ff6ec7f4d1a9d34a31a82faaf639ea766982edba0",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "897c8c64dab102d98d725707b7b974312abeeaaadbc2fb10d4aefdccd5013ee8"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 990999040
+    }
+  },
+  {
+    "run": 20,
+    "seconds": 916.9098146359902,
+    "accuracy": {
+      "matched_unit": 421,
+      "tp": 4426,
+      "fp": 1609,
+      "fn": 1002,
+      "accuracy": 0.628961205058974,
+      "precision": 0.7333885666942833,
+      "recall": 0.8154016212232866,
+      "f1": 0.7722236761755212,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1437538,
+      "total_sorted_units": 446
+    },
+    "hashes": {
+      "spike_times.npy": "3114f7c95fa7a9c26ce66a5065657e832416977b5924076658ad7e154fe47614",
+      "spike_clusters.npy": "2310509c4a9ea71af849ab915a61bf1b13ecc903d3aceb789f044c0845f1e13f",
+      "unit_id_mapping.json": "10242a6368dd3676cf32aacb21d8e045c2ed5864fb797d2ad3bdd39d22e861dd",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "75fd468bd3a746c38142f16429698b04c59ecf090407f66fe082a51ffefbc5f0"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 957278208
+    }
+  },
+  {
+    "run": 21,
+    "seconds": 952.894702267833,
+    "accuracy": {
+      "matched_unit": 425,
+      "tp": 4323,
+      "fp": 661,
+      "fn": 1105,
+      "accuracy": 0.7099687961898505,
+      "precision": 0.8673756019261637,
+      "recall": 0.7964259395725866,
+      "f1": 0.8303880138301959,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1494318,
+      "total_sorted_units": 458
+    },
+    "hashes": {
+      "spike_times.npy": "5aa3ad16335dadebd8b74c0b71a2b2863b8ad0ba73e45e84ee8bc991cdcd2ea9",
+      "spike_clusters.npy": "f6d35d7dde44c4c2c589e7e241dbd55be654f3202e5ed0ab5889fc833a050946",
+      "unit_id_mapping.json": "f2b6a2c0a5eb4003ef00a592ef5a1f750c661c32e2d84a757fa4790a37818143",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "4f0242d1c70c4ca391f31a7cecaa8a421394977f19b57d32148470cb9cfb5c04"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 989572096
+    }
+  },
+  {
+    "run": 22,
+    "seconds": 922.5576677750796,
+    "accuracy": {
+      "matched_unit": 331,
+      "tp": 4558,
+      "fp": 1801,
+      "fn": 870,
+      "accuracy": 0.630515977313598,
+      "precision": 0.7167793678251297,
+      "recall": 0.839719970523213,
+      "f1": 0.7733944175786884,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1401061,
+      "total_sorted_units": 456
+    },
+    "hashes": {
+      "spike_times.npy": "582accc4ffac3721c7013a9c8b26fd568a9af0837c8a926ebd2d425117ace83b",
+      "spike_clusters.npy": "241b62786fb233da6a57cf645f399612a0ddfad5cf3235be8bc5859ed93cc1cc",
+      "unit_id_mapping.json": "5428e7def41624e387f061ee6f47e3267aefbc56421b065b77e6cb36b6a6f97f",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "cd885132267014089646dc9632d26131492a3c8eaeac7d15b91bbb67251e443f"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 980760064
+    }
+  },
+  {
+    "run": 23,
+    "seconds": 922.2922385779675,
+    "accuracy": {
+      "matched_unit": 343,
+      "tp": 4592,
+      "fp": 1901,
+      "fn": 836,
+      "accuracy": 0.626552053486151,
+      "precision": 0.7072231634067457,
+      "recall": 0.8459837877671333,
+      "f1": 0.7704051673517323,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1422295,
+      "total_sorted_units": 447
+    },
+    "hashes": {
+      "spike_times.npy": "539ee3e79e116f4a74998b7878dbf36917b79a9a55e7bb2594358caf12b1f670",
+      "spike_clusters.npy": "17ddf9f09735f5a5e757c715d84ee87c54653f5fd972f7ac448e6d93555474fb",
+      "unit_id_mapping.json": "e2a44c2ef830c1cd666121872ee9f93280b7f099f28af09a2d748a69a9325b0b",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "741e78eabc68458d7ee3260af5f130267c6c3e8c7597525452042d6e8c6cdae5"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 968743424
+    }
+  },
+  {
+    "run": 24,
+    "seconds": 931.7440936320927,
+    "accuracy": {
+      "matched_unit": 343,
+      "tp": 4315,
+      "fp": 2632,
+      "fn": 1113,
+      "accuracy": 0.5353598014888338,
+      "precision": 0.621131423636102,
+      "recall": 0.7949521002210759,
+      "f1": 0.6973737373737374,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1428611,
+      "total_sorted_units": 459
+    },
+    "hashes": {
+      "spike_times.npy": "9e2210372f0e2aa11ff13d0ac989dc98d9422e9d6c745e319dadd6416c3dfa1d",
+      "spike_clusters.npy": "26b5d3651517620ea34f8eaa746ea0bd87c2c03b070125c03ad402a9859e6e43",
+      "unit_id_mapping.json": "f33cf0a7e067567368d540c71b4e3963982939467f49b331a8658d58193b6932",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "897c8c64dab102d98d725707b7b974312abeeaaadbc2fb10d4aefdccd5013ee8"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 990999040
+    }
+  },
+  {
+    "run": 25,
+    "seconds": 966.0324813700281,
+    "accuracy": {
+      "matched_unit": 424,
+      "tp": 3982,
+      "fp": 238,
+      "fn": 1446,
+      "accuracy": 0.7027885633603953,
+      "precision": 0.9436018957345972,
+      "recall": 0.7336035372144436,
+      "f1": 0.8254560530679934,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1530367,
+      "total_sorted_units": 456
+    },
+    "hashes": {
+      "spike_times.npy": "97f8e76fb94a87396bd38eac29e80f24515e86248b073e4a29ed8d1a3465d0e1",
+      "spike_clusters.npy": "d11177e099889d2837fcdd3d3ef97775018b747d0e9b888b188f8ecb4f721af7",
+      "unit_id_mapping.json": "ca85830195b97b2f30501d8d160487671b9b570b0362874754361270e0736166",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "c07eaa4dbc3a443830a68951d8955b0b173237c8fbb0339e8a2a3badf209db65"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 987441664
+    }
+  },
+  {
+    "run": 26,
+    "seconds": 976.109703900991,
+    "accuracy": {
+      "matched_unit": 328,
+      "tp": 4517,
+      "fp": 3282,
+      "fn": 911,
+      "accuracy": 0.5185993111366246,
+      "precision": 0.5791768175407104,
+      "recall": 0.8321665438467207,
+      "f1": 0.6829969002797308,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1626107,
+      "total_sorted_units": 453
+    },
+    "hashes": {
+      "spike_times.npy": "a4a4ac5c8aab5ed8b6d13911e47586f530bae5fac656ca35d8a99ac4321a0488",
+      "spike_clusters.npy": "218675dd41929ae592fe95ed86e135dd77fa9b2722b96f01c5c26fa4f8b0265e",
+      "unit_id_mapping.json": "efa1617a29647720e431aec3c63fbff8b219c532765a65e1620259a5d64ae2dd",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "a3bad71d116e421de90d4dde7aca39e393a4960c3c03b389a3ecf296c1f25a0e"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 970298880
+    }
+  },
+  {
+    "run": 27,
+    "seconds": 924.2259066388942,
+    "accuracy": {
+      "matched_unit": 326,
+      "tp": 4589,
+      "fp": 2414,
+      "fn": 839,
+      "accuracy": 0.585182351440959,
+      "precision": 0.6552905897472512,
+      "recall": 0.8454310980103169,
+      "f1": 0.738315501568659,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1348171,
+      "total_sorted_units": 467
+    },
+    "hashes": {
+      "spike_times.npy": "080c869499546be5f7d2316ff20d3bafd1102e4ef373c273f25aa40debe1aaa2",
+      "spike_clusters.npy": "b1c319aca01925e6b0887023f9b5118391e58c24ac06775ee54dea38102f1a4c",
+      "unit_id_mapping.json": "2feafd96e3c439117065d708826d94cf950e669bdf9ca1d791074fefd7877fa8",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "6335e66351c835576ef41cd51254b2cae4a5646369b9f509e193cc86c7994b6c"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 1002474496
+    }
+  },
+  {
+    "run": 28,
+    "seconds": 903.1194155961275,
+    "accuracy": {
+      "matched_unit": 329,
+      "tp": 4733,
+      "fp": 1862,
+      "fn": 695,
+      "accuracy": 0.6492455418381344,
+      "precision": 0.7176648976497346,
+      "recall": 0.8719602063375093,
+      "f1": 0.7873242951010563,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1334651,
+      "total_sorted_units": 449
+    },
+    "hashes": {
+      "spike_times.npy": "67379d845f1ee8d7d6094c31a67263f80a429622dcf3caa3e7f19d7dbb91227d",
+      "spike_clusters.npy": "9c247a3d822d8712edf78ead4d71d9c33241e040a4709e76b010a536065b1c59",
+      "unit_id_mapping.json": "0171e1445d64ac436471a8176ff1f6813c4f59964313aa50e9a2c137e88ec510",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "a3bad71d116e421de90d4dde7aca39e393a4960c3c03b389a3ecf296c1f25a0e"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 970298880
+    }
+  },
+  {
+    "run": 29,
+    "seconds": 969.6506744590588,
+    "accuracy": {
+      "matched_unit": 327,
+      "tp": 4123,
+      "fp": 498,
+      "fn": 1305,
+      "accuracy": 0.6957475531555856,
+      "precision": 0.8922311188054534,
+      "recall": 0.7595799557848194,
+      "f1": 0.8205791621056822,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1621778,
+      "total_sorted_units": 445
+    },
+    "hashes": {
+      "spike_times.npy": "ac8cc84740b252afa1fffc6c04e76bba535ea61895100be3e5dd6a7592cf6d69",
+      "spike_clusters.npy": "6965d1bf69e6e41c5b110e86f1c7c6403e7f80afbcf1d419d3bb53abbfbf11c9",
+      "unit_id_mapping.json": "b4cde26ff6766d4a6381a6f4a68ed9fc43cc9190c84d397add647f6c4e8a4b8b",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "75fd468bd3a746c38142f16429698b04c59ecf090407f66fe082a51ffefbc5f0"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 957278208
+    }
+  },
+  {
+    "run": 30,
+    "seconds": 963.1539538179059,
+    "accuracy": {
+      "matched_unit": 334,
+      "tp": 4165,
+      "fp": 3117,
+      "fn": 1263,
+      "accuracy": 0.4874195435927443,
+      "precision": 0.5719582532271354,
+      "recall": 0.7673176123802505,
+      "f1": 0.6553894571203777,
+      "ground_truth_spikes": 5428,
+      "total_sorted_spikes": 1604227,
+      "total_sorted_units": 442
+    },
+    "hashes": {
+      "spike_times.npy": "4dbb8e209eb4cbcf533d94dda2b2476accf90a1bc3b253780370bc33045dd9db",
+      "spike_clusters.npy": "47f9d95447ab30e16f09bca1f4c8ea029c4b08ddc10fb0e2728cf64b4ddf3e0d",
+      "unit_id_mapping.json": "bdc936049c428a0a014c2931cdd38deead4c11bab7c844b4a166fdeeef04b6b1",
+      "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+      "parameters.json": "853ddcfec8d2805a684c2ed8d5f265b53df484f47199641375d7be8930f4af4f",
+      "cuda_execution.json": "f80e8eee665242952b6207fbb5e23a02b6f7a211a46ed6785b2e51ad74386caa"
+    },
+    "node": "compute-node-03",
+    "job": "358482",
+    "cuda": {
+      "device": "NVIDIA RTX 5000 Ada Generation",
+      "torch_version": "2.6.0+cu124",
+      "matching_calls": 1,
+      "cuda_objective_calls": 1081,
+      "peak_torch_cuda_bytes": 955842048
+    }
+  }
+]

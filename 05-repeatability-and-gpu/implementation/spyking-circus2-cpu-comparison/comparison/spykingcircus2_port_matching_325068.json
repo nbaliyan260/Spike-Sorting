@@ -1,0 +1,47 @@
+{
+  "artifacts": {
+    "archived_reference": "results/c14_first30s_sc2_port_matching_325068/match-ref-325063/reference.npz",
+    "port_on_reference_input": "results/c14_first30s_sc2_port_matching_325068/match-port-325068/same_stage_input.npz",
+    "reference_on_port_input": "results/c14_first30s_sc2_port_matching_325068/match-native-ref-325073/reference.npz",
+    "port_on_port_input": "results/c14_first30s_sc2_port_matching_325068/match-port-325068/torchbci_signal_path.npz"
+  },
+  "stage": "template matching before final cleanup",
+  "recording": "C14 first 30 seconds",
+  "reference_input": {
+    "events": [
+      27991,
+      27991
+    ],
+    "shared_events": 27991,
+    "only_left": 0,
+    "only_right": 0,
+    "event_f1": 1.0,
+    "equal_spikes_including_amplitudes": true,
+    "equal_template_banks": true
+  },
+  "torchbci_input": {
+    "events": [
+      27908,
+      27908
+    ],
+    "shared_events": 27908,
+    "only_left": 0,
+    "only_right": 0,
+    "event_f1": 1.0,
+    "equal_spikes_including_amplitudes": true,
+    "equal_template_banks": true
+  },
+  "between_input_paths": {
+    "events": [
+      27991,
+      27908
+    ],
+    "shared_events": 27613,
+    "only_left": 378,
+    "only_right": 295,
+    "event_f1": 0.987960428630208,
+    "equal_spikes_including_amplitudes": false,
+    "equal_template_banks": false
+  },
+  "reference_spike_sha256": "9bc8e0a0c0acf3cdbf05a71a604789ec3ce8d9d28df0ccde603524a2a0858a0b"
+}

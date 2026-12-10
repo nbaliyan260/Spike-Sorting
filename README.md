@@ -14,6 +14,8 @@ For example, SpyKING CIRCUS 1.1.0 and HerdingSpikes2 both repeated their outputs
 
 [Week 4](04-four-port-comparison/README.md) adds Lupin and Tridesclous2. It compares the four ports on C14 and C46 and links the run records, source versions and original-versus-port agreement scores.
 
+[Week 5](05-repeatability-and-gpu/README.md) reports 330 full-C14 trials, the CPU/GPU stage comparisons and follow-up checks on the TorchBCI ports.
+
 ## Reports and results
 
 | Benchmark | Report date |
@@ -22,6 +24,7 @@ For example, SpyKING CIRCUS 1.1.0 and HerdingSpikes2 both repeated their outputs
 | [Twelve sorters on C14](02-twelve-sorter-benchmark/README.md) | 19 November 2026 |
 | [First two TorchBCI ports](03-first-two-torchbci-ports/README.md) | 26 November 2026 |
 | [Four ports on C14 and C46](04-four-port-comparison/README.md) | 2 December 2026 |
+| [Repeatability and CPU/GPU comparisons](05-repeatability-and-gpu/README.md) | 10 December 2026 |
 
 ## Methods, code and data
 

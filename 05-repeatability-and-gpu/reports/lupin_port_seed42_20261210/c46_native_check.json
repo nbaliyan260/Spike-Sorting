@@ -1,0 +1,30 @@
+{
+  "dataset": "C46",
+  "ground_truth_sha256": "a9d388d3bc45355ca75c105fbd2ec2218172d697e704cba378c294e4afd23313",
+  "native_vectors_equal": true,
+  "native_unit_ids_equal": true,
+  "runs": [
+    {
+      "run": 1,
+      "native_sha256": "114b799e51effbdac8231577864019205945e872d69519a596274e677691de30",
+      "units": 451,
+      "events": 1885745,
+      "matched_unit": 684,
+      "tp": 6679,
+      "fp": 29,
+      "fn": 124,
+      "accuracy": 0.9776053864168618
+    },
+    {
+      "run": 2,
+      "native_sha256": "114b799e51effbdac8231577864019205945e872d69519a596274e677691de30",
+      "units": 451,
+      "events": 1885745,
+      "matched_unit": 684,
+      "tp": 6679,
+      "fp": 29,
+      "fn": 124,
+      "accuracy": 0.9776053864168618
+    }
+  ]
+}

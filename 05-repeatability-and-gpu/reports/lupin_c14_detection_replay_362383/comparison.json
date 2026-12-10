@@ -1,0 +1,206 @@
+{
+  "archived": {
+    "job": "358378",
+    "runs": [
+      1,
+      2
+    ],
+    "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+    "frames": 32401361,
+    "noise_equal": true,
+    "saved_detection": {
+      "a": 541229,
+      "b": 682628,
+      "common": 488714,
+      "only_a": 52515,
+      "only_b": 193914,
+      "identical_events": false,
+      "same_order": false,
+      "all_fields_in_order": false
+    },
+    "files": [
+      [
+        "all_peaks.npy",
+        "clustering_label.npy",
+        "noise_levels.npy",
+        "peaks.npy",
+        "sorting",
+        "sorting_pre_peeler",
+        "spikes.npy",
+        "templates.zarr"
+      ],
+      [
+        "all_peaks.npy",
+        "clustering_label.npy",
+        "noise_levels.npy",
+        "peaks.npy",
+        "sorting",
+        "sorting_pre_peeler",
+        "spikes.npy",
+        "templates.zarr"
+      ]
+    ]
+  },
+  "traces": [
+    {
+      "job": "362383",
+      "node": "compute-node-03",
+      "seed": 42,
+      "allocated_cpus": 4,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "preprocessed_sha256": "f1da66cf74a781329f465bb952869d2b02e78a1dff5fdbf5156bc56edaa66894"
+    },
+    {
+      "job": "362383",
+      "node": "compute-node-03",
+      "seed": 42,
+      "allocated_cpus": 4,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "preprocessed_sha256": "f1da66cf74a781329f465bb952869d2b02e78a1dff5fdbf5156bc56edaa66894",
+      "shared_training_windows": 25,
+      "restored_saved_example_order": false
+    }
+  ],
+  "stage_equal": {
+    "whitening": true,
+    "noise": true,
+    "planned_slices": true,
+    "pool": false,
+    "pool_waves": false,
+    "selected": false,
+    "selected_waves": false,
+    "prototype": false,
+    "native_calibration": false,
+    "native_thresholds": false
+  },
+  "preprocessed_signal_equal": true,
+  "training_pool": {
+    "a": 11657,
+    "b": 11466,
+    "common": 8742,
+    "only_a": 2915,
+    "only_b": 2724,
+    "identical_events": false,
+    "same_order": false,
+    "all_fields_in_order": false
+  },
+  "selected_examples": {
+    "a": 10000,
+    "b": 10000,
+    "common": 7499,
+    "only_a": 2501,
+    "only_b": 2501,
+    "identical_events": false,
+    "same_order": false,
+    "all_fields_in_order": false
+  },
+  "calibration_samples": [
+    [
+      [
+        0,
+        541974,
+        556974
+      ],
+      [
+        0,
+        10460815,
+        10475815
+      ],
+      [
+        0,
+        14191840,
+        14206840
+      ],
+      [
+        0,
+        30044111,
+        30059111
+      ],
+      [
+        0,
+        30286422,
+        30301422
+      ]
+    ],
+    [
+      [
+        0,
+        560557,
+        575557
+      ],
+      [
+        0,
+        6673023,
+        6688023
+      ],
+      [
+        0,
+        10552171,
+        10567171
+      ],
+      [
+        0,
+        12968541,
+        12983541
+      ],
+      [
+        0,
+        21331136,
+        21346136
+      ]
+    ]
+  ],
+  "full_detection_vs_A": {
+    "native": {
+      "a": 726451,
+      "b": 547991,
+      "common": 499973,
+      "only_a": 226478,
+      "only_b": 48018,
+      "identical_events": false,
+      "same_order": false,
+      "all_fields_in_order": false,
+      "thresholds_equal": false
+    },
+    "shared_training_only": {
+      "a": 726451,
+      "b": 548037,
+      "common": 502362,
+      "only_a": 224089,
+      "only_b": 45675,
+      "identical_events": false,
+      "same_order": false,
+      "all_fields_in_order": false,
+      "thresholds_equal": false
+    },
+    "shared_calibration_only": {
+      "a": 726451,
+      "b": 726266,
+      "common": 718240,
+      "only_a": 8211,
+      "only_b": 8026,
+      "identical_events": false,
+      "same_order": false,
+      "all_fields_in_order": false,
+      "thresholds_equal": false
+    },
+    "both_shared": {
+      "a": 726451,
+      "b": 726451,
+      "common": 726451,
+      "only_a": 0,
+      "only_b": 0,
+      "identical_events": true,
+      "same_order": true,
+      "all_fields_in_order": true,
+      "thresholds_equal": true
+    }
+  },
+  "scope": "Original CPU Lupin detection on full C14. The archived runs did not save their training examples or calibration chunks. A and B are fresh instrumented runs using the archived settings and inputs. Candidate detections precede clustering and template matching."
+}
