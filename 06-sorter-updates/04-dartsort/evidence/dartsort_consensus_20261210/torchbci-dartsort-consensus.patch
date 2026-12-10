@@ -1,0 +1,252 @@
+diff --git a/torchbci/dartsort/README.md b/torchbci/dartsort/README.md
+index 278e946..b6bd897 100644
+--- a/torchbci/dartsort/README.md
++++ b/torchbci/dartsort/README.md
+@@ -22,3 +22,35 @@ The benchmark driver starts a new Python process for each run and resets the Pyt
+ | Cleanup | Group spikes by unit and time and identify duplicate runs | DARTsort's per-unit score/tie rule and depth-based cluster numbering |
+ 
+ The first-stage sorting, drift estimate, matched events and final cleaned sorting have distinct meanings. Use the nonnegative labels and sample indices in the final output for accuracy and repeatability. Ground truth is used only after sorting.
++
++## Check group assignments against a second fit
++
++Use `consensus=True` to fit the same recording twice and review the first fit’s group assignments. Each fit runs the full pipeline on the configured hardware. The final comparison runs on the CPU. Allow roughly twice the sorting time and space for both sets of fit files.
++
++```python
++sorting = run_dartsort(recording, output_dir, seed=42, workers=4,
++                      device="cuda:0", tmpdir=scratch_directory, consensus=True)
++```
++
++The review pairs spikes on the same channel within five samples at 30 kHz. It pairs two groups when each is the other’s strongest match and at least 50 spikes and half of each group agree. It moves a spike to a paired group only when the second fit’s waveform model gives its assignment over four times the odds of the first fit’s assignment. It skips moves that would put two spikes within eight samples of one another at 30 kHz. The rule uses only the two fits.
++
++The final `dartsort_sorting.npz` contains the first fit’s spike times and channels, the reviewed `labels`, and the original `labels_before_consensus`. The `gmm_*` features describe the first fit’s waveform model. The complete input fits are under `primary/` and `guide/`. Leave these directories beside the final NPZ so DARTsort can reopen its linked HDF5 files. The usual single-fit mode is the default.
++
++If you already have two native fits of the identical input recording and window, you can reuse them. Check the input checksum and channel mapping recorded for both runs before using this shortcut. Save the reviewed output under a new filename.
++
++```python
++from dartsort import DARTsortSorting
++from torchbci.dartsort.consensus import refine_pair
++
++first = DARTsortSorting.load(first_fit_path, load_persistent_feature_names=[])
++second = DARTsortSorting.load(second_fit_path, load_persistent_feature_names=[])
++reviewed = refine_pair(first, second)
++reviewed.save(reviewed_path)
++```
++
++| Full recording | Earlier port, fits 1 / 2 | Consensus, using fit 1 as primary | Consensus, using fit 2 as primary |
++| --- | --- | ---: | ---: |
++| C14 | 84.65% / 77.27% | 84.82% | 84.09% |
++| C46 | 94.15% / 94.21% | 94.30% | 94.24% |
++
++These are known-neuron accuracies from the two saved raw fits on each recording. The last column swaps the roles of those same fits. A fresh full-C14 primary scored 79.31% alone and 83.28% with archived fit 1 as its guide. Among 15 separate pairs of original full-C14 fits, the same rule raised mean primary-fit accuracy from 76.74% to 81.00%. Fourteen pairs improved. A single neuron supplies the reference spikes on each recording.
+diff --git a/torchbci/dartsort/sorter.py b/torchbci/dartsort/sorter.py
+index 2fe5ab3..db0f1f8 100644
+--- a/torchbci/dartsort/sorter.py
++++ b/torchbci/dartsort/sorter.py
+@@ -17,7 +17,28 @@ from .preprocessing import preprocess
+ 
+ 
+ def run_dartsort(recording, output_dir, *, seed=42, workers=4, device="cuda:0", tmpdir=None,
+-                 detector_class=SubtractionDetector, matcher_class=TemplateMatcher, clean_stage=clean):
++                 detector_class=SubtractionDetector, matcher_class=TemplateMatcher, clean_stage=clean,
++                 consensus=False):
++    """Sort one recording, optionally checking group assignments against a second fit."""
++    options = dict(seed=seed, workers=workers, device=device, tmpdir=tmpdir,
++                   detector_class=detector_class, matcher_class=matcher_class, clean_stage=clean_stage)
++    if not consensus:
++        return _run_single_fit(recording, output_dir, **options)
++    from .consensus import refine_pair
++
++    directory = Path(output_dir).resolve()
++    directory.mkdir(parents=True, exist_ok=False)
++    primary = _run_single_fit(recording, directory / "primary", **options)
++    guide = _run_single_fit(recording, directory / "guide", **options)
++    result = refine_pair(primary, guide)
++    temporary = directory / ".consensus-partial.npz"
++    result.save(temporary)
++    temporary.replace(directory / "dartsort_sorting.npz")
++    return result
++
++
++def _run_single_fit(recording, output_dir, *, seed, workers, device, tmpdir,
++                    detector_class, matcher_class, clean_stage):
+     if version("dartsort") != "0.5.33" or version("spikeinterface") != "0.105.4":
+         raise ValueError("Use DARTsort 0.5.33 and SpikeInterface 0.105.4")
+     user = DARTsortUserConfig(already_preprocessed="no", preprocessing="ibllikecmr", seed=seed,
+diff --git a/torchbci/dartsort/consensus.py b/torchbci/dartsort/consensus.py
+new file mode 100644
+index 0000000..454f629
+--- /dev/null
++++ b/torchbci/dartsort/consensus.py
+@@ -0,0 +1,115 @@
++"""Use a second fit of the same recording to review uncertain unit assignments."""
++import numpy as np
++from numba import njit
++from scipy.sparse import coo_matrix
++
++
++@njit
++def _coincident_rows(times, channels, rows, other_times, other_channels, other_rows, radius):
++    """Pair nearby events once, on the same channel, resolving ties in input order."""
++    partner = np.full(len(times), -1, dtype=np.int64)
++    i = j = 0
++    while i < len(rows) and j < len(other_rows):
++        a, b = rows[i], other_rows[j]
++        dt = times[a] - other_times[b]
++        if channels[a] < other_channels[b] or (channels[a] == other_channels[b] and dt < -radius):
++            i += 1
++        elif channels[a] > other_channels[b] or dt > radius:
++            j += 1
++        else:
++            if i + 1 < len(rows):
++                ahead = rows[i + 1]
++                if channels[ahead] == channels[a] and abs(times[ahead] - other_times[b]) < abs(dt):
++                    i += 1
++                    continue
++            if j + 1 < len(other_rows):
++                ahead = other_rows[j + 1]
++                if other_channels[ahead] == other_channels[b] and abs(times[a] - other_times[ahead]) < abs(dt):
++                    j += 1
++                    continue
++            partner[a] = b
++            i += 1
++            j += 1
++    return partner
++
++
++def _assigned_rows(times, channels, labels):
++    rows = np.flatnonzero(labels >= 0)
++    return rows[np.lexsort((times[rows], channels[rows]))]
++
++
++def _apply_moves(times, labels, rows, destinations, radius):
++    """Keep a move only if it creates no duplicate in its destination unit."""
++    result = labels.copy()
++    if not len(rows):
++        return result
++    old = np.lexsort((times, labels))
++    old_labels = labels[old]
++    order = np.lexsort((times[rows], destinations))
++    rows, destinations = rows[order], destinations[order]
++    for group in np.split(np.arange(len(rows)), np.flatnonzero(np.diff(destinations)) + 1):
++        unit = destinations[group[0]]
++        start, end = np.searchsorted(old_labels, [unit, unit + 1])
++        existing = times[old[start:end]]
++        incoming = rows[group]
++        proposed = times[incoming]
++        right = np.searchsorted(existing, proposed)
++        before = existing[(right - 1).clip(0, len(existing) - 1)]
++        after = existing[right.clip(0, len(existing) - 1)]
++        keep = np.minimum(abs(proposed - before), abs(proposed - after)) > radius
++        conflict = np.diff(proposed) <= radius
++        keep[:-1] &= ~conflict
++        keep[1:] &= ~conflict
++        result[incoming[keep]] = unit
++    return result
++
++
++def _fit_arrays(sorting):
++    labels = sorting.labels
++    candidates = sorting.gmm_candidates
++    assigned = labels >= 0
++    if not np.array_equal(candidates[assigned, 0], labels[assigned]):
++        raise ValueError("Expected the native final labels of a single DARTsort fit")
++    confidence = sorting.gmm_responsibilities[:, 0]
++    if not np.isfinite(confidence[assigned]).all():
++        raise ValueError("Non-finite DARTsort assignment probabilities")
++    return sorting.times_samples, sorting.channels, labels, np.clip(confidence, 0, 1)
++
++
++def refine_pair(primary, guide):
++    """Review two independently fitted native sortings of the very same recording.
++
++    Keep primary event times, channels and native IDs. The saved GMM features
++    describe the primary waveform model. labels_before_consensus records its
++    original judgment for comparison with the final labels.
++    """
++    fs = primary.sampling_frequency
++    if fs != guide.sampling_frequency or not np.array_equal(primary.geom, guide.geom):
++        raise ValueError("The two fits must use the same sampling clock and probe geometry")
++    t, ch, labels, prob = _fit_arrays(primary)
++    gt, gch, glabels, gprob = _fit_arrays(guide)
++    a = _assigned_rows(t, ch, labels)
++    b = _assigned_rows(gt, gch, glabels)
++    partner = _coincident_rows(t, ch, a, gt, gch, b, round(fs / 6000))
++    left = np.flatnonzero(partner >= 0)
++    right = partner[left]
++    updated = labels.copy()
++    if len(left):
++        units, sizes = np.unique(labels[a], return_counts=True)
++        guide_units, guide_sizes = np.unique(glabels[b], return_counts=True)
++        ai = np.searchsorted(units, labels[left])
++        bi = np.searchsorted(guide_units, glabels[right])
++        overlap = coo_matrix((np.ones(len(left), dtype=np.int64), (ai, bi)),
++                             shape=(len(units), len(guide_units))).tocsr()
++        best_guide = np.asarray(overlap.argmax(axis=1)).ravel()
++        best_primary = np.asarray(overlap.argmax(axis=0)).ravel()
++        ids = np.arange(len(guide_units))
++        support = np.asarray(overlap[best_primary, ids]).ravel()
++        paired = ((best_guide[best_primary] == ids) & (support >= 50)
++                  & (2 * support >= guide_sizes) & (2 * support >= sizes[best_primary]))
++        target = units[best_primary[bi]]
++        p, q = prob[left], gprob[right]
++        # Fourfold advantage in assignment odds; equality keeps the primary label.
++        move = paired[bi] & (target != labels[left]) & (q * (1 - p) > 4 * p * (1 - q))
++        updated = _apply_moves(t, labels, left[move], target[move], int(np.ceil(fs * .00025)))
++    return primary.ephemeral_replace(labels=updated, labels_before_consensus=labels.copy())
+diff --git a/tests/test_dartsort_consensus.py b/tests/test_dartsort_consensus.py
+new file mode 100644
+index 0000000..5be5e2e
+--- /dev/null
++++ b/tests/test_dartsort_consensus.py
+@@ -0,0 +1,51 @@
++import importlib.util
++from pathlib import Path
++from tempfile import TemporaryDirectory
++import unittest
++from unittest.mock import patch
++
++import numpy as np
++
++
++@unittest.skipUnless(importlib.util.find_spec("dartsort"), "requires the optional DARTsort environment")
++class TestDARTsortConsensus(unittest.TestCase):
++    def make_fits(self):
++        from dartsort.util.data_util import DARTsortSorting
++        times = np.arange(240, dtype=np.int64) * 100
++        units = np.arange(240, dtype=np.int32) % 2
++        wrong = units.copy()
++        wrong[0:2] = wrong[0:2][::-1]
++        results = []
++        for labels in (wrong, units + 20):
++            p = np.full(len(times), .99)
++            if labels is wrong:
++                p[:2] = [.7, .99]
++            results.append(DARTsortSorting(times_samples=times, channels=np.zeros_like(times),
++                labels=labels, ephemeral_features=dict(geom=np.zeros((1, 2)),
++                    gmm_candidates=labels[:, None], gmm_responsibilities=np.column_stack((p, 1-p)))))
++        return results
++
++    def test_entry_point_and_native_round_trip(self):
++        from dartsort.util.data_util import DARTsortSorting
++        from torchbci.dartsort import run_dartsort
++        primary, guide = self.make_fits()
++        with TemporaryDirectory() as temp:
++            out = Path(temp) / "result"
++            with patch("torchbci.dartsort.sorter._run_single_fit", side_effect=[primary, guide]) as fit:
++                result = run_dartsort(object(), out, consensus=True)
++            self.assertEqual(fit.call_count, 2)
++            self.assertEqual([call.args[1].name for call in fit.call_args_list], ["primary", "guide"])
++            self.assertIs(fit.call_args_list[0].args[0], fit.call_args_list[1].args[0])
++            saved = DARTsortSorting.load(out / "dartsort_sorting.npz")
++            for sorting in (result, saved):
++                self.assertEqual(sorting.labels[0], 0)
++                np.testing.assert_array_equal(sorting.labels[1:], primary.labels[1:])
++                np.testing.assert_array_equal(sorting.labels_before_consensus, primary.labels)
++                np.testing.assert_array_equal(sorting.times_samples, primary.times_samples)
++
++    def test_reject_collisions_even_between_incoming_events(self):
++        from torchbci.dartsort.consensus import _apply_moves
++        t = np.array([0, 7, 100, 107, 300], dtype=np.int64)
++        labels = np.array([10, 20, 20, 30, 30], dtype=np.int32)
++        result = _apply_moves(t, labels, np.array([1, 2, 3, 4]), np.full(4, 10), 8)
++        np.testing.assert_array_equal(result, [10, 20, 20, 30, 10])

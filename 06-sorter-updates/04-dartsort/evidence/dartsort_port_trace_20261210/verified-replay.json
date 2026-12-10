@@ -1,0 +1,13 @@
+{
+  "numerics.json": null,
+  "stages.json": {
+    "index": 2,
+    "stage_a": "TMMRefinement",
+    "stage_b": "TMMRefinement",
+    "different_fields": [
+      "labels",
+      "units"
+    ]
+  },
+  "identical_initial_clustering_labels": false
+}

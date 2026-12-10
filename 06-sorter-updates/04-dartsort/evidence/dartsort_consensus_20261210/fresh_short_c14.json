@@ -1,0 +1,24 @@
+{
+  "primary": {
+    "native_group": 106,
+    "matched": 96,
+    "extra": 147,
+    "missed": 7,
+    "accuracy": 0.384
+  },
+  "guide": {
+    "native_group": 100,
+    "matched": 98,
+    "extra": 114,
+    "missed": 5,
+    "accuracy": 0.45161290322580644
+  },
+  "consensus": {
+    "native_group": 106,
+    "matched": 96,
+    "extra": 114,
+    "missed": 7,
+    "accuracy": 0.4423963133640553
+  },
+  "seconds_from_raw": 938.8946144049987
+}

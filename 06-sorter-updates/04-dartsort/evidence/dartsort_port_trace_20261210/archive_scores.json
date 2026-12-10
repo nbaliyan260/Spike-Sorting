@@ -1,0 +1,76 @@
+{
+  "1": {
+    "templates": 706,
+    "template_match": {
+      "native_group": 649,
+      "matched": 2241,
+      "extra": 390,
+      "missed": 3187,
+      "accuracy": 0.38518391199724994
+    },
+    "classifier": {
+      "native_group": 548,
+      "matched": 2621,
+      "extra": 258,
+      "missed": 2807,
+      "accuracy": 0.46095673584242
+    },
+    "final": {
+      "native_group": 604,
+      "matched": 4882,
+      "extra": 339,
+      "missed": 546,
+      "accuracy": 0.8465406623894572
+    },
+    "final_group_classifier_membership": [
+      {
+        "classifier_group": 548,
+        "spikes": 2866
+      },
+      {
+        "classifier_group": 546,
+        "spikes": 2352
+      },
+      {
+        "classifier_group": 554,
+        "spikes": 2
+      },
+      {
+        "classifier_group": 532,
+        "spikes": 1
+      }
+    ],
+    "final_group_spikes_with_shifted_time": 0
+  },
+  "2": {
+    "templates": 708,
+    "template_match": {
+      "native_group": 646,
+      "matched": 2129,
+      "extra": 139,
+      "missed": 3299,
+      "accuracy": 0.38243218968924014
+    },
+    "classifier": {
+      "native_group": 541,
+      "matched": 4260,
+      "extra": 88,
+      "missed": 1168,
+      "accuracy": 0.7722987672226251
+    },
+    "final": {
+      "native_group": 598,
+      "matched": 4260,
+      "extra": 85,
+      "missed": 1168,
+      "accuracy": 0.7727190277525848
+    },
+    "final_group_classifier_membership": [
+      {
+        "classifier_group": 541,
+        "spikes": 4345
+      }
+    ],
+    "final_group_spikes_with_shifted_time": 0
+  }
+}

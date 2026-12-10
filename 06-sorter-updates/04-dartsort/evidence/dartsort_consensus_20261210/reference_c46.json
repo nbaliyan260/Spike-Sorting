@@ -1,0 +1,39 @@
+{
+  "source": "results/c46_full_dartsort_original_329162",
+  "scores": [
+    {
+      "before": {
+        "native_group": 498,
+        "matched": 5913,
+        "extra": 8,
+        "missed": 890,
+        "accuracy": 0.8681544560270151
+      },
+      "after": {
+        "native_group": 498,
+        "matched": 6277,
+        "extra": 8,
+        "missed": 526,
+        "accuracy": 0.9215974159447952
+      },
+      "changed": 14074
+    },
+    {
+      "before": {
+        "native_group": 501,
+        "matched": 6394,
+        "extra": 3,
+        "missed": 409,
+        "accuracy": 0.9394651777843079
+      },
+      "after": {
+        "native_group": 501,
+        "matched": 6453,
+        "extra": 5,
+        "missed": 350,
+        "accuracy": 0.947855464159812
+      },
+      "changed": 14437
+    }
+  ]
+}

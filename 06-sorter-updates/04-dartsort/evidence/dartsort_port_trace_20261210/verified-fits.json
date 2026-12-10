@@ -1,0 +1,33 @@
+{
+  "job": "363335",
+  "scores": [
+    {
+      "matched_unit": 612,
+      "tp": 4407,
+      "fp": 129,
+      "fn": 1021,
+      "accuracy": 0.7930538060104373
+    },
+    {
+      "matched_unit": 612,
+      "tp": 4407,
+      "fp": 129,
+      "fn": 1021,
+      "accuracy": 0.7930538060104373
+    }
+  ],
+  "old_accuracy_percent": [
+    84.65406623894573,
+    77.27190277525848
+  ],
+  "mean_difference_percentage_points": -1.6576039060583838,
+  "seconds": [
+    5051.933117687004,
+    4994.896302607027
+  ],
+  "repeatability": 1.0,
+  "exact_exported_times": true,
+  "exact_exported_labels": true,
+  "exact_unit_id_mapping": true,
+  "first_different_stage": null
+}

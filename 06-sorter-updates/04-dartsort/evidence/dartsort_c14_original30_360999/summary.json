@@ -1,0 +1,16 @@
+{
+  "reference_job": 295687,
+  "sorter": "original DARTsort 0.5.33",
+  "node": "ws-l3-009",
+  "seed": 42,
+  "trials": 30,
+  "comparisons": 435,
+  "mean_accuracy_percent": 77.57204472871337,
+  "sd_accuracy_pp": 4.777820074060282,
+  "mean_runtime_seconds": 1937.6174138572455,
+  "mean_repeatability": 0.5130896502972241,
+  "exact_pairs": 0,
+  "exact_definition": "Identical exported spike times and group labels in the same order",
+  "exact_pairs_including_unit_mapping": 0,
+  "reference_repeatability": 0.49930505026216054
+}

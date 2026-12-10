@@ -1,0 +1,110 @@
+{
+  "pair": "/l/users/nazish.baliyan/frontier_lab_dartsort_port/v2/c14_full_326893_0",
+  "models": {
+    "collisioncleaned_featurization_pipeline.pt": {
+      "compared": 42,
+      "different_entries": []
+    },
+    "subtraction_denoising_pipeline.pt": {
+      "compared": 37,
+      "different_entries": []
+    }
+  },
+  "subtraction": {
+    "times_samples": {
+      "shape": [
+        681445
+      ],
+      "different_values": 0,
+      "first_difference": null
+    },
+    "channels": {
+      "shape": [
+        681445
+      ],
+      "different_values": 0,
+      "first_difference": null
+    },
+    "time_shifts": {
+      "shape": [
+        681445
+      ],
+      "different_values": 0,
+      "first_difference": null
+    },
+    "collisioncleaned_voltages": {
+      "shape": [
+        681445
+      ],
+      "different_values": 0,
+      "first_difference": null
+    },
+    "denoised_ptp_amplitudes": {
+      "shape": [
+        681445
+      ],
+      "different_values": 0,
+      "first_difference": null
+    },
+    "point_source_localizations": {
+      "shape": [
+        681445,
+        3
+      ],
+      "different_values": 0,
+      "first_difference": null
+    },
+    "collisioncleaned_tpca_features": {
+      "shape": [
+        681445,
+        8,
+        30
+      ],
+      "different_values": 0,
+      "first_difference": null
+    },
+    "residual_times_seconds": {
+      "shape": [
+        8192
+      ],
+      "different_values": 0,
+      "first_difference": null
+    },
+    "residual": {
+      "shape": [
+        8192,
+        121,
+        374
+      ],
+      "different_values": 0,
+      "first_difference": null
+    }
+  },
+  "motion_file_identical": true,
+  "stage_counts": [
+    {
+      "subtraction": 681445,
+      "initial_clustering": 681445,
+      "matching": 1350173,
+      "final_refinement": 1350173
+    },
+    {
+      "subtraction": 681445,
+      "initial_clustering": 681445,
+      "matching": 1348077,
+      "final_refinement": 1348077
+    }
+  ],
+  "template_shapes": [
+    [
+      706,
+      121,
+      768
+    ],
+    [
+      708,
+      121,
+      768
+    ]
+  ]
+}

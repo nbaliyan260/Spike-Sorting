@@ -1,0 +1,36 @@
+{
+  "fresh_primary": "363335 run 1, seed 42, deterministic algorithms warn-only",
+  "source_sha256": "1ff7169757bb99657bd9713592339856a5666a9af547239fe66355a75b4bd13b",
+  "before": {
+    "native_group": 612,
+    "matched": 4407,
+    "extra": 129,
+    "missed": 1021,
+    "accuracy": 0.7930538060104373
+  },
+  "prespecified_guide": 1,
+  "guide_sensitivity": [
+    {
+      "archived_guide": 1,
+      "updated": {
+        "native_group": 612,
+        "matched": 4672,
+        "extra": 182,
+        "missed": 756,
+        "accuracy": 0.8327985739750445
+      },
+      "changed": 18532
+    },
+    {
+      "archived_guide": 2,
+      "updated": {
+        "native_group": 612,
+        "matched": 4476,
+        "extra": 118,
+        "missed": 952,
+        "accuracy": 0.8070681572304363
+      },
+      "changed": 14587
+    }
+  ]
+}

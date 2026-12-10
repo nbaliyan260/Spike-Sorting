@@ -1,0 +1,76 @@
+{
+  "dataset": "full C46",
+  "original": "results/c46_full_dartsort_original_329162",
+  "port": "results/c46_full_dartsort_port_326894",
+  "accuracy_tolerance_samples": 30,
+  "overlap_tolerance_samples": 1,
+  "overlap_method": "One-to-one pooled spike-time F1 ignoring cluster IDs",
+  "accuracy": {
+    "original": [
+      {
+        "matched_unit": 498,
+        "tp": 5913,
+        "fp": 8,
+        "fn": 890,
+        "accuracy": 0.8681544560270151
+      },
+      {
+        "matched_unit": 501,
+        "tp": 6394,
+        "fp": 3,
+        "fn": 409,
+        "accuracy": 0.9394651777843079
+      }
+    ],
+    "port": [
+      {
+        "matched_unit": 501,
+        "tp": 6410,
+        "fp": 5,
+        "fn": 393,
+        "accuracy": 0.9415393654524089
+      },
+      {
+        "matched_unit": 500,
+        "tp": 6416,
+        "fp": 7,
+        "fn": 387,
+        "accuracy": 0.942143906020558
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "original_run": 1,
+      "port_run": 1,
+      "matched": 902738,
+      "original_spikes": 1171222,
+      "port_spikes": 1169664,
+      "pooled_spike_time_f1": 0.7712789089259365
+    },
+    {
+      "original_run": 1,
+      "port_run": 2,
+      "matched": 892946,
+      "original_spikes": 1171222,
+      "port_spikes": 1166970,
+      "pooled_spike_time_f1": 0.7637918528504075
+    },
+    {
+      "original_run": 2,
+      "port_run": 1,
+      "matched": 919216,
+      "original_spikes": 1168818,
+      "port_spikes": 1169664,
+      "pooled_spike_time_f1": 0.7861647000062434
+    },
+    {
+      "original_run": 2,
+      "port_run": 2,
+      "matched": 915785,
+      "original_spikes": 1168818,
+      "port_spikes": 1166970,
+      "pooled_spike_time_f1": 0.7841336628152897
+    }
+  ]
+}

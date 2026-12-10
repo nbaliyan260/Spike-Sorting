@@ -1,0 +1,106 @@
+{
+  "algorithm": "DARTsort 0.5.33",
+  "status": "completed_full_pair_independently_verified",
+  "job_id": "295687",
+  "result": "results/c14_full_dartsort_295687",
+  "requested_runs": 2,
+  "window": "full",
+  "previous_pair_job": "295622",
+  "previous_accuracy": [
+    0.797945205479452,
+    0.7067778180500182
+  ],
+  "previous_repeatability": 0.5178373128790414,
+  "seed": 42,
+  "node_requested": "ws-l3-009",
+  "resources": {
+    "gpu": "NVIDIA RTX 5000 Ada Generation",
+    "gpus": 1,
+    "cpus": 4,
+    "ram_gib": 64,
+    "time_limit_hours": 24
+  },
+  "runner_sha256": "8f6ae8e5b755d670ab30e78ecd768467b6a49870cf8c6c33742bbf020238c635",
+  "unchanged_environment_verified": true,
+  "environment_lock": "reports/dartsort-environment-295616.txt",
+  "fresh_output_directories": true,
+  "fresh_independent_processes": true,
+  "automatic_checks": [
+    "final NPZ export",
+    "paired-neuron accuracy at1ms",
+    "weighted repeatability at1sample",
+    "independent accuracy and repeatability verification"
+  ],
+  "report_policy": "Keep both new runs as an additional repeat experiment regardless of scores. Preserve original pair295622; do not select only higher scores.",
+  "submitted_at_utc": "2026-11-13T00:26:25.330653+00:00",
+  "updated_at_utc": "2026-11-13T09:03:23.853837+00:00",
+  "latest_observation": {
+    "completed_runs": 2,
+    "accuracy": [
+      0.8267309064953604,
+      0.7970413133682122
+    ],
+    "repeatability": 0.49930505026216054,
+    "local_accuracy_verified": true,
+    "local_repeatability_verification": "passed"
+  },
+  "full_summary": {
+    "algorithm": "DARTsort",
+    "window": "full",
+    "job_id": "295687",
+    "node": "ws-l3-009",
+    "seed": 42,
+    "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+    "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+    "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting and saving; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+    "status": "completed_and_independently_verified",
+    "result": "results/c14_full_dartsort_295687",
+    "accuracy": [
+      0.8267309064953604,
+      0.7970413133682122
+    ],
+    "process_seconds": [
+      1863.109585536993,
+      1835.4377189269871
+    ],
+    "repeatability": {
+      "R_units": 0.25439212930428673,
+      "R_F1": 0.6012554168701172,
+      "R_spikes": 0.7852301589619946,
+      "reproducibility_score": 0.49930505026216054,
+      "verified": true,
+      "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+      "identical_parameters": true,
+      "identical_input_mapping": true,
+      "tolerance_samples": 1
+    },
+    "exact_spike_times": false,
+    "exact_labels": false,
+    "original_baseline_preserved": true,
+    "locally_verified": true
+  },
+  "comparison": {
+    "previous_pair": {
+      "job_id": "295622",
+      "accuracy": [
+        0.797945205479452,
+        0.7067778180500182
+      ],
+      "repeatability": 0.5178373128790414
+    },
+    "fresh_pair": {
+      "job_id": "295687",
+      "accuracy": [
+        0.8267309064953604,
+        0.7970413133682122
+      ],
+      "repeatability": 0.49930505026216054
+    },
+    "accuracy_change_percentage_points": [
+      2.8785701015908383,
+      9.026349531819399
+    ],
+    "repeatability_change": -0.0185322626168809,
+    "interpretation": "Same-configuration repeat experiment: higher accuracy for the one paired neuron, slightly lower agreement across all recovered units. Not a demonstrated algorithm improvement; retain both pairs."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "dataset": "c14",
+  "window": "first30s",
+  "mode": "port",
+  "fits": [
+    "/l/users/nazish.baliyan/frontier_lab_dartsort_port/v2/c14_first30s_326889_0/run-1/sorter/dartsort_sorting.npz",
+    "/l/users/nazish.baliyan/frontier_lab_dartsort_port/v2/c14_first30s_326889_0/run-2/sorter/dartsort_sorting.npz"
+  ],
+  "scores": [
+    {
+      "before": {
+        "native_group": 106,
+        "matched": 96,
+        "extra": 143,
+        "missed": 7,
+        "accuracy": 0.3902439024390244
+      },
+      "after": {
+        "native_group": 106,
+        "matched": 96,
+        "extra": 118,
+        "missed": 7,
+        "accuracy": 0.4343891402714932
+      },
+      "changed": 377,
+      "assigned": 25907,
+      "labels_sha256": "03a9de67f8d7e784bd0f890dc35121223c5de67a5719eee6494fbc457bd8665b",
+      "seconds_for_consensus": 0.009852436021901667,
+      "verified_native_export": true
+    },
+    {
+      "before": {
+        "native_group": 94,
+        "matched": 96,
+        "extra": 120,
+        "missed": 7,
+        "accuracy": 0.4304932735426009
+      },
+      "after": {
+        "native_group": 94,
+        "matched": 96,
+        "extra": 122,
+        "missed": 7,
+        "accuracy": 0.4266666666666667
+      },
+      "changed": 278,
+      "assigned": 26010,
+      "labels_sha256": "158d63883f8fd4e821e21099d42a02f9274edefd188282eb082edcce51675eea",
+      "seconds_for_consensus": 0.009455216000787914,
+      "verified_native_export": true
+    }
+  ]
+}

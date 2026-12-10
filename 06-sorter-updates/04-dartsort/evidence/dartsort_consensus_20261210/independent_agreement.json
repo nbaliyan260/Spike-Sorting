@@ -1,0 +1,742 @@
+{
+  "independent_outputs": 15,
+  "comparisons": [
+    {
+      "primary_a": 1,
+      "primary_b": 3,
+      "baseline": 0.5178948631062426,
+      "updated": 0.5204101459104965,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 5,
+      "baseline": 0.548386101859243,
+      "updated": 0.5506471929036669,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 7,
+      "baseline": 0.5449743690764246,
+      "updated": 0.5458085053330405,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 9,
+      "baseline": 0.5166083665056762,
+      "updated": 0.5214550163143099,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 11,
+      "baseline": 0.5195455135195909,
+      "updated": 0.5230567244522615,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 13,
+      "baseline": 0.5218133248837165,
+      "updated": 0.525777678728441,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 15,
+      "baseline": 0.5114045274018717,
+      "updated": 0.5160537887505879,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 17,
+      "baseline": 0.5205465485592788,
+      "updated": 0.5247758453945537,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 19,
+      "baseline": 0.5310984145094508,
+      "updated": 0.5327003304025677,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 21,
+      "baseline": 0.5191359911554523,
+      "updated": 0.519110763463933,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 23,
+      "baseline": 0.5210830066026811,
+      "updated": 0.5233767890193621,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 25,
+      "baseline": 0.5138789998839781,
+      "updated": 0.5157286626470033,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 27,
+      "baseline": 0.5058436944379792,
+      "updated": 0.5090015406717047,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 1,
+      "primary_b": 29,
+      "baseline": 0.5163228428745259,
+      "updated": 0.5177270731849647,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 5,
+      "baseline": 0.5125714477438599,
+      "updated": 0.515245566557486,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 7,
+      "baseline": 0.518723201448535,
+      "updated": 0.5221659740162299,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 9,
+      "baseline": 0.5171181333941961,
+      "updated": 0.5185456479438939,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 11,
+      "baseline": 0.5164025137041441,
+      "updated": 0.517106238544307,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 13,
+      "baseline": 0.5098557112591906,
+      "updated": 0.5114409310955947,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 15,
+      "baseline": 0.5153738645913677,
+      "updated": 0.5165614457023139,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 17,
+      "baseline": 0.5218111170799549,
+      "updated": 0.5252162262954163,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 19,
+      "baseline": 0.5196020906724494,
+      "updated": 0.5208254126130634,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 21,
+      "baseline": 0.5117653275843808,
+      "updated": 0.5140542591883204,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 23,
+      "baseline": 0.5156982569994063,
+      "updated": 0.5144808333270202,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 25,
+      "baseline": 0.5051539054346119,
+      "updated": 0.5108412316827755,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 27,
+      "baseline": 0.49862507469003514,
+      "updated": 0.5020167514707466,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 3,
+      "primary_b": 29,
+      "baseline": 0.5150293068157863,
+      "updated": 0.5171685295395922,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 7,
+      "baseline": 0.5363392669668747,
+      "updated": 0.5385419707029199,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 9,
+      "baseline": 0.5212977888918247,
+      "updated": 0.5231934618358693,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 11,
+      "baseline": 0.5169477071953884,
+      "updated": 0.5201901772663093,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 13,
+      "baseline": 0.5222988530911002,
+      "updated": 0.5250776237979706,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 15,
+      "baseline": 0.5125334092338183,
+      "updated": 0.5143915945014359,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 17,
+      "baseline": 0.5246729550175029,
+      "updated": 0.5239182361792075,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 19,
+      "baseline": 0.5289907260883194,
+      "updated": 0.5308320582573087,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 21,
+      "baseline": 0.5191135476004904,
+      "updated": 0.5203915389212923,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 23,
+      "baseline": 0.518985811494429,
+      "updated": 0.519042489264098,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 25,
+      "baseline": 0.5128112941539219,
+      "updated": 0.5131573011022443,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 27,
+      "baseline": 0.5127576226012382,
+      "updated": 0.5117464683861375,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 5,
+      "primary_b": 29,
+      "baseline": 0.5193093589403894,
+      "updated": 0.519438826452893,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 9,
+      "baseline": 0.517899011423547,
+      "updated": 0.520457143609974,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 11,
+      "baseline": 0.5218974508798738,
+      "updated": 0.5233318220694961,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 13,
+      "baseline": 0.5214606550209071,
+      "updated": 0.5222622898094204,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 15,
+      "baseline": 0.5075231873039449,
+      "updated": 0.510325795276688,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 17,
+      "baseline": 0.5264663092685838,
+      "updated": 0.5303565889125881,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 19,
+      "baseline": 0.5276325036140173,
+      "updated": 0.5277348567100255,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 21,
+      "baseline": 0.520978260869888,
+      "updated": 0.522217498770783,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 23,
+      "baseline": 0.5165037659534331,
+      "updated": 0.5170830277332182,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 25,
+      "baseline": 0.5117565914672262,
+      "updated": 0.5133586288020078,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 27,
+      "baseline": 0.499360373581305,
+      "updated": 0.5007686624045757,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 7,
+      "primary_b": 29,
+      "baseline": 0.5242587566552865,
+      "updated": 0.5252753387975095,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 11,
+      "baseline": 0.5279039396822467,
+      "updated": 0.5280269875109211,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 13,
+      "baseline": 0.5269497164533525,
+      "updated": 0.5300066491596069,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 15,
+      "baseline": 0.5123064962034392,
+      "updated": 0.5156979148619509,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 17,
+      "baseline": 0.5253962598539398,
+      "updated": 0.5274772434059749,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 19,
+      "baseline": 0.5250143938440821,
+      "updated": 0.527255396738039,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 21,
+      "baseline": 0.5125916135667751,
+      "updated": 0.5167595103682499,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 23,
+      "baseline": 0.5217711568683651,
+      "updated": 0.5236066208911986,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 25,
+      "baseline": 0.5147897223618869,
+      "updated": 0.518139069371539,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 27,
+      "baseline": 0.49992075896468446,
+      "updated": 0.5036438039936911,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 9,
+      "primary_b": 29,
+      "baseline": 0.5194379245165587,
+      "updated": 0.5232039446781307,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 11,
+      "primary_b": 13,
+      "baseline": 0.5162811572673857,
+      "updated": 0.5209130487238492,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 11,
+      "primary_b": 15,
+      "baseline": 0.5022770890024378,
+      "updated": 0.5061983092460468,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 11,
+      "primary_b": 17,
+      "baseline": 0.5218631941709635,
+      "updated": 0.5240813886123252,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 11,
+      "primary_b": 19,
+      "baseline": 0.5235935037580064,
+      "updated": 0.5259169251000387,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 11,
+      "primary_b": 21,
+      "baseline": 0.5142191369478588,
+      "updated": 0.5180770014787514,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 11,
+      "primary_b": 23,
+      "baseline": 0.518444951210713,
+      "updated": 0.5190124827964063,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 11,
+      "primary_b": 25,
+      "baseline": 0.5135429747876822,
+      "updated": 0.5170871823714872,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 11,
+      "primary_b": 27,
+      "baseline": 0.5061706222680891,
+      "updated": 0.5079980508348712,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 11,
+      "primary_b": 29,
+      "baseline": 0.5184867819243459,
+      "updated": 0.521849987163724,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 13,
+      "primary_b": 15,
+      "baseline": 0.5096595669352919,
+      "updated": 0.5140260076274823,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 13,
+      "primary_b": 17,
+      "baseline": 0.5187884675178446,
+      "updated": 0.5223664102611392,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 13,
+      "primary_b": 19,
+      "baseline": 0.5261952648957776,
+      "updated": 0.5285477179397133,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 13,
+      "primary_b": 21,
+      "baseline": 0.52685853785707,
+      "updated": 0.52557018572888,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 13,
+      "primary_b": 23,
+      "baseline": 0.5099241369665405,
+      "updated": 0.5136089926845747,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 13,
+      "primary_b": 25,
+      "baseline": 0.5115430370511554,
+      "updated": 0.5155711892318917,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 13,
+      "primary_b": 27,
+      "baseline": 0.5023512163125199,
+      "updated": 0.5047765490707559,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 13,
+      "primary_b": 29,
+      "baseline": 0.5267570985073385,
+      "updated": 0.5269356740230856,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 15,
+      "primary_b": 17,
+      "baseline": 0.5033531207529763,
+      "updated": 0.5097247961118359,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 15,
+      "primary_b": 19,
+      "baseline": 0.5197322798908507,
+      "updated": 0.519383010862026,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 15,
+      "primary_b": 21,
+      "baseline": 0.5062080578524657,
+      "updated": 0.5104984190193145,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 15,
+      "primary_b": 23,
+      "baseline": 0.5044719541428887,
+      "updated": 0.508558219908334,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 15,
+      "primary_b": 25,
+      "baseline": 0.49646021234984905,
+      "updated": 0.5022483164790086,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 15,
+      "primary_b": 27,
+      "baseline": 0.49722754900739163,
+      "updated": 0.5011612888699138,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 15,
+      "primary_b": 29,
+      "baseline": 0.5113482481615389,
+      "updated": 0.5141209818025478,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 17,
+      "primary_b": 19,
+      "baseline": 0.5323399686734634,
+      "updated": 0.5320819729231674,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 17,
+      "primary_b": 21,
+      "baseline": 0.5283762054822447,
+      "updated": 0.5287604408643248,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 17,
+      "primary_b": 23,
+      "baseline": 0.5124805627465341,
+      "updated": 0.514496436850585,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 17,
+      "primary_b": 25,
+      "baseline": 0.512302024647308,
+      "updated": 0.51709283523233,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 17,
+      "primary_b": 27,
+      "baseline": 0.5037128568616361,
+      "updated": 0.5058794382671791,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 17,
+      "primary_b": 29,
+      "baseline": 0.5342768733633473,
+      "updated": 0.5354399603700772,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 19,
+      "primary_b": 21,
+      "baseline": 0.5421537221663277,
+      "updated": 0.5409921287702988,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 19,
+      "primary_b": 23,
+      "baseline": 0.5203906622420834,
+      "updated": 0.524032262613339,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 19,
+      "primary_b": 25,
+      "baseline": 0.5188792327675666,
+      "updated": 0.5206627799497594,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 19,
+      "primary_b": 27,
+      "baseline": 0.5073815058779858,
+      "updated": 0.5094438225882616,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 19,
+      "primary_b": 29,
+      "baseline": 0.5454045425254689,
+      "updated": 0.5448470960456715,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 21,
+      "primary_b": 23,
+      "baseline": 0.5121057618737112,
+      "updated": 0.5152158330918859,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 21,
+      "primary_b": 25,
+      "baseline": 0.5082392531681176,
+      "updated": 0.5097258459945231,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 21,
+      "primary_b": 27,
+      "baseline": 0.5001800307024121,
+      "updated": 0.5019417804114438,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 21,
+      "primary_b": 29,
+      "baseline": 0.5477984613788912,
+      "updated": 0.5499785771305413,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 23,
+      "primary_b": 25,
+      "baseline": 0.505522708100089,
+      "updated": 0.5092462530696409,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 23,
+      "primary_b": 27,
+      "baseline": 0.5057277198610365,
+      "updated": 0.5061326499757826,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 23,
+      "primary_b": 29,
+      "baseline": 0.512750075428925,
+      "updated": 0.5128515043658914,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 25,
+      "primary_b": 27,
+      "baseline": 0.5263281486567081,
+      "updated": 0.5287846837181048,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 25,
+      "primary_b": 29,
+      "baseline": 0.5164293786292011,
+      "updated": 0.5185557087621934,
+      "identical_spike_times": false
+    },
+    {
+      "primary_a": 27,
+      "primary_b": 29,
+      "baseline": 0.5090101829240542,
+      "updated": 0.5093611589143496,
+      "identical_spike_times": false
+    }
+  ],
+  "baseline_mean": 0.5173494451717977,
+  "updated_mean": 0.5195425233481361
+}

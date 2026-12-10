@@ -1,0 +1,34 @@
+{
+  "dataset": "C46",
+  "window": "full",
+  "implementation": "TorchBCI DARTsort",
+  "job": "326894",
+  "accuracy": [
+    {
+      "matched_unit": 501,
+      "tp": 6410,
+      "fp": 5,
+      "fn": 393,
+      "accuracy": 0.9415393654524089
+    },
+    {
+      "matched_unit": 500,
+      "tp": 6416,
+      "fp": 7,
+      "fn": 387,
+      "accuracy": 0.942143906020558
+    }
+  ],
+  "repeatability": 0.45550829087041195,
+  "units": [
+    700,
+    696
+  ],
+  "spikes": [
+    1169664,
+    1166970
+  ],
+  "accuracy_tolerance_ms": 1,
+  "repeatability_tolerance_samples": 1,
+  "verified_local_and_hpc": true
+}

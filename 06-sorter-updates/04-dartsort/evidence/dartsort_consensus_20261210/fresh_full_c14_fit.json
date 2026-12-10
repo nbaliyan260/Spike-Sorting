@@ -1,0 +1,20 @@
+{
+  "dataset": "C14",
+  "window": "full",
+  "job": "363335",
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "pid": 1078322,
+  "seconds": 5051.933117687004,
+  "spikes": 1323076,
+  "units": 712,
+  "source": {
+    "detection.py": "1a7b87dfa1a4de405afde071abae40610f11cbdefe675fc4210b4e9a356b1b16",
+    "sorter.py": "c39d71998d70725ba703c40059df032ec0ac49e8cc891bc1e7b9a1ecc80b3a7e",
+    "preprocessing.py": "6b3b1a526c36866aacfad945d84637e8e8dce1608535c426df28dae35684d33a",
+    "motion.py": "c48372131d36c62ea8d25f789e6f6beb81d27d048ce8256d42f91da827f78ab9",
+    "__init__.py": "c01d86093e9a40649b96571a7723a585ed3da582cd4400b8e91519905d7557b6",
+    "clustering.py": "980e4a371e119b37279648354f6a7dac18b2c7ccbff8249f53919d73a026ad8c",
+    "matching.py": "83143dbe00e997d7d2f74de1e553e68f450d816ab2609f067018620516a2c336"
+  }
+}
