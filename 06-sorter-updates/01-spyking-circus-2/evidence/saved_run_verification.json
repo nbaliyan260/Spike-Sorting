@@ -1,0 +1,129 @@
+{
+  "c14": {
+    "runs": [
+      {
+        "run": 1,
+        "archive_sha256": "74680c1f496d09e5f26eee08efe48b7a36823875e46e7742b1dd0e05068cb1c2",
+        "baseline": {
+          "matched_unit": 157,
+          "tp": 5040,
+          "fp": 7280,
+          "fn": 388,
+          "accuracy": 0.39660056657223797,
+          "precision": 0.4090909090909091,
+          "recall": 0.9285187914517318,
+          "f1": 0.5679513184584178,
+          "ground_truth_spikes": 5428,
+          "total_sorted_spikes": 873066,
+          "total_sorted_units": 273
+        },
+        "result": {
+          "matched_unit": 157,
+          "tp": 4442,
+          "fp": 2651,
+          "fn": 986,
+          "accuracy": 0.549820522341874
+        },
+        "scope": "whole saved sorting with common archived OMP fits",
+        "eligible_units": 113,
+        "events_before": 873066,
+        "events_after": 809424,
+        "events_removed": 63642,
+        "unit_ids_with_removed_events": 31
+      },
+      {
+        "run": 2,
+        "archive_sha256": "74680c1f496d09e5f26eee08efe48b7a36823875e46e7742b1dd0e05068cb1c2",
+        "baseline": {
+          "matched_unit": 157,
+          "tp": 5040,
+          "fp": 7280,
+          "fn": 388,
+          "accuracy": 0.39660056657223797,
+          "precision": 0.4090909090909091,
+          "recall": 0.9285187914517318,
+          "f1": 0.5679513184584178,
+          "ground_truth_spikes": 5428,
+          "total_sorted_spikes": 873066,
+          "total_sorted_units": 273
+        },
+        "result": {
+          "matched_unit": 157,
+          "tp": 4442,
+          "fp": 2651,
+          "fn": 986,
+          "accuracy": 0.549820522341874
+        },
+        "scope": "whole saved sorting with common archived OMP fits",
+        "eligible_units": 113,
+        "events_before": 873066,
+        "events_after": 809424,
+        "events_removed": 63642,
+        "unit_ids_with_removed_events": 31
+      }
+    ],
+    "identical_in_reported_scope": true
+  },
+  "c46": {
+    "runs": [
+      {
+        "run": 1,
+        "archive_sha256": "4146f8740efda39359f01ea8fa235d43642ba70fd8a1ca1c07032ba13b14d53b",
+        "baseline": {
+          "matched_unit": 557,
+          "tp": 6634,
+          "fp": 27,
+          "fn": 169,
+          "accuracy": 0.971303074670571,
+          "precision": 0.9959465545713857,
+          "recall": 0.9751580185212406,
+          "f1": 0.9854426619132501,
+          "ground_truth_spikes": 6803,
+          "total_sorted_spikes": 1309272,
+          "total_sorted_units": 282
+        },
+        "result": {
+          "matched_unit": 557,
+          "tp": 6634,
+          "fp": 27,
+          "fn": 169,
+          "accuracy": 0.971303074670571
+        },
+        "scope": "known unit only, other units bounded by their original recall",
+        "eligible": false,
+        "other_unit_max_possible_accuracy": 0.15610759958841688,
+        "intervals_within_1_5ms": 4
+      },
+      {
+        "run": 2,
+        "archive_sha256": "4146f8740efda39359f01ea8fa235d43642ba70fd8a1ca1c07032ba13b14d53b",
+        "baseline": {
+          "matched_unit": 557,
+          "tp": 6634,
+          "fp": 27,
+          "fn": 169,
+          "accuracy": 0.971303074670571,
+          "precision": 0.9959465545713857,
+          "recall": 0.9751580185212406,
+          "f1": 0.9854426619132501,
+          "ground_truth_spikes": 6803,
+          "total_sorted_spikes": 1309272,
+          "total_sorted_units": 282
+        },
+        "result": {
+          "matched_unit": 557,
+          "tp": 6634,
+          "fp": 27,
+          "fn": 169,
+          "accuracy": 0.971303074670571
+        },
+        "scope": "known unit only, other units bounded by their original recall",
+        "eligible": false,
+        "other_unit_max_possible_accuracy": 0.15610759958841688,
+        "intervals_within_1_5ms": 4
+      }
+    ],
+    "identical_in_reported_scope": true
+  },
+  "research_rule_sha256": "829476a93040149e279d917c494091daca5deea4c6a1995e794da0c8e87874d4"
+}

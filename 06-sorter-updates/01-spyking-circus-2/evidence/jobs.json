@@ -1,0 +1,17 @@
+{
+  "hpc": "MBZUAI-Lab",
+  "directory": "/l/users/nazish.baliyan/frontier_lab_sc2_refinement_20261210",
+  "rival_fit": 363211,
+  "full_c14": [
+    363222,
+    363223
+  ],
+  "full_c46": [
+    363224,
+    363225
+  ],
+  "initial_submission": "2026-12-10",
+  "fresh_validation": "Check result.json in each run folder. Apply the final majority safeguard to the first-pass event audit using scripts/finalize_sc2_refinement_runs.py.",
+  "final_c14_verifier": 363267,
+  "final_c46_verifier": 363268
+}

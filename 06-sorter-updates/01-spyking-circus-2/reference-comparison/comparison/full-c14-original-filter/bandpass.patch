@@ -1,0 +1,41 @@
+--- a/torchbci/spykingcircus2/recording.py
++++ b/torchbci/spykingcircus2/recording.py
+@@ -3,7 +3,8 @@
+ import torch
+ from spikeinterface.preprocessing.basepreprocessor import BasePreprocessor, BasePreprocessorSegment
+ 
+-from .preprocessing import BandpassCMR
++from spikeinterface.preprocessing import bandpass_filter
++from spikeinterface.sorters import get_default_sorter_params
+ from .whitening import LocalWhitening
+ 
+ 
+@@ -29,14 +30,22 @@
+     def __init__(self, recording):
+         super().__init__(recording._recording_segments[0])
+         self.num_channels = recording.get_num_channels()
+-        self.front = BandpassCMR(recording.sampling_frequency)
+-        self.front.enable_runtime_measure(False)
++        params = get_default_sorter_params("spykingcircus2")["filtering"]
++        self.filtered = bandpass_filter(recording, dtype="float32", **params)
+ 
+     def read_filtered(self, start, end):
+-        lo = max(0, start - self.front.margin_samples)
+-        hi = min(self.get_num_samples(), end + self.front.margin_samples)
+-        raw = self.parent_recording_segment.get_traces(lo, hi, slice(None))
+-        return self.front(torch.from_numpy(raw), start - lo, hi - end)
++        traces = self.filtered.get_traces(start_frame=start, end_frame=end)
++        filtered = torch.from_numpy(traces)
++        if filtered.shape[1] >= 32:
++            # NumPy median averages the middle pair for an even channel count.
++            middle = filtered.shape[1] // 2
++            lower = filtered.kthvalue((filtered.shape[1] + 1) // 2, dim=1, keepdim=True).values
++            median = lower
++            if filtered.shape[1] % 2 == 0:
++                upper = filtered.kthvalue(middle + 1, dim=1, keepdim=True).values
++                median = (lower + upper) * 0.5
++            filtered = filtered - median
++        return filtered
+ 
+     def get_traces(self, start_frame, end_frame, channel_indices):
+         if start_frame == end_frame:

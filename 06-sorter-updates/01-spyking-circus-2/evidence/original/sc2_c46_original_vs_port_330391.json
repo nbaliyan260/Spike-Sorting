@@ -1,0 +1,76 @@
+{
+  "dataset": "full C46",
+  "sorter": "SpyKING CIRCUS 2",
+  "original": "results/c46_full_spykingcircus2_original_330391",
+  "port": "results/c46_full_sc2_port_326146",
+  "accuracy_tolerance_samples": 30,
+  "pooled_f1_tolerance_samples": 1,
+  "accuracy": {
+    "original": [
+      {
+        "matched_unit": 549,
+        "tp": 6623,
+        "fp": 25,
+        "fn": 180,
+        "accuracy": 0.9699765670767428
+      },
+      {
+        "matched_unit": 557,
+        "tp": 6623,
+        "fp": 32,
+        "fn": 180,
+        "accuracy": 0.968983174835406
+      }
+    ],
+    "port": [
+      {
+        "matched_unit": 557,
+        "tp": 6634,
+        "fp": 27,
+        "fn": 169,
+        "accuracy": 0.971303074670571
+      },
+      {
+        "matched_unit": 557,
+        "tp": 6634,
+        "fp": 27,
+        "fn": 169,
+        "accuracy": 0.971303074670571
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "original_run": 1,
+      "port_run": 1,
+      "original_spikes": 1234711,
+      "port_spikes": 1309272,
+      "matched_spikes": 1004930,
+      "pooled_spike_time_f1": 0.7900445875621024
+    },
+    {
+      "original_run": 1,
+      "port_run": 2,
+      "original_spikes": 1234711,
+      "port_spikes": 1309272,
+      "matched_spikes": 1004930,
+      "pooled_spike_time_f1": 0.7900445875621024
+    },
+    {
+      "original_run": 2,
+      "port_run": 1,
+      "original_spikes": 1269237,
+      "port_spikes": 1309272,
+      "matched_spikes": 1030588,
+      "pooled_spike_time_f1": 0.7993673863461404
+    },
+    {
+      "original_run": 2,
+      "port_run": 2,
+      "original_spikes": 1269237,
+      "port_spikes": 1309272,
+      "matched_spikes": 1030588,
+      "pooled_spike_time_f1": 0.7993673863461404
+    }
+  ]
+}

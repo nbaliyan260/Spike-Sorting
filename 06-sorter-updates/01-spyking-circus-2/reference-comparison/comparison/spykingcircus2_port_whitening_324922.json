@@ -1,0 +1,21 @@
+{
+  "stage": "filter_cmr_local_whitening",
+  "recording": "C14 first 30 s",
+  "job": "324922",
+  "sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "spikeinterface": "0.105.4",
+  "torch": "2.6.0+cpu",
+  "weights_compared": 139876,
+  "weights_outside_tolerance": 0,
+  "max_weight_error": 5.252659320831299e-07,
+  "weight_atol": 1e-05,
+  "weight_rtol": 1e-05,
+  "sample_atol": 0.0001,
+  "sample_rtol": 1e-05,
+  "samples": 900000,
+  "channels": 374,
+  "values_compared": 336600000,
+  "values_outside_tolerance": 0,
+  "max_sample_error": 5.340576171875e-05,
+  "passed": true
+}

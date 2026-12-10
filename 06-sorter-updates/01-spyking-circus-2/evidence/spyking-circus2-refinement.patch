@@ -1,0 +1,160 @@
+diff --git a/torchbci/spykingcircus2/sorter.py b/torchbci/spykingcircus2/sorter.py
+index a45ad9f..d3abc29 100644
+--- a/torchbci/spykingcircus2/sorter.py
++++ b/torchbci/spykingcircus2/sorter.py
+@@ -16,14 +16,21 @@ from .motion import MotionCorrection
+ class SorterResult:
+     sorting: object
+     stage_counts: dict
++    unfiltered_sorting: object = None
+ 
+ 
+-def run_spykingcircus2(recording, work_dir, *, seed=42, n_jobs=4, mp_context=None):
++def run_spykingcircus2(recording, work_dir, *, seed=42, n_jobs=4, mp_context=None,
++                       refine_contaminated_units=False):
+     """Run all stages from raw traces in a new directory, using one-second chunks.
+ 
+     The output sorting uses frames in the input recording and native unit IDs.
+     The scratch directory retains the fitted motion field and corrected signal.
+     For controlled C14 on Linux, use four fork workers and one thread per worker.
++    Set refine_contaminated_units=True to screen weak template fits in unmerged
++    groups with frequent short intervals. The work directory then contains
++    weak_fit_audit.npz with each excluded assignment and its fitted amplitude.
++    A group is screened only when a majority of its assignments survive.
++    The result also exposes the complete pre-screening unfiltered_sorting.
+     """
+     from spikeinterface.core import BinaryRecordingExtractor, get_noise_levels
+     from .recording import WhitenedRecording
+@@ -79,4 +86,10 @@ def run_spykingcircus2(recording, work_dir, *, seed=42, n_jobs=4, mp_context=Non
+     counts = dict(detected=len(peaks), selected=len(clusters.selected_indices), clusters=len(clusters.unit_ids),
+                   assigned=int((clusters.peak_labels >= 0).sum()), templates=len(bank.unit_ids),
+                   matched=len(matches), merge_groups=len(cleaned.merge_history))
+-    return SorterResult(cleaned.sorting, counts)
++    sorting = cleaned.sorting
++    if refine_contaminated_units:
++        from .refinement import refine_weak_fits
++
++        sorting, counts["weak_fits_removed"] = refine_weak_fits(
++            sorting, matches, bank, folder / "weak_fit_audit.npz")
++    return SorterResult(sorting, counts, cleaned.sorting if refine_contaminated_units else None)
+diff --git a/torchbci/spykingcircus2/refinement.py b/torchbci/spykingcircus2/refinement.py
+new file mode 100644
+index 0000000..54681c9
+--- /dev/null
++++ b/torchbci/spykingcircus2/refinement.py
+@@ -0,0 +1,78 @@
++"""Optional post-merge cleanup of weak fits in groups with short-interval contamination."""
++import numpy as np
++
++
++def eligible_for_refinement(times, sampling_frequency):
++    """Compare adjacent intervals per millisecond at 0–1.5 ms and 2–10 ms."""
++    if times.size < 200:
++        return False
++    intervals = np.diff(times)
++    short = np.count_nonzero(intervals <= .0015 * sampling_frequency)
++    reference = np.count_nonzero((intervals > .002 * sampling_frequency) &
++                                 (intervals <= .010 * sampling_frequency))
++    return short >= 20 and short / 1.5 >= .30 * reference / 8
++
++
++def majority_supported_removals(unit_indices, candidate_rows, n_units):
++    """Permit cleanup only when a strict majority of that unit's events survive."""
++    sizes = np.bincount(unit_indices, minlength=n_units)
++    flagged = np.bincount(unit_indices[candidate_rows], minlength=n_units)
++    supported = (flagged > 0) & (2 * flagged < sizes)
++    return supported[unit_indices[candidate_rows]]
++
++
++def weak_fit_rows(vector, final_ids, matches, template_ids, sampling_frequency):
++    """Return rejected final row indices and fitted amplitudes in the same order.
++
++    Only unmerged units whose event identities survive cleaning are eligible.
++    A merged unit can contain several shapes with different amplitude scales.
++    """
++    if not np.isfinite(sampling_frequency) or sampling_frequency <= 0:
++        raise ValueError("Expected a positive finite sampling rate")
++    times = vector["sample_index"]
++    fitted_times = matches["sample_index"]
++    if np.any(np.diff(times) < 0) or np.any(np.diff(fitted_times) < 0):
++        raise ValueError("Final and matched events must be in chronological order")
++    if np.any(vector['segment_index'] != 0) or np.any(matches['segment_index'] != 0):
++        raise ValueError("Expected single-segment events")
++    if not np.isfinite(matches['amplitude']).all():
++        raise ValueError("Expected finite fitted amplitudes")
++    rejected = np.zeros(times.size, dtype=bool)
++    rejected_amplitudes = np.zeros(times.size, dtype=matches['amplitude'].dtype)
++    template_positions = {u: i for i, u in enumerate(template_ids)}
++    eligible_units = []
++    for index, uid in enumerate(final_ids):
++        if uid not in template_positions:
++            continue
++        rows = np.flatnonzero(vector['unit_index'] == index)
++        current = times[rows]
++        if not eligible_for_refinement(current, sampling_frequency):
++            continue
++        fit = np.flatnonzero(matches['cluster_index'] == template_positions[uid])
++        if not np.array_equal(current, fitted_times[fit]):
++            # Censoring or another cleaning stage changed the time identities.
++            continue
++        eligible_units.append(uid)
++        weak = matches['amplitude'][fit] <= 1.
++        rejected[rows[weak]] = True
++        rejected_amplitudes[rows[weak]] = matches['amplitude'][fit[weak]]
++    rows = np.flatnonzero(rejected)
++    supported = majority_supported_removals(vector['unit_index'], rows, len(final_ids))
++    rejected[rows[~supported]] = False
++    return rejected, rejected_amplitudes[rejected], np.asarray(eligible_units, dtype=final_ids.dtype)
++
++
++def refine_weak_fits(sorting, matches, templates, audit_path):
++    from spikeinterface.core import NumpySorting
++
++    vector = sorting.to_spike_vector()
++    rejected, amplitudes, eligible = weak_fit_rows(
++        vector, sorting.unit_ids, matches, templates.unit_ids, sorting.sampling_frequency)
++    np.savez_compressed(audit_path, rejected_rows=np.flatnonzero(rejected),
++                        rejected_events=vector[rejected], fitted_amplitudes=amplitudes,
++                        unit_ids=sorting.unit_ids, eligible_units=eligible)
++    if not np.any(rejected):
++        return sorting, 0
++    refined = NumpySorting(vector[~rejected], sorting.sampling_frequency, sorting.unit_ids)
++    sorting.copy_metadata(refined)
++    return refined, int(rejected.sum())
+diff --git a/tests/test_spykingcircus2_refinement.py b/tests/test_spykingcircus2_refinement.py
+new file mode 100644
+index 0000000..b459b97
+--- /dev/null
++++ b/tests/test_spykingcircus2_refinement.py
+@@ -0,0 +1,31 @@
++import numpy as np
++
++from torchbci.spykingcircus2.refinement import weak_fit_rows, majority_supported_removals
++
++
++def test_majority_protects_ties_and_remove_only_within_supported_units():
++    labels = np.array([0, 1, 2, 0, 1, 2, 0, 1, 2, 0, 1])
++    # Remove 1/4 in group 0; leave groups with 2/4 and 2/3 protected.
++    rows = np.array([0, 1, 2, 4, 5])
++    assert majority_supported_removals(labels, rows, 3).tolist() == [True,False,False,False,False]
++
++
++def test_weak_fit_rows_matches_by_unit_identity_and_protects_clean_trains():
++    n = 240
++    dirty = np.arange(n)*30
++    clean = np.arange(n)*100
++    times = np.r_[dirty,clean]
++    index = np.repeat([0,1],n)
++    order=np.argsort(times,kind='stable')
++    vec=np.zeros(2*n,dtype=[('sample_index','i8'),('unit_index','i8'),('segment_index','i8')])
++    vec['sample_index'],vec['unit_index']=times[order],index[order]
++    fits=np.zeros(2*n,dtype=[('sample_index','i8'),('cluster_index','i8'),('amplitude','f8'),('segment_index','i8')])
++    fits['sample_index']=vec['sample_index']
++    fits['cluster_index']=1-vec['unit_index']
++    fits['amplitude']=np.where(vec['sample_index']%90==0,.85,1.25)
++    rejected,amps,eligible=weak_fit_rows(vec,np.array([20,10]),fits,np.array([10,20]),30000.)
++    assert eligible.tolist()==[20]
++    assert np.all(amps==.85) and rejected.sum()==80 and not np.any(rejected[vec['unit_index']==1])
++    # An unmatched merged ID must retain all events despite identical times.
++    rejected,_,_=weak_fit_rows(vec,np.array([30,10]),fits,np.array([10,20]),30000.)
++    assert not np.any(rejected)

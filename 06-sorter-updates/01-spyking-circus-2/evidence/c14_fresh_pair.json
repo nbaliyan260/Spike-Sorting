@@ -1,0 +1,89 @@
+{
+  "recording": "c14",
+  "runs": [
+    {
+      "run": 1,
+      "job": "363222",
+      "original_native_sha256": "74680c1f496d09e5f26eee08efe48b7a36823875e46e7742b1dd0e05068cb1c2",
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "first_stage_provenance": {
+        "sorter.py": "637aa45eff01609b825a4423a14b60c60cb6a6445dd0255bd725a8ee94571312",
+        "refinement.py": "2d67cf7db44721801baeebd5bccaafed0b807ad53dae36f4e01ec5c2b5dd86d2"
+      },
+      "safeguards_source_sha256": "750130f6db6f9549526decc98be72c20f8ccf0a6ecbd1a1889d5e2c6d7de1583",
+      "raw_run_seconds_through_first_screen": 6378.365263710002,
+      "baseline": {
+        "matched_unit": 157,
+        "tp": 5040,
+        "fp": 7280,
+        "fn": 388,
+        "accuracy": 0.39660056657223797,
+        "precision": 0.4090909090909091,
+        "recall": 0.9285187914517318,
+        "f1": 0.5679513184584178,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 873066,
+        "total_sorted_units": 273
+      },
+      "refined": {
+        "matched_unit": 157,
+        "tp": 4442,
+        "fp": 2651,
+        "fn": 986,
+        "accuracy": 0.549820522341874
+      },
+      "matched_spikes_lost": 598,
+      "extra_spikes_removed": 4629,
+      "total_before": 873066,
+      "total_after": 809424,
+      "whole_output_removed": 63642,
+      "changed_unit_count": 31,
+      "total_units": 273,
+      "checked_unit": 157,
+      "export_sha256": "d6c5542108695c6c3d17feea2763ae7b179b12e62556fcb953057466652035e4"
+    },
+    {
+      "run": 2,
+      "job": "363223",
+      "original_native_sha256": "74680c1f496d09e5f26eee08efe48b7a36823875e46e7742b1dd0e05068cb1c2",
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "first_stage_provenance": {
+        "sorter.py": "637aa45eff01609b825a4423a14b60c60cb6a6445dd0255bd725a8ee94571312",
+        "refinement.py": "2d67cf7db44721801baeebd5bccaafed0b807ad53dae36f4e01ec5c2b5dd86d2"
+      },
+      "safeguards_source_sha256": "750130f6db6f9549526decc98be72c20f8ccf0a6ecbd1a1889d5e2c6d7de1583",
+      "raw_run_seconds_through_first_screen": 6161.319422052999,
+      "baseline": {
+        "matched_unit": 157,
+        "tp": 5040,
+        "fp": 7280,
+        "fn": 388,
+        "accuracy": 0.39660056657223797,
+        "precision": 0.4090909090909091,
+        "recall": 0.9285187914517318,
+        "f1": 0.5679513184584178,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 873066,
+        "total_sorted_units": 273
+      },
+      "refined": {
+        "matched_unit": 157,
+        "tp": 4442,
+        "fp": 2651,
+        "fn": 986,
+        "accuracy": 0.549820522341874
+      },
+      "matched_spikes_lost": 598,
+      "extra_spikes_removed": 4629,
+      "total_before": 873066,
+      "total_after": 809424,
+      "whole_output_removed": 63642,
+      "changed_unit_count": 31,
+      "total_units": 273,
+      "checked_unit": 157,
+      "export_sha256": "d6c5542108695c6c3d17feea2763ae7b179b12e62556fcb953057466652035e4"
+    }
+  ],
+  "identical_all_native_times_labels_and_unit_ids": true,
+  "validation": "Two independent full raw CPU runs reproduced their archived unfiltered outputs. The last majority safeguard used the saved pre-screen event vector and each fresh run\u2019s audit."
+}

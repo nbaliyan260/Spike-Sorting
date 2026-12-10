@@ -1,0 +1,1460 @@
+{
+  "node": "ws-l1-009",
+  "n_runs": 30,
+  "n_pairs": 435,
+  "exact_pairs": 435,
+  "mean_accuracy_percent": 36.9666861484512,
+  "sd_accuracy_percentage_points": 0.0,
+  "min_accuracy_percent": 36.9666861484512,
+  "max_accuracy_percent": 36.9666861484512,
+  "mean_runtime_minutes": 28.62750690958501,
+  "median_runtime_minutes": 28.46419534380002,
+  "min_runtime_minutes": 28.27723469616661,
+  "max_runtime_minutes": 30.474170854933377,
+  "runtime_scope": "Fresh reference worker wall time including imports, preprocessing, sorting and final spike export. Excludes queue, checksum, accuracy scoring and archival.",
+  "exact_definition": "Numerically identical spike times in samples, group labels in saved order, and mapping to original group IDs.",
+  "runs": [
+    {
+      "run": 1,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1817.8907012290001,
+      "runtime_minutes": 30.29817835381667,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 2,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1828.4502512960025,
+      "runtime_minutes": 30.474170854933377,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 3,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1705.94859030901,
+      "runtime_minutes": 28.432476505150166,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 4,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1701.76017859501,
+      "runtime_minutes": 28.362669643250168,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 5,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1708.4034625409986,
+      "runtime_minutes": 28.473391042349977,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 6,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1705.0998928719928,
+      "runtime_minutes": 28.418331547866547,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 7,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1698.2752121790109,
+      "runtime_minutes": 28.30458686965018,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 8,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1705.100820202002,
+      "runtime_minutes": 28.4183470033667,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 9,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1712.5242674530018,
+      "runtime_minutes": 28.542071124216697,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 10,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1717.6224678019935,
+      "runtime_minutes": 28.627041130033223,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 11,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1713.4571700180095,
+      "runtime_minutes": 28.55761950030016,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 12,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1713.7351624629955,
+      "runtime_minutes": 28.562252707716592,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 13,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1711.844003670005,
+      "runtime_minutes": 28.530733394500082,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 14,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1697.7025391350035,
+      "runtime_minutes": 28.295042318916725,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 15,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1718.2089315940102,
+      "runtime_minutes": 28.63681552656684,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 16,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1706.7321492099873,
+      "runtime_minutes": 28.445535820166455,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 17,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1701.4614429559879,
+      "runtime_minutes": 28.35769071593313,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 18,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1707.3410624230019,
+      "runtime_minutes": 28.455684373716696,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 19,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1696.6340817699966,
+      "runtime_minutes": 28.27723469616661,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 20,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1696.9061845770048,
+      "runtime_minutes": 28.28176974295008,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 21,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1704.853436475998,
+      "runtime_minutes": 28.414223941266634,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 22,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1701.7385042259993,
+      "runtime_minutes": 28.362308403766654,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 23,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1717.5326425810053,
+      "runtime_minutes": 28.625544043016756,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 24,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1707.6259284929984,
+      "runtime_minutes": 28.460432141549973,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 25,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1721.2319690139993,
+      "runtime_minutes": 28.687199483566655,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 26,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1708.077512763004,
+      "runtime_minutes": 28.467958546050067,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 27,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1752.3133189379878,
+      "runtime_minutes": 29.205221982299797,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 28,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1742.750548238997,
+      "runtime_minutes": 29.04584247064995,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 29,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1699.4114515429974,
+      "runtime_minutes": 28.32352419238329,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    },
+    {
+      "run": 30,
+      "accuracy_percent": 36.9666861484512,
+      "runtime_seconds": 1708.878552686001,
+      "runtime_minutes": 28.481309211433352,
+      "matched": 5060,
+      "extra": 8260,
+      "missed": 368,
+      "total_sorted_spikes": 872501,
+      "units": 279
+    }
+  ],
+  "trial_records": [
+    {
+      "run": 1,
+      "job": "357112",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1817.8907012290001,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "0dceddf4a9ee2c3ffa1f2b504f3b3881b986984d03e0668f62f31fcadddc53ba",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 2,
+      "job": "357113",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1828.4502512960025,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "1eb6f7c38cf0599a49923aba917eda2ac19f0ffe8660387e00de0f5361955da5",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 3,
+      "job": "357142",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1705.94859030901,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "5b497df48928ed56a3d4ba508672b1d9b0f87739f68c0b0e80d401a8e49b983e",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 4,
+      "job": "357143",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1701.76017859501,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "4d93e16fa6bf892e6f28a80401070a6315a407af67fc72e724f2d39bdaecf1c7",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 5,
+      "job": "357189",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1708.4034625409986,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "5d0115ca1d98600118a450c159c9ef78775d61d549550db4f51b29348d4121c1",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 6,
+      "job": "357190",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1705.0998928719928,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "5a0d0da439c2c5166d803941400e152e15eb817c659dadafaceb347580da420d",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 7,
+      "job": "357233",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1698.2752121790109,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "1a4091a674f4c7d605e2b2868ef3ca38ae4876896a571a881f1c0fcc688b6388",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 8,
+      "job": "357234",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1705.100820202002,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "88af0f670eb7ad52ca4fa7c2180143ee0c9275321c0c626b9473781a9273d8da",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 9,
+      "job": "357287",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1712.5242674530018,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "7ca9e53b7fcd7032667926d20a9e79bb3baca7682f0f6a3ddd8af09dfa438f7a",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 10,
+      "job": "357288",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1717.6224678019935,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "1ceda9a636acc81c14b9f425d500f91f7b46e510cc24abb03f50a6ecf7538adf",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 11,
+      "job": "357326",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1713.4571700180095,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "73db6a062986f1832dca6d6d5645b9705c3e4f04559f0fcb2de20d8961bd057c",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 12,
+      "job": "357327",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1713.7351624629955,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "c893f0dbc8f6cd2f0de6d858b7ce50232c48e06090c63e20d0f530a93be12108",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 13,
+      "job": "357402",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1711.844003670005,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "cc96a0a163a3af117f7f24d142be779b1946f76639746965a65d7b5ffcfac6e5",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 14,
+      "job": "357403",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1697.7025391350035,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "fb2998be979093429fe0534f7ac4190af7a07918795c8045e1cc147cd572fd88",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 15,
+      "job": "357447",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1718.2089315940102,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "83e4b14a52d6f60bb850a47854d55d803af86703ef4210b99feb792d1ecbc522",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 16,
+      "job": "357448",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1706.7321492099873,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "ecd15ac583d120fa5b291d4bf99d6fb8feae29a68d02248d9f70cac67e374cf9",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 17,
+      "job": "357518",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1701.4614429559879,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "46738a7a1b41d9feb9a8ad49f221b64c6624b745aa2a6d109eb2c1c620e6e0b9",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 18,
+      "job": "357520",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1707.3410624230019,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "359e2e724b79253a36c822c74782c527d273d0fd01ee07d72d33c03880e6d2c9",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 19,
+      "job": "357578",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1696.6340817699966,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "5abaa38d9cec1f0772e9741f020aef8d426c89ebf9a96edb53afdcc7fc9b37e7",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 20,
+      "job": "357580",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1696.9061845770048,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "e76fc8068e38c5b1e0f32a62bf08ac4497bd6885d4720f6426a26e7f4c832e5c",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 21,
+      "job": "357632",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1704.853436475998,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "332b55f9451f2b798ca33b9ab6d65f7366195728ce0d7d778ce277ec10a5f442",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 22,
+      "job": "357633",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1701.7385042259993,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "929410c5728e6a537dde42a58135279d5a65e1e8e638cb19257cfe47dc9da20f",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 23,
+      "job": "357699",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1717.5326425810053,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "9c10d4c1ed96375e64e1a8fb0125505853a4dc07053e824ba7c89222c4a92d71",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 24,
+      "job": "357700",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1707.6259284929984,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "121f3f31e460f72699f0e238847f0d38b0154a7867e571c0e7d511ed502d662b",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 25,
+      "job": "357759",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1721.2319690139993,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "f9b0c27ceb1bf4dde8de3eeac4cb11ac04789ba967f136e42cb9ffed314a074c",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 26,
+      "job": "357762",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1708.077512763004,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "d70dfa67e2b47f74b454958b571eed6b8c613ba7d529f3dcba2e6fb17651633b",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 27,
+      "job": "357823",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1752.3133189379878,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "b51dfc1a978a6bcbbb0f803825bc436bc61389cf09be81c75db08507358cb295",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 28,
+      "job": "357824",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1742.750548238997,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "f00035f1138712d57f8bb307d29948eea9597ce6f1dee15746dcb559637bdb51",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 29,
+      "job": "357932",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1699.4114515429974,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "708deebc5651d15a063042c1ea8e28ebfd3c392b084129eb1d87ae7c4b05b39b",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    },
+    {
+      "run": 30,
+      "job": "356890",
+      "node": "ws-l1-009",
+      "dataset": "full C14",
+      "compute": "CPU",
+      "workers": 4,
+      "seed": 42,
+      "deterministic_peaks_detection": true,
+      "versions": {
+        "spikeinterface": "0.105.4",
+        "torch": "2.6.0+cpu"
+      },
+      "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+      "accuracy": {
+        "matched_unit": 34,
+        "tp": 5060,
+        "fp": 8260,
+        "fn": 368,
+        "accuracy": 0.369666861484512,
+        "precision": 0.37987987987987987,
+        "recall": 0.9322033898305084,
+        "f1": 0.5397909110305099,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 872501,
+        "total_sorted_units": 279
+      },
+      "sort_seconds": 1708.878552686001,
+      "output_hashes": {
+        "spike_times.npy": "c66d7bf7964c6e4df4f40863587089b33c20cfc114bec1a26a42f34c82531848",
+        "spike_clusters.npy": "f7a93f8de93fec0ad83f85cbb71c141b2ab40ad3e4e75fd45a7e694767c95cb8",
+        "unit_id_mapping.json": "2a269b88df3ec27ccfd6435b524efc26f583914d0b45df7c697c0a748eba2a5e",
+        "input_mapping.json": "03f2f81bbe904ebaed9c1802b475e08baa9e5dd99b9dd12d41a0a36612d794b2",
+        "parameters.json": "a10650098f76d234d2338868d92bbbcb36ee56b901f9a85ceb3b4d0de7bea1ae",
+        "repeatability_control.json": "1a2ee50bd019a5feb91adca89518cf8d0e7f0f6223c72b0e9a44a9e27c0dde1b"
+      }
+    }
+  ]
+}

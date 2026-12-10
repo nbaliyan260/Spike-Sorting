@@ -1,0 +1,24 @@
+{
+  "job": 363224,
+  "before": 1309272,
+  "after": 1247305,
+  "removed": 61967,
+  "changed_units": 22,
+  "score": {
+    "matched_unit": 557,
+    "tp": 6634,
+    "fp": 27,
+    "fn": 169,
+    "accuracy": 0.971303074670571
+  },
+  "pooled_f1_by_original_run": [
+    {
+      "archived_port": 0.7900445875621024,
+      "refined_port": 0.7719684321132498
+    },
+    {
+      "archived_port": 0.7993673863461404,
+      "refined_port": 0.780679996598507
+    }
+  ]
+}

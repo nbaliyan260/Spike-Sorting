@@ -1,0 +1,16 @@
+{
+  "accuracy": {
+    "tolerance_ms": 1.0
+  },
+  "unchanged_working_settings": {
+    "algorithm": "existing TorchBCI Kilosort4",
+    "branch": "torchbci-module",
+    "commit": "29b5064359a545da66f695020233e3641dd87124",
+    "seed": 42,
+    "determinism_mode": "relaxed-determinism",
+    "memory_optimization": true,
+    "initial_same_seed_processes": 2,
+    "repeatability_tolerance_samples": 1,
+    "unit_match_f1_threshold_strict": 0.95
+  }
+}
