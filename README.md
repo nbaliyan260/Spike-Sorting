@@ -14,7 +14,7 @@ The experiments also track how long a run takes, whether the same code gives the
 | [2 · Twelve-sorter benchmark](02-twelve-sorter-benchmark/README.md) | Five additions brought the C14 comparison to 24 reported runs across 12 sorters. | [Results and spike counts](02-twelve-sorter-benchmark/reports/C14_BENCHMARK_REPORT.txt) |
 | [3 · First TorchBCI ports](03-first-two-torchbci-ports/README.md) | SpyKING CIRCUS 2 and DARTsort ran twice on short and full C14 and C46. Individual stages were checked against the originals. | [Port modules](03-first-two-torchbci-ports/repos/torchbci-official/torchbci/) |
 | [4 · Four-port comparison](04-four-port-comparison/README.md) | Lupin and TDC 2 completed the four-sorter comparison. It covers accuracy, repeatability and agreement with the original. | [Short and full recording results](04-four-port-comparison/README.md#results) |
-| [5 · Repeatability and GPU tests](05-repeatability-and-gpu/README.md) | Eleven settings were tested 30 times each on full C14. Follow-up checks traced where the port outputs changed. | [Results by setting](05-repeatability-and-gpu/30-run-results/README.md) · [330 individual runs](05-repeatability-and-gpu/30-run-results/all-runs.csv) |
+| [5 · Repeatability and GPU tests](05-repeatability-and-gpu/README.md) | Eleven settings were tested 30 times each on full C14. Follow-up checks traced where the port outputs changed. | [Results by setting](05-repeatability-and-gpu/30-run-results/README.md) · [330 individual runs](05-repeatability-and-gpu/30-run-results/all-runs.csv) · [Original and updated SpyKING CIRCUS 2 scores](05-repeatability-and-gpu/README.md#spyking-circus-2-on-full-c14-and-c46) |
 
 ## How to read the results
 
