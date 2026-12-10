@@ -1,0 +1,108 @@
+{
+  "dataset": "C46",
+  "window": "full",
+  "left": {
+    "directory": "reports/tdc2_port_trace_20261210/runs/c46-full-363695/original-all-controls",
+    "score": {
+      "matched_unit": 698,
+      "tp": 6585,
+      "fp": 23,
+      "fn": 218,
+      "accuracy": 0.9646938177556402
+    },
+    "units": 397,
+    "spikes": 602431,
+    "seconds": 355.98069060299895
+  },
+  "right": {
+    "directory": "reports/tdc2_port_trace_20261210/runs/c46-full-363695/controlled-port-2",
+    "score": {
+      "matched_unit": 692,
+      "tp": 6592,
+      "fp": 16,
+      "fn": 211,
+      "accuracy": 0.9667106613873002
+    },
+    "units": 388,
+    "spikes": 602567,
+    "seconds": 1119.2970612700155,
+    "stage_counts": {
+      "detected": 424549,
+      "selected": 424549,
+      "clusters": 406,
+      "templates": 390,
+      "matched": 602570,
+      "merge_groups": 2,
+      "reference_detections": null,
+      "reference_chunk_matches": null,
+      "motion_correction": false
+    },
+    "stage_scores": {
+      "after_clustering": {
+        "matched_unit": 692,
+        "tp": 4861,
+        "fp": 31,
+        "fn": 1942,
+        "accuracy": 0.7112964588820603,
+        "precision": 0.9936631234668847,
+        "recall": 0.7145377039541378,
+        "f1": 0.8312954253954682,
+        "ground_truth_spikes": 6803,
+        "total_sorted_spikes": 417699,
+        "total_sorted_units": 406
+      },
+      "before_merging": {
+        "matched_unit": 692,
+        "tp": 6592,
+        "fp": 16,
+        "fn": 211,
+        "accuracy": 0.9667106613873002,
+        "precision": 0.9975786924939467,
+        "recall": 0.9689842716448626,
+        "f1": 0.9830735963015436,
+        "ground_truth_spikes": 6803,
+        "total_sorted_spikes": 602570,
+        "total_sorted_units": 390
+      },
+      "after_merging": {
+        "matched_unit": 692,
+        "tp": 6592,
+        "fp": 16,
+        "fn": 211,
+        "accuracy": 0.9667106613873002,
+        "precision": 0.9975786924939467,
+        "recall": 0.9689842716448626,
+        "f1": 0.9830735963015436,
+        "ground_truth_spikes": 6803,
+        "total_sorted_spikes": 602567,
+        "total_sorted_units": 388
+      }
+    }
+  },
+  "stage_equal": {
+    "whitening_matrix": false,
+    "noise": false,
+    "candidates": false,
+    "selected_peaks": false,
+    "cluster_labels": false,
+    "cluster_ids": false,
+    "template_ids": false,
+    "template_shapes": false,
+    "matched_events": false,
+    "final_times": false,
+    "final_labels": false
+  },
+  "first_difference": "whitening_matrix",
+  "identical": {
+    "times": false,
+    "labels": false,
+    "native_vector": false,
+    "unit_ids": false
+  },
+  "agreement": {
+    "pooled_f1": 0.9494638165374548,
+    "paired_f1": 0.965463399887085,
+    "recovery": 0.8,
+    "repeatability": 0.8960781232623249
+  }
+}

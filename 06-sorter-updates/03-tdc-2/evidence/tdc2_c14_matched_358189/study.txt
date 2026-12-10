@@ -1,0 +1,14 @@
+TDC 2 on full C14 • matched comparison
+
+Run in the Nazish Baliyan MBZUAI lab account. All local paths below are relative to the project root.
+
+Original CPU cohort: job 358189. Thirty fresh processes in sequence on ws-l1-021. Locally exclusive CPU detector with four workers. Stage settings, source data, seed 42, four-CPU allocation, chunk length, scratch policy, timer and scoring match the archived GPU-detection cohort. Both arms use SpikeInterface 0.105.4 and the CUDA build of PyTorch 2.6.0. The CPU job hides GPUs. Jobs ran at different times; host load and filesystem cache can differ.
+
+GPU-detection cohort: job 356852 and scoring job 356853. The Torch detector runs on cuda:0 using one worker on an RTX 5000 Ada. All other stages use four CPU workers. Original tested runner: scripts/tdc2_gpu_detection_pilot.py. Archived outcome: reports/tdc2_c14_gpu_30_356852/summary.json.
+
+Input and scores: 32,401,361 frames, 374 connected channels, 5,428 known spikes. Accuracy counts matches to one neuron within 30 samples. Repeatability compares all detected events/groups within a condition using one sample of tolerance. There are 435 unique pairs per 30 runs. Runtime covers the full worker through export verification, excluding separate accuracy scoring, Slurm queue, setup and raw-file verification. The two cohorts are matched by experimental settings. Their individual run numbers have no biological pairing.
+
+Separating hardware from detector code: job 358203 on ws-l1-011 applies the same SI Torch detector, one worker, to the same cached full-C14 signal and same channel noise levels on CPU and GPU. Each device gets a one-second warm-up. The timed order is CPU, GPU, GPU, CPU. Compare each candidate's sample index and electrode, and its amplitude. This tests detection; it does not give a final-sort accuracy score.
+
+Shared HPC work directory: /l/users/nazish.baliyan/frontier_lab_tdc2_matched_20261208
+CPU worker, independent verification and comparison: scripts/tdc2_matched_cpu.sbatch, scripts/tdc2_gpu_repeat_scores.py and scripts/tdc2_matched_summary.py.

@@ -1,0 +1,17 @@
+{
+  "account": "nabeel.jamshed",
+  "directory": "/l/users/nabeel.jamshed/tdc2_port_trace_20261210_G6CBYV",
+  "device": "CPU",
+  "jobs": {
+    "363683": "Short C14 baseline and fixed-whitening pairs",
+    "363685": "Full C14 original with fixed whitening",
+    "363686": "Full C46 original with fixed whitening",
+    "363691": "Short C14 selection and template controls",
+    "363694": "Full C14 revised port pair and matched controlled original",
+    "363695": "Full C46 revised port pair and matched controlled original",
+    "363765": "Short C14 paired check with fixed random sampling for the fine matching detector",
+    "363793": "Short C14 fresh-process check of the implementation with seeded fine-detector calibration",
+    "363810": "Full C14, final CPU port pair and matched original with fixed fine-detector calibration",
+    "363811": "Full C46, final CPU port pair and matched original with fixed fine-detector calibration"
+  }
+}

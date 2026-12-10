@@ -1,0 +1,12 @@
+{
+  "dataset": "C46",
+  "job": "363990",
+  "frames": 24301032,
+  "cut": 12150516,
+  "target": 692,
+  "events": 6608,
+  "input_sha256": "28a39b47b7c49a4d48b6641b54defd475f6373996a76d5d094657f24cf99eab5",
+  "baseline_times_sha256": "87b1e8970978d12d2af5755366477d86c7197c574b4d6c9db6353d7fe2990c12",
+  "baseline_labels_sha256": "79fabd4d8a8706a822d41524cf260572c52b0a8db1b03e8681d1c6e24894c3ab",
+  "matches_frozen_export": true
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="326" viewBox="0 0 1000 326"><rect width="1000" height="326" rx="16" fill="#fffaf2"/><g font-family="Arial, sans-serif" fill="#282322">
+<text x="500" y="41" fill="#282322" text-anchor="middle" font-size="30" font-weight="700">Full-recording accuracy</text>
+<text x="500" y="68" fill="#282322" text-anchor="middle" font-size="17" font-weight="700">One neuron with independently measured spike times per recording</text>
+<rect x="16" y="88" width="968" height="42" rx="5" fill="#922d37"/>
+<text x="32" y="116" fill="#fff" text-anchor="start" font-size="19" font-weight="700">CPU configuration</text>
+<text x="540" y="116" fill="#fff" text-anchor="middle" font-size="19" font-weight="700">C14</text>
+<text x="810" y="116" fill="#fff" text-anchor="middle" font-size="19" font-weight="700">C46</text>
+<rect x="16" y="132" width="968" height="43" fill="#ffffff"/>
+<text x="32" y="160" fill="#282322" text-anchor="start" font-size="18" font-weight="400">Original</text>
+<text x="540" y="160" fill="#282322" text-anchor="middle" font-size="18" font-weight="400">65.29% / 61.98%</text>
+<text x="810" y="160" fill="#282322" text-anchor="middle" font-size="18" font-weight="400">97.05% / 97.18%</text>
+<rect x="16" y="177" width="968" height="43" fill="#faf5ed"/>
+<text x="32" y="205" fill="#282322" text-anchor="start" font-size="18" font-weight="400">Earlier TorchBCI port</text>
+<text x="540" y="205" fill="#282322" text-anchor="middle" font-size="18" font-weight="400">63.89% / 62.00%</text>
+<text x="810" y="205" fill="#282322" text-anchor="middle" font-size="18" font-weight="400">96.67% / 96.74%</text>
+<rect x="16" y="222" width="968" height="43" fill="#ffdf88"/>
+<text x="32" y="250" fill="#282322" text-anchor="start" font-size="18" font-weight="700">Revised TorchBCI port</text>
+<text x="540" y="250" fill="#282322" text-anchor="middle" font-size="18" font-weight="700">62.82% / 62.82%</text>
+<text x="810" y="250" fill="#282322" text-anchor="middle" font-size="18" font-weight="700">96.67% / 96.67%</text>
+<rect x="16" y="267" width="968" height="43" fill="#ffffff"/>
+<text x="32" y="295" fill="#282322" text-anchor="start" font-size="18" font-weight="400">Original with matched controls · one run</text>
+<text x="540" y="295" fill="#282322" text-anchor="middle" font-size="18" font-weight="400">62.95%</text>
+<text x="810" y="295" fill="#282322" text-anchor="middle" font-size="18" font-weight="400">96.54%</text>
+</g></svg>

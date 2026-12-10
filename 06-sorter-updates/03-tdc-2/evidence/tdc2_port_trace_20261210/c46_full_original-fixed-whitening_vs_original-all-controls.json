@@ -1,0 +1,44 @@
+{
+  "dataset": "C46",
+  "window": "full",
+  "left": {
+    "directory": "reports/tdc2_port_trace_20261210/runs/c46-full-363686/original-fixed-whitening",
+    "score": {
+      "matched_unit": 687,
+      "tp": 6607,
+      "fp": 14,
+      "fn": 196,
+      "accuracy": 0.969194660407804
+    },
+    "units": 386,
+    "spikes": 600346,
+    "seconds": 371.8187283379957
+  },
+  "right": {
+    "directory": "reports/tdc2_port_trace_20261210/runs/c46-full-363695/original-all-controls",
+    "score": {
+      "matched_unit": 698,
+      "tp": 6585,
+      "fp": 23,
+      "fn": 218,
+      "accuracy": 0.9646938177556402
+    },
+    "units": 397,
+    "spikes": 602431,
+    "seconds": 355.98069060299895
+  },
+  "stage_equal": {},
+  "first_difference": null,
+  "identical": {
+    "times": false,
+    "labels": false,
+    "native_vector": false,
+    "unit_ids": false
+  },
+  "agreement": {
+    "pooled_f1": 0.8493893714296167,
+    "paired_f1": 0.7940494418144226,
+    "recovery": 0.30395913154533843,
+    "repeatability": 0.6090813036298278
+  }
+}

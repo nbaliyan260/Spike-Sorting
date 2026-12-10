@@ -1,0 +1,233 @@
+{
+  "c14_first30s_baseline-1_vs_baseline-2": {
+    "accuracies": [
+      0.8545454545454545,
+      0.8715596330275229
+    ],
+    "repeatability": 0.638329532785902,
+    "pooled_f1": 0.8975055569276364,
+    "paired_f1": 0.8151382803916931,
+    "first_difference": "whitening_windows",
+    "exact": false
+  },
+  "c14_first30s_fixed-whitening-1_vs_fixed-whitening-2": {
+    "accuracies": [
+      0.8482142857142857,
+      0.8407079646017699
+    ],
+    "repeatability": 0.8663650580226161,
+    "pooled_f1": 0.9588139691600269,
+    "paired_f1": 0.935468316078186,
+    "first_difference": "selected_peaks",
+    "exact": false
+  },
+  "c14_first30s_fixed-sampling-and-templates-1_vs_fixed-sampling-and-templates-2": {
+    "accuracies": [
+      0.8482142857142857,
+      0.8482142857142857
+    ],
+    "repeatability": 0.9861062572788891,
+    "pooled_f1": 0.9934108527131783,
+    "paired_f1": 0.9933536052703857,
+    "first_difference": "matched_events",
+    "exact": false
+  },
+  "c14_first30s_fixed-whitening-and-selection-1_vs_fixed-whitening-and-selection-2": {
+    "accuracies": [
+      0.8482142857142857,
+      0.8482142857142857
+    ],
+    "repeatability": 0.9335372916166494,
+    "pooled_f1": 0.9773670608504973,
+    "paired_f1": 0.981523334980011,
+    "first_difference": "template_shapes",
+    "exact": false
+  },
+  "c14_first30s_fixed-fine-detector-1_vs_fixed-fine-detector-2": {
+    "accuracies": [
+      0.8482142857142857,
+      0.8482142857142857
+    ],
+    "repeatability": 1.0,
+    "pooled_f1": 1.0,
+    "paired_f1": 1.0,
+    "first_difference": null,
+    "exact": true
+  },
+  "c14_first30s_final-port-1_vs_final-port-2": {
+    "accuracies": [
+      0.8482142857142857,
+      0.8482142857142857
+    ],
+    "repeatability": 1.0,
+    "pooled_f1": 1.0,
+    "paired_f1": 1.0,
+    "first_difference": null,
+    "exact": true
+  },
+  "c14_first30s_fixed-fine-detector-1_vs_final-port-1": {
+    "accuracies": [
+      0.8482142857142857,
+      0.8482142857142857
+    ],
+    "repeatability": 1.0,
+    "pooled_f1": 1.0,
+    "paired_f1": 1.0,
+    "first_difference": null,
+    "exact": true
+  },
+  "c14_full_controlled-port-1_vs_controlled-port-2": {
+    "accuracies": [
+      0.6253205560804427,
+      0.6332876712328767
+    ],
+    "repeatability": 0.9647637505531778,
+    "pooled_f1": 0.9882875659606887,
+    "paired_f1": 0.986548662185669,
+    "first_difference": "matched_events",
+    "exact": false
+  },
+  "c14_full_final-port-1_vs_final-port-2": {
+    "accuracies": [
+      0.628168632235326,
+      0.628168632235326
+    ],
+    "repeatability": 1.0,
+    "pooled_f1": 1.0,
+    "paired_f1": 1.0,
+    "first_difference": null,
+    "exact": true
+  },
+  "c14_full_original-seeded-fine_vs_final-port-1": {
+    "accuracies": [
+      0.6295037389530931,
+      0.628168632235326
+    ],
+    "repeatability": 0.7345122695333622,
+    "pooled_f1": 0.9414074442229817,
+    "paired_f1": 0.8819168210029602,
+    "first_difference": "whitening_matrix",
+    "exact": false
+  },
+  "c14_full_original-seeded-fine_vs_final-port-2": {
+    "accuracies": [
+      0.6295037389530931,
+      0.628168632235326
+    ],
+    "repeatability": 0.7345122695333622,
+    "pooled_f1": 0.9414074442229817,
+    "paired_f1": 0.8819168210029602,
+    "first_difference": "whitening_matrix",
+    "exact": false
+  },
+  "c14_full_original-all-controls_vs_controlled-port-1": {
+    "accuracies": [
+      0.6277461350691619,
+      0.6253205560804427
+    ],
+    "repeatability": 0.7310825363647571,
+    "pooled_f1": 0.9361384609208503,
+    "paired_f1": 0.8759769797325134,
+    "first_difference": "whitening_matrix",
+    "exact": false
+  },
+  "c14_full_original-all-controls_vs_controlled-port-2": {
+    "accuracies": [
+      0.6277461350691619,
+      0.6332876712328767
+    ],
+    "repeatability": 0.7309129753419381,
+    "pooled_f1": 0.9380449867534841,
+    "paired_f1": 0.8772141933441162,
+    "first_difference": "whitening_matrix",
+    "exact": false
+  },
+  "c14_full_original-fixed-whitening_vs_original-all-controls": {
+    "accuracies": [
+      0.6243606998654105,
+      0.6277461350691619
+    ],
+    "repeatability": 0.7076334902806145,
+    "pooled_f1": 0.9201015796962422,
+    "paired_f1": 0.8677796721458435,
+    "first_difference": null,
+    "exact": false
+  },
+  "c46_full_controlled-port-1_vs_controlled-port-2": {
+    "accuracies": [
+      0.9661190965092402,
+      0.9667106613873002
+    ],
+    "repeatability": 0.9387966673844774,
+    "pooled_f1": 0.987528568299113,
+    "paired_f1": 0.9769387245178223,
+    "first_difference": "matched_events",
+    "exact": false
+  },
+  "c46_full_final-port-1_vs_final-port-2": {
+    "accuracies": [
+      0.9667106613873002,
+      0.9667106613873002
+    ],
+    "repeatability": 1.0,
+    "pooled_f1": 1.0,
+    "paired_f1": 1.0,
+    "first_difference": null,
+    "exact": true
+  },
+  "c46_full_original-seeded-fine_vs_final-port-1": {
+    "accuracies": [
+      0.965431375421122,
+      0.9667106613873002
+    ],
+    "repeatability": 0.9703563522536756,
+    "pooled_f1": 0.9629062456707362,
+    "paired_f1": 0.989023745059967,
+    "first_difference": "whitening_matrix",
+    "exact": false
+  },
+  "c46_full_original-seeded-fine_vs_final-port-2": {
+    "accuracies": [
+      0.965431375421122,
+      0.9667106613873002
+    ],
+    "repeatability": 0.9703563522536756,
+    "pooled_f1": 0.9629062456707362,
+    "paired_f1": 0.989023745059967,
+    "first_difference": "whitening_matrix",
+    "exact": false
+  },
+  "c46_full_original-all-controls_vs_controlled-port-1": {
+    "accuracies": [
+      0.9646938177556402,
+      0.9661190965092402
+    ],
+    "repeatability": 0.923531824004287,
+    "pooled_f1": 0.9501597824909952,
+    "paired_f1": 0.9649598598480225,
+    "first_difference": "whitening_matrix",
+    "exact": false
+  },
+  "c46_full_original-all-controls_vs_controlled-port-2": {
+    "accuracies": [
+      0.9646938177556402,
+      0.9667106613873002
+    ],
+    "repeatability": 0.8960781232623249,
+    "pooled_f1": 0.9494638165374548,
+    "paired_f1": 0.965463399887085,
+    "first_difference": "whitening_matrix",
+    "exact": false
+  },
+  "c46_full_original-fixed-whitening_vs_original-all-controls": {
+    "accuracies": [
+      0.969194660407804,
+      0.9646938177556402
+    ],
+    "repeatability": 0.6090813036298278,
+    "pooled_f1": 0.8493893714296167,
+    "paired_f1": 0.7940494418144226,
+    "first_difference": null,
+    "exact": false
+  }
+}

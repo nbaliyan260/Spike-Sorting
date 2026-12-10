@@ -1,0 +1,111 @@
+{
+  "algorithm": "Tridesclous2",
+  "status": "completed_and_independently_verified_locally_and_on_hpc",
+  "updated_at_utc": "2026-11-15T13:19:54.926663+00:00",
+  "setup_job": "300134",
+  "short_job": "300135",
+  "environment": ".venv-tridesclous2",
+  "source_url": "https://github.com/SpikeInterface/spikeinterface",
+  "spikeinterface_version": "0.105.4",
+  "implementation": "Original Tridesclous2 within SpikeInterface; not original Tridesclous1.7 and not a TorchBCI port",
+  "dataset": "C14",
+  "short_duration_seconds": 30,
+  "connected_channels": 374,
+  "sampling_frequency_hz": 30000,
+  "accuracy_tolerance_samples": 30,
+  "repeatability_tolerance_samples": 1,
+  "seed": 42,
+  "seed_scope": "Python/NumPy/torch and exposed sorter seed; upstream peak selection may remain unseeded; measure actual repeatability",
+  "compute": "CPU,4cores,64GiB",
+  "scientific_settings": "Upstream defaults; execution overrides only: seed42, four workers,1-second processing chunks,folder preprocessing cache",
+  "short_result": "results/c14_first30s_tridesclous2_300135",
+  "full_job_marker": "reports/tridesclous2-full-after-300135.job",
+  "plan": [
+    "Pinned isolated setup from existing validated Lupin environment lock",
+    "Two independent first30s runs with fresh output directories",
+    "Independent final-native-output, accuracy and repeatability verification",
+    "Automatically submit two full-C14 runs only after short validation passes",
+    "Collect locally and independently verify final results before adding comparison row"
+  ],
+  "export_verifier": "scripts/verify_tridesclous2_export.py",
+  "export_verifier_test": "Valid synthetic native output passed; deliberate one-sample error rejected",
+  "full_job": "300137",
+  "previous_eleven_results_preserved": true,
+  "environment_report": "reports/tridesclous2_environment.json",
+  "environment_lock": "reports/tridesclous2-environment-300134.txt",
+  "sorter_version": "2026.01",
+  "sorter_source_sha256": "641d299a146c01815dca49ec96b788ba0a2fb268fc8a08be51f2f5336b4d7f4c",
+  "short_summary": {
+    "algorithm": "Tridesclous2",
+    "window": "first30s",
+    "job_id": "300135",
+    "node": "ws-l5-008",
+    "seed": 42,
+    "raw_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+    "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+    "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting, saving and native export verification; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+    "status": "completed_and_independently_verified",
+    "result": "results/c14_first30s_tridesclous2_300135",
+    "accuracy": [
+      0.8942307692307693,
+      0.8482142857142857
+    ],
+    "process_seconds": [
+      68.33893129698117,
+      67.88721409300342
+    ],
+    "repeatability": {
+      "R_units": 0.32098765432098764,
+      "R_F1": 0.8211795687675476,
+      "R_spikes": 0.8879772798990218,
+      "reproducibility_score": 0.6344623452152185,
+      "verified": true,
+      "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+      "identical_parameters": true,
+      "identical_input_mapping": true,
+      "tolerance_samples": 1
+    },
+    "exact_spike_times": false,
+    "exact_labels": false,
+    "original_baseline_preserved": true,
+    "locally_verified": true,
+    "export_verified": true
+  },
+  "full_result": "results/c14_full_tridesclous2_300137",
+  "full_summary": {
+    "algorithm": "Tridesclous2",
+    "window": "full",
+    "job_id": "300137",
+    "node": "ws-l5-008",
+    "seed": 42,
+    "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+    "accuracy_scope": "Best cluster against C14's one labelled neuron; other clusters are unlabelled",
+    "timing_scope": "Independent worker process wall time including imports, input/probe setup, upstream sorting, saving and native export verification; excludes scoring and raw checksumming. Diagnostic, not a repeated timing study.",
+    "status": "completed_and_independently_verified",
+    "result": "results/c14_full_tridesclous2_300137",
+    "accuracy": [
+      0.643652561247216,
+      0.6541978387364921
+    ],
+    "process_seconds": [
+      478.6668807310052,
+      483.90090725701884
+    ],
+    "repeatability": {
+      "R_units": 0.46112600536193027,
+      "R_F1": 0.8771575689315796,
+      "R_spikes": 0.935303938432324,
+      "reproducibility_score": 0.7223742174038689,
+      "verified": true,
+      "method": "Independent sparse maximum bipartite spike matching for every unit pair and all spikes; optimal F1 unit assignment",
+      "identical_parameters": true,
+      "identical_input_mapping": true,
+      "tolerance_samples": 1
+    },
+    "exact_spike_times": false,
+    "exact_labels": false,
+    "original_baseline_preserved": true,
+    "locally_verified": true,
+    "export_verified": true
+  }
+}

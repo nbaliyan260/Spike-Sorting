@@ -1,0 +1,42 @@
+{
+  "recording_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "node": "ws-l1-011",
+  "torch": "2.6.0+cu124",
+  "spikeinterface": "0.105.4",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "method": "locally_exclusive_torch",
+  "detector_workers": 1,
+  "trials": [
+    {
+      "device": "cpu",
+      "seconds": 6414.736667539924,
+      "candidates": 257153
+    },
+    {
+      "device": "cuda:0",
+      "seconds": 28.58232333092019,
+      "candidates": 257153
+    },
+    {
+      "device": "cuda:0",
+      "seconds": 28.624995460966602,
+      "candidates": 257153
+    },
+    {
+      "device": "cpu",
+      "seconds": 6390.133268947946,
+      "candidates": 257153
+    }
+  ],
+  "channels": 374,
+  "noise_sha256": "165c9eab9e8c232acc974150121497ab6a231989dba16a912a5e69a3d7557753",
+  "common": 257153,
+  "cpu_only": 0,
+  "gpu_only": 0,
+  "same_sample_and_channel": true,
+  "same_amplitude_on_common": true,
+  "mean_seconds": {
+    "cpu": 6402.434968243935,
+    "cuda:0": 28.603659395943396
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "mode": "fixed-whitening",
+  "recording": "C14",
+  "window": "first30s",
+  "input_sha256": "d9bf8dfc31c7d75fa87ecb47be5abf8ca66dc529c06c4d7bc7819d654273c421",
+  "seed": 42,
+  "stages": {
+    "whitening_windows": [
+      [
+        76061,
+        91061
+      ],
+      [
+        78987,
+        93987
+      ],
+      [
+        83347,
+        98347
+      ],
+      [
+        113380,
+        128380
+      ],
+      [
+        178300,
+        193300
+      ],
+      [
+        383218,
+        398218
+      ],
+      [
+        388407,
+        403407
+      ],
+      [
+        398592,
+        413592
+      ],
+      [
+        454206,
+        469206
+      ],
+      [
+        465934,
+        480934
+      ],
+      [
+        579296,
+        594296
+      ],
+      [
+        617171,
+        632171
+      ],
+      [
+        634968,
+        649968
+      ],
+      [
+        651141,
+        666141
+      ],
+      [
+        673609,
+        688609
+      ],
+      [
+        684951,
+        699951
+      ],
+      [
+        695667,
+        710667
+      ],
+      [
+        743178,
+        758178
+      ],
+      [
+        759860,
+        774860
+      ],
+      [
+        863426,
+        878426
+      ]
+    ],
+    "whitening_matrix": {
+      "shape": [
+        374,
+        374
+      ],
+      "dtype": "float32",
+      "sha256": "f93d4a17ebc9b8b6cc9e198b4f97d6ad6acfc6fe6abb3867c43745b599bc04b8"
+    },
+    "prepared_signal_sha256": "ad340ebfd871a1765bd1717e16e1ff8ee7e9469548d91af2edeb76c9aff1ecbd",
+    "noise": {
+      "shape": [
+        374
+      ],
+      "dtype": "float32",
+      "sha256": "4a595ac05b227ba60a7525cbc90ee1ea0e6317be57d26b5be60ee0842146364a"
+    },
+    "candidates": {
+      "sample_index": {
+        "shape": [
+          9332
+        ],
+        "dtype": "int64",
+        "sha256": "46f45e80abaad1f1a468f0caeb64ee73b7d918ca50daeafe4b2e18e39d0b0fd0"
+      },
+      "channel_index": {
+        "shape": [
+          9332
+        ],
+        "dtype": "int64",
+        "sha256": "6239f3eeea80c59d4a2de28454e860519e196a1922f0333e74da0678d1da3414"
+      },
+      "amplitude": {
+        "shape": [
+          9332
+        ],
+        "dtype": "float64",
+        "sha256": "ce8049234c02b92a6ba1a9eefcd06fd37f27eaa2bdaf78cb797518ec03d699f6"
+      },
+      "segment_index": {
+        "shape": [
+          9332
+        ],
+        "dtype": "int64",
+        "sha256": "a27c6a0ee439c52c4d07b63cfbf5e08b1d552deadc8eeaafd92e7c0991ffc14c"
+      }
+    },
+    "selected_peaks": {
+      "sample_index": {
+        "shape": [
+          9332
+        ],
+        "dtype": "int64",
+        "sha256": "46f45e80abaad1f1a468f0caeb64ee73b7d918ca50daeafe4b2e18e39d0b0fd0"
+      },
+      "channel_index": {
+        "shape": [
+          9332
+        ],
+        "dtype": "int64",
+        "sha256": "7d75e9c72decaeb13c6aa3b9f93852de40cab2146dad6c48623ebf48c3db57d5"
+      },
+      "amplitude": {
+        "shape": [
+          9332
+        ],
+        "dtype": "float64",
+        "sha256": "cda83580b5c6c1243c9b45106941a4f16d625b7fcc1156faa3b748bc2173bb21"
+      },
+      "segment_index": {
+        "shape": [
+          9332
+        ],
+        "dtype": "int64",
+        "sha256": "a27c6a0ee439c52c4d07b63cfbf5e08b1d552deadc8eeaafd92e7c0991ffc14c"
+      }
+    },
+    "cluster_labels": {
+      "shape": [
+        9332
+      ],
+      "dtype": "int64",
+      "sha256": "020fb5f0c2547fd605d66fb6661710c4da84f7c7e439e056ffd25c05485da6dd"
+    },
+    "cluster_ids": {
+      "shape": [
+        243
+      ],
+      "dtype": "int64",
+      "sha256": "d1723c24fe186cf0e2fc165b19090d4618b83813fe3c8628e4e28a6ce16e6dbe"
+    },
+    "template_ids": {
+      "shape": [
+        242
+      ],
+      "dtype": "int64",
+      "sha256": "996fcc86ce047ce520fd37e67c9ec3341ba83d5e42a0c022707d7dd82e700e9d"
+    },
+    "template_shapes": {
+      "shape": [
+        242,
+        105,
+        18
+      ],
+      "dtype": "float32",
+      "sha256": "97d4f138989c2406cab5d5ba203cb7f7d949bc03c7d5612215a2d9dd9cf87910"
+    },
+    "matched_events": {
+      "sample_index": {
+        "shape": [
+          12418
+        ],
+        "dtype": "int64",
+        "sha256": "7b04b90a23fa35c62d0c2d4886e7646df60bb5114b55fea749bb382ee1dbf097"
+      },
+      "channel_index": {
+        "shape": [
+          12418
+        ],
+        "dtype": "int64",
+        "sha256": "f40761fbabcec226a9805c62f6ab76c34995747e85f8a30df6beb327ca9b45d5"
+      },
+      "cluster_index": {
+        "shape": [
+          12418
+        ],
+        "dtype": "int64",
+        "sha256": "6474878cf503d96dcd102c4927eb3d48744c80c495d16d94829fbd2ac67b392f"
+      },
+      "amplitude": {
+        "shape": [
+          12418
+        ],
+        "dtype": "float64",
+        "sha256": "fe59b1adfa75cc3ee942de06c50da4559213509d4a7577ffcb41cf331e17088a"
+      },
+      "segment_index": {
+        "shape": [
+          12418
+        ],
+        "dtype": "int64",
+        "sha256": "6f6273b58628fca509a99ff1c4e974a6264d1044d61fcc80035508f828a944fe"
+      }
+    },
+    "final_times": {
+      "shape": [
+        12418
+      ],
+      "dtype": "int64",
+      "sha256": "7b04b90a23fa35c62d0c2d4886e7646df60bb5114b55fea749bb382ee1dbf097"
+    },
+    "final_labels": {
+      "shape": [
+        12418
+      ],
+      "dtype": "int64",
+      "sha256": "20f414394b75557e925c7c6370842daa4bac691cd7126a052bb318e11849a64e"
+    }
+  },
+  "scores": {
+    "after_clustering": {
+      "matched_unit": 462,
+      "tp": 73,
+      "fp": 9,
+      "fn": 30,
+      "accuracy": 0.6517857142857143,
+      "precision": 0.8902439024390244,
+      "recall": 0.7087378640776699,
+      "f1": 0.7891891891891892,
+      "ground_truth_spikes": 103,
+      "total_sorted_spikes": 9245,
+      "total_sorted_units": 243
+    },
+    "before_merging": {
+      "matched_unit": 462,
+      "tp": 95,
+      "fp": 9,
+      "fn": 8,
+      "accuracy": 0.8482142857142857,
+      "precision": 0.9134615384615384,
+      "recall": 0.9223300970873787,
+      "f1": 0.9178743961352657,
+      "ground_truth_spikes": 103,
+      "total_sorted_spikes": 12418,
+      "total_sorted_units": 241
+    },
+    "after_merging": {
+      "matched_unit": 462,
+      "tp": 95,
+      "fp": 9,
+      "fn": 8,
+      "accuracy": 0.8482142857142857,
+      "precision": 0.9134615384615384,
+      "recall": 0.9223300970873787,
+      "f1": 0.9178743961352657,
+      "ground_truth_spikes": 103,
+      "total_sorted_spikes": 12418,
+      "total_sorted_units": 241
+    }
+  }
+}

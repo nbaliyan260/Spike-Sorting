@@ -1,0 +1,21 @@
+{
+  "dataset": "C46",
+  "window": "full",
+  "score": {
+    "matched_unit": 687,
+    "tp": 6607,
+    "fp": 14,
+    "fn": 196,
+    "accuracy": 0.969194660407804
+  },
+  "seconds": 371.8187283379957,
+  "job": "363686",
+  "mode": "original-fixed-whitening",
+  "input_sha256": "28a39b47b7c49a4d48b6641b54defd475f6373996a76d5d094657f24cf99eab5",
+  "controls": {
+    "whitening_seed": 42
+  },
+  "torch": "2.6.0+cu124",
+  "source_sha256": "641d299a146c01815dca49ec96b788ba0a2fb268fc8a08be51f2f5336b4d7f4c",
+  "runner_sha256": "cc1eec1f729fcfe4ce14b23c9f0379f6d8cbefebbfce248ca1c9ea7479a84798"
+}

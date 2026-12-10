@@ -1,0 +1,21 @@
+{
+  "dataset": "C14",
+  "window": "full",
+  "score": {
+    "matched_unit": 802,
+    "tp": 4639,
+    "fp": 2002,
+    "fn": 789,
+    "accuracy": 0.6243606998654105
+  },
+  "seconds": 493.3217255329946,
+  "job": "363685",
+  "mode": "original-fixed-whitening",
+  "input_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "controls": {
+    "whitening_seed": 42
+  },
+  "torch": "2.6.0+cu124",
+  "source_sha256": "641d299a146c01815dca49ec96b788ba0a2fb268fc8a08be51f2f5336b4d7f4c",
+  "runner_sha256": "bd440cc04cf21a1186c5f7b5bb5ab6ddf42a2ba8ec6de95c1f45313dd9823f06"
+}

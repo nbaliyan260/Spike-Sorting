@@ -1,0 +1,496 @@
+{
+  "runs": [
+    {
+      "job": "364077",
+      "baseline": {
+        "first_half": {
+          "tp": 1651,
+          "fp": 905,
+          "fn": 114,
+          "accuracy": 0.6183520599250937,
+          "precision": 0.6459311424100157,
+          "recall": 0.9354107648725213,
+          "f1": 0.7641749595001157
+        },
+        "second_half": {
+          "tp": 2983,
+          "fp": 1044,
+          "fn": 680,
+          "accuracy": 0.6337369874654769,
+          "precision": 0.7407499379190464,
+          "recall": 0.8143598143598143,
+          "f1": 0.7758127438231469
+        },
+        "full": {
+          "tp": 4634,
+          "fp": 1949,
+          "fn": 794,
+          "accuracy": 0.628168632235326,
+          "precision": 0.7039343764241227,
+          "recall": 0.8537214443625645,
+          "f1": 0.7716260094912997
+        }
+      },
+      "refined": {
+        "first_half": {
+          "tp": 1646,
+          "fp": 819,
+          "fn": 119,
+          "accuracy": 0.6369969040247678,
+          "precision": 0.6677484787018255,
+          "recall": 0.9325779036827195,
+          "f1": 0.7782505910165485
+        },
+        "second_half": {
+          "tp": 2978,
+          "fp": 970,
+          "fn": 685,
+          "accuracy": 0.6427800561191452,
+          "precision": 0.754305977710233,
+          "recall": 0.812994812994813,
+          "f1": 0.7825515700959138
+        },
+        "full": {
+          "tp": 4624,
+          "fp": 1789,
+          "fn": 804,
+          "accuracy": 0.640709436053762,
+          "precision": 0.7210353968501482,
+          "recall": 0.8518791451731761,
+          "f1": 0.7810151169664724
+        }
+      },
+      "independent_score": {
+        "matched_unit": 802,
+        "tp": 4624,
+        "fp": 1789,
+        "fn": 804,
+        "accuracy": 0.640709436053762
+      },
+      "eligible": {
+        "all": {
+          "extra": 1314,
+          "known": 1455
+        },
+        "any_lower_error": {
+          "extra": 646,
+          "known": 50
+        },
+        "positive_lower_error": {
+          "extra": 646,
+          "known": 50
+        },
+        "strong_rival": {
+          "extra": 159,
+          "known": 11
+        }
+      },
+      "competitors": 42,
+      "competing_units": [
+        {
+          "unit": 813,
+          "extra_better": 508,
+          "known_better": 7,
+          "extra_strong": 137,
+          "known_strong": 2
+        },
+        {
+          "unit": 159,
+          "extra_better": 81,
+          "known_better": 16,
+          "extra_strong": 2,
+          "known_strong": 0
+        },
+        {
+          "unit": 798,
+          "extra_better": 27,
+          "known_better": 13,
+          "extra_strong": 7,
+          "known_strong": 2
+        },
+        {
+          "unit": 800,
+          "extra_better": 11,
+          "known_better": 5,
+          "extra_strong": 3,
+          "known_strong": 1
+        },
+        {
+          "unit": 793,
+          "extra_better": 6,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 1
+        },
+        {
+          "unit": 803,
+          "extra_better": 5,
+          "known_better": 1,
+          "extra_strong": 2,
+          "known_strong": 1
+        },
+        {
+          "unit": 792,
+          "extra_better": 2,
+          "known_better": 0,
+          "extra_strong": 2,
+          "known_strong": 0
+        },
+        {
+          "unit": 998,
+          "extra_better": 2,
+          "known_better": 0,
+          "extra_strong": 2,
+          "known_strong": 0
+        },
+        {
+          "unit": 775,
+          "extra_better": 1,
+          "known_better": 0,
+          "extra_strong": 1,
+          "known_strong": 0
+        },
+        {
+          "unit": 801,
+          "extra_better": 1,
+          "known_better": 2,
+          "extra_strong": 1,
+          "known_strong": 0
+        },
+        {
+          "unit": 814,
+          "extra_better": 1,
+          "known_better": 1,
+          "extra_strong": 1,
+          "known_strong": 1
+        },
+        {
+          "unit": 992,
+          "extra_better": 1,
+          "known_better": 0,
+          "extra_strong": 1,
+          "known_strong": 0
+        },
+        {
+          "unit": 169,
+          "extra_better": 0,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 1
+        },
+        {
+          "unit": 780,
+          "extra_better": 0,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 0
+        },
+        {
+          "unit": 818,
+          "extra_better": 0,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 1
+        },
+        {
+          "unit": 1005,
+          "extra_better": 0,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 1
+        }
+      ],
+      "any_positive_rival_sensitivity": {
+        "first_half": {
+          "tp": 1630,
+          "fp": 589,
+          "fn": 135,
+          "accuracy": 0.6924384027187765,
+          "precision": 0.7345651194231636,
+          "recall": 0.9235127478753541,
+          "f1": 0.8182730923694779
+        },
+        "second_half": {
+          "tp": 2955,
+          "fp": 713,
+          "fn": 708,
+          "accuracy": 0.6752742230347349,
+          "precision": 0.8056161395856052,
+          "recall": 0.8067158067158067,
+          "f1": 0.8061655981448643
+        },
+        "full": {
+          "tp": 4585,
+          "fp": 1302,
+          "fn": 843,
+          "accuracy": 0.6812778603268945,
+          "precision": 0.7788347205707491,
+          "recall": 0.8446941783345615,
+          "f1": 0.8104286345558992
+        }
+      },
+      "remaining_events": 586154,
+      "remaining_groups": 378,
+      "hashes": {
+        "spike_times.npy": "d8619aae13b445c563018e0f46923fff6b6f1b895cff29b66103e164e741246e",
+        "spike_clusters.npy": "d78ed03c241b37bcd92f932f08d85f6ac9547d56a46711e12422a4f96ec500e7"
+      }
+    },
+    {
+      "job": "364078",
+      "baseline": {
+        "first_half": {
+          "tp": 1651,
+          "fp": 905,
+          "fn": 114,
+          "accuracy": 0.6183520599250937,
+          "precision": 0.6459311424100157,
+          "recall": 0.9354107648725213,
+          "f1": 0.7641749595001157
+        },
+        "second_half": {
+          "tp": 2983,
+          "fp": 1044,
+          "fn": 680,
+          "accuracy": 0.6337369874654769,
+          "precision": 0.7407499379190464,
+          "recall": 0.8143598143598143,
+          "f1": 0.7758127438231469
+        },
+        "full": {
+          "tp": 4634,
+          "fp": 1949,
+          "fn": 794,
+          "accuracy": 0.628168632235326,
+          "precision": 0.7039343764241227,
+          "recall": 0.8537214443625645,
+          "f1": 0.7716260094912997
+        }
+      },
+      "refined": {
+        "first_half": {
+          "tp": 1646,
+          "fp": 819,
+          "fn": 119,
+          "accuracy": 0.6369969040247678,
+          "precision": 0.6677484787018255,
+          "recall": 0.9325779036827195,
+          "f1": 0.7782505910165485
+        },
+        "second_half": {
+          "tp": 2978,
+          "fp": 970,
+          "fn": 685,
+          "accuracy": 0.6427800561191452,
+          "precision": 0.754305977710233,
+          "recall": 0.812994812994813,
+          "f1": 0.7825515700959138
+        },
+        "full": {
+          "tp": 4624,
+          "fp": 1789,
+          "fn": 804,
+          "accuracy": 0.640709436053762,
+          "precision": 0.7210353968501482,
+          "recall": 0.8518791451731761,
+          "f1": 0.7810151169664724
+        }
+      },
+      "independent_score": {
+        "matched_unit": 802,
+        "tp": 4624,
+        "fp": 1789,
+        "fn": 804,
+        "accuracy": 0.640709436053762
+      },
+      "eligible": {
+        "all": {
+          "extra": 1314,
+          "known": 1455
+        },
+        "any_lower_error": {
+          "extra": 646,
+          "known": 50
+        },
+        "positive_lower_error": {
+          "extra": 646,
+          "known": 50
+        },
+        "strong_rival": {
+          "extra": 159,
+          "known": 11
+        }
+      },
+      "competitors": 42,
+      "competing_units": [
+        {
+          "unit": 813,
+          "extra_better": 508,
+          "known_better": 7,
+          "extra_strong": 137,
+          "known_strong": 2
+        },
+        {
+          "unit": 159,
+          "extra_better": 81,
+          "known_better": 16,
+          "extra_strong": 2,
+          "known_strong": 0
+        },
+        {
+          "unit": 798,
+          "extra_better": 27,
+          "known_better": 13,
+          "extra_strong": 7,
+          "known_strong": 2
+        },
+        {
+          "unit": 800,
+          "extra_better": 11,
+          "known_better": 5,
+          "extra_strong": 3,
+          "known_strong": 1
+        },
+        {
+          "unit": 793,
+          "extra_better": 6,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 1
+        },
+        {
+          "unit": 803,
+          "extra_better": 5,
+          "known_better": 1,
+          "extra_strong": 2,
+          "known_strong": 1
+        },
+        {
+          "unit": 792,
+          "extra_better": 2,
+          "known_better": 0,
+          "extra_strong": 2,
+          "known_strong": 0
+        },
+        {
+          "unit": 998,
+          "extra_better": 2,
+          "known_better": 0,
+          "extra_strong": 2,
+          "known_strong": 0
+        },
+        {
+          "unit": 775,
+          "extra_better": 1,
+          "known_better": 0,
+          "extra_strong": 1,
+          "known_strong": 0
+        },
+        {
+          "unit": 801,
+          "extra_better": 1,
+          "known_better": 2,
+          "extra_strong": 1,
+          "known_strong": 0
+        },
+        {
+          "unit": 814,
+          "extra_better": 1,
+          "known_better": 1,
+          "extra_strong": 1,
+          "known_strong": 1
+        },
+        {
+          "unit": 992,
+          "extra_better": 1,
+          "known_better": 0,
+          "extra_strong": 1,
+          "known_strong": 0
+        },
+        {
+          "unit": 169,
+          "extra_better": 0,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 1
+        },
+        {
+          "unit": 780,
+          "extra_better": 0,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 0
+        },
+        {
+          "unit": 818,
+          "extra_better": 0,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 1
+        },
+        {
+          "unit": 1005,
+          "extra_better": 0,
+          "known_better": 1,
+          "extra_strong": 0,
+          "known_strong": 1
+        }
+      ],
+      "any_positive_rival_sensitivity": {
+        "first_half": {
+          "tp": 1630,
+          "fp": 589,
+          "fn": 135,
+          "accuracy": 0.6924384027187765,
+          "precision": 0.7345651194231636,
+          "recall": 0.9235127478753541,
+          "f1": 0.8182730923694779
+        },
+        "second_half": {
+          "tp": 2955,
+          "fp": 713,
+          "fn": 708,
+          "accuracy": 0.6752742230347349,
+          "precision": 0.8056161395856052,
+          "recall": 0.8067158067158067,
+          "f1": 0.8061655981448643
+        },
+        "full": {
+          "tp": 4585,
+          "fp": 1302,
+          "fn": 843,
+          "accuracy": 0.6812778603268945,
+          "precision": 0.7788347205707491,
+          "recall": 0.8446941783345615,
+          "f1": 0.8104286345558992
+        }
+      },
+      "remaining_events": 586154,
+      "remaining_groups": 378,
+      "hashes": {
+        "spike_times.npy": "d8619aae13b445c563018e0f46923fff6b6f1b895cff29b66103e164e741246e",
+        "spike_clusters.npy": "d78ed03c241b37bcd92f932f08d85f6ac9547d56a46711e12422a4f96ec500e7"
+      }
+    }
+  ],
+  "exact_repeat": {
+    "spike_times.npy": true,
+    "spike_clusters.npy": true
+  },
+  "any_positive_rival_exact_repeat": {
+    "spike_times.npy": true,
+    "spike_clusters.npy": true
+  },
+  "repeat_fit_arrays": {
+    "times": true,
+    "group_positions": true,
+    "units": true,
+    "channels": true,
+    "best_rival": true,
+    "gains": true,
+    "shifts": true,
+    "target_gain": true,
+    "rival_gain": true,
+    "flag": true
+  }
+}

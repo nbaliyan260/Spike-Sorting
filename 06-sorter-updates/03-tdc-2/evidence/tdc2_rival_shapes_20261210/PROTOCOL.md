@@ -1,0 +1,7 @@
+# C14 rival-template comparison
+
+Replay two independent full C14 sorts from the raw recording using TDC 2 on CPU with deterministic sampling, seed 42. Both exported times and labels must match their archived baseline before refinement. Review unit 802, selected in the previous experiment. Evaluate all its final events with no same-group clustering candidate within 30 samples (1 ms). The known neuron plays no part in choosing which individual events to review.
+
+For each event, compare the assigned template and all templates with overlapping active electrodes, on a common window of the whitened signal. Subtract overlapping events already assigned by the peeler, excluding the event under review. For each template allow the same ±2-sample shift and a positive amplitude between 0.7 and 1.4. Choose the fit that removes the most squared error. Record both a simple win and a stronger win. Withhold an assignment only if a rival explains at least 20% more signal energy than the target and has a positive gain. Retain the event in the audit with its original and proposed group. This experiment tests the known group only. Ground truth is used only after fitting to evaluate scores.
+
+Score the full recording and each half. Compare the refined spike times and group labels across independent runs and verify best-group accuracy. A better shape fit alone does not establish which neuron produced the event.

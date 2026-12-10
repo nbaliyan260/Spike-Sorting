@@ -1,0 +1,219 @@
+{
+  "status": "eight_port_runs_verified_on_hpc_and_locally",
+  "sorter": "TorchBCI Tridesclous2",
+  "spikeinterface": "0.105.4",
+  "reference_src_sha256": "641d299a146c01815dca49ec96b788ba0a2fb268fc8a08be51f2f5336b4d7f4c",
+  "original_jobs": {
+    "C14": 344817,
+    "C46": 344885
+  },
+  "port_jobs": {
+    "C14 first30s": 344966,
+    "C46 first30s": 344967,
+    "C14 full": 344968,
+    "C46 full": 344969
+  },
+  "seed": 42,
+  "workers_per_process": 4,
+  "motion_correction": false,
+  "source_sha256": {
+    "scripts/hpc_tdc2_port_pair.sbatch": "1fb1e627c4a927fbda9ecbc53c596e5636df58ce4c39f564de57ee3dd708f798",
+    "scripts/hpc_sc2_port_pair.py": "6d81a5d61df9e0404d17ba077ac2c62928646f25d47269586a464b132557a933",
+    "scripts/verify_sc2_port_pair.py": "f4404ab54f24a8b317b237d2630c977e0a58945c8e707bf5433f2431187c3186",
+    "scripts/hpc_herdingspikes_c14.py": "88e86aa7ebe445830a5ea076dbc8bef4995ae2b063e3bee75ac527602980b0cc",
+    "scripts/evaluate_spike_sorting.py": "78ad911e6a2e3121cac7e495a4fc6620ef37bcee37eaa8b11cccb0991ad1ee59",
+    "scripts/hpc_c14_ks4_baseline.py": "9c753629b97dc405b11663ff236f0b1b365f20dbee36e145b2780e50becd686b",
+    "scripts/verify_c14_benchmark.py": "54d9d8564501822154b34842ae38052d617d6380a4945668d26fca65811472c1",
+    "torchbci/block/block.py": "a52590679ae4afaa2fbee67a14f9a9b556631227eff5ef69fb7afd207a5480f5",
+    "torchbci/spykingcircus2/detection.py": "25e38d0422362c98379ba3423778f912c4c842e1bd11c61af3f6ef932180d17a",
+    "torchbci/spykingcircus2/clustering.py": "7ae1fd3e92f6f4e39644bd3c3c236e72d1c8f9ee6ae18b4b6b737a8b440e4ea0",
+    "torchbci/spykingcircus2/recording.py": "a5c6b71bdd3ed1a7370fec7d97cc8a6ce6c921d1eef1c6d151ecc6183ab410da",
+    "torchbci/spykingcircus2/__init__.py": "2e291146b229a666fd6142a35fde0cebea3d93340317a43685b8b44290c98a6d",
+    "torchbci/spykingcircus2/matching.py": "f8d8fea382c7d03614c782f509acda7608573b13c0b09bcb3d7ea0331c67a2db",
+    "torchbci/spykingcircus2/sorter.py": "4b35aad733353c4672fb136f6b59b5922bf2735556d17f9f192c713690a221e5",
+    "torchbci/spykingcircus2/motion.py": "d18b7629611cddc3b7960d62157eb60a82c9c2dee50e1c44c2a15dcbe827d606",
+    "torchbci/spykingcircus2/preprocessing.py": "7970d83b87d7aa8b2548ce2443aa303ab05af0149e4d25f3da4180effe023777",
+    "torchbci/spykingcircus2/cleaning.py": "3143a695af1a7a32335d24dfb858d2ccaadde87e8452c01eae3fc1df46546a09",
+    "torchbci/spykingcircus2/whitening.py": "48ef30a81c3cc2a6dc0e4e9c866e7610e232d4a46ece8d6cd947d61c00f9c03c",
+    "torchbci/lupin/clustering.py": "5455a552c7bc5539e130b4e370192d711f6eca85965ca9ce5b6c565b2c08740c",
+    "torchbci/lupin/__init__.py": "4e1eb434b6d77c3fdba7f1ba9479b16c6a3fb0dd5e9696448adc07af1e04095e",
+    "torchbci/lupin/matching.py": "41ddc34c7ddeb996e50e5e4bd220a84bbd6ec988d2812d76a3d8bd2bc15ba227",
+    "torchbci/lupin/sorter.py": "2c95187fa7ecdaa399af26128e56560b35cc9a8cc8e99532297351c16f50ae91",
+    "torchbci/tridesclous2/detection.py": "26c3425396ad88047895e7642bf0bbc62861efde5dcf53cbb39a8caf5bb8a0c7",
+    "torchbci/tridesclous2/__init__.py": "0ed8c35de78d17dc50585872a23f668894fe722a37e140306627db79f78d8f76",
+    "torchbci/tridesclous2/matching.py": "72dbb2f1a7820d7992285ac06b842236cad7dd3d5f31a06ba813bb42b51a9e25",
+    "torchbci/tridesclous2/sorter.py": "eff86f62867f070261af1508d36b1ca5b70051c531f121eb3892e43ec5a8ed2c"
+  },
+  "results": [
+    {
+      "dataset": "C14",
+      "window": "first30s",
+      "job": 344966,
+      "comparison": "reports/tdc2_c14_first30s_original_vs_port_344966.json",
+      "hpc_verification": "results/c14-first30s-344966-a0/verified_hpc.json",
+      "port_pair_exact": false,
+      "seconds_sort_and_export": [
+        98.40537978801876,
+        98.87581058696378
+      ],
+      "shared_input_stage_checks": [
+        {
+          "detected": 9392,
+          "selected": 9392,
+          "clusters": 243,
+          "templates": 242,
+          "matched": 12853,
+          "merge_groups": 0,
+          "reference_detections": 9392,
+          "reference_chunk_matches": 344,
+          "motion_correction": false
+        },
+        {
+          "detected": 9421,
+          "selected": 9421,
+          "clusters": 240,
+          "templates": 239,
+          "matched": 12477,
+          "merge_groups": 0,
+          "reference_detections": 9421,
+          "reference_chunk_matches": 341,
+          "motion_correction": false
+        }
+      ],
+      "original_accuracy": [
+        0.8962264150943396,
+        0.39732142857142855
+      ],
+      "original_repeatability": 0.6675969277760959,
+      "port_accuracy": [
+        0.6375838926174496,
+        0.8532110091743119
+      ],
+      "port_repeatability": 0.6980013223170669,
+      "pooled_f1_range": [
+        0.9049377759935768,
+        0.9311431497675884
+      ],
+      "paired_f1_range": [
+        0.8091334700584412,
+        0.8824850916862488
+      ]
+    },
+    {
+      "dataset": "C46",
+      "window": "first30s",
+      "job": 344967,
+      "comparison": "reports/tdc2_c46_first30s_original_vs_port_344967.json",
+      "hpc_verification": "results/c46-first30s-344967-a0/verified_hpc.json",
+      "port_pair_exact": false,
+      "seconds_sort_and_export": [
+        92.57005680992734,
+        92.73938820301555
+      ],
+      "shared_input_stage_checks": [
+        {
+          "detected": 14730,
+          "selected": 14730,
+          "clusters": 267,
+          "templates": 259,
+          "matched": 18475,
+          "merge_groups": 0,
+          "reference_detections": 14730,
+          "reference_chunk_matches": 840,
+          "motion_correction": false
+        },
+        {
+          "detected": 14873,
+          "selected": 14873,
+          "clusters": 275,
+          "templates": 266,
+          "matched": 19065,
+          "merge_groups": 0,
+          "reference_detections": 14873,
+          "reference_chunk_matches": 866,
+          "motion_correction": false
+        }
+      ],
+      "original_accuracy": [
+        0.9868421052631579,
+        0.9911894273127754
+      ],
+      "original_repeatability": 0.7011890972294812,
+      "port_accuracy": [
+        0.9868421052631579,
+        0.9911894273127754
+      ],
+      "port_repeatability": 0.7772275792040024,
+      "pooled_f1_range": [
+        0.9120341124447252,
+        0.9204060536987463
+      ],
+      "paired_f1_range": [
+        0.8487646579742432,
+        0.8829699158668518
+      ]
+    },
+    {
+      "dataset": "C14",
+      "window": "full",
+      "job": 344968,
+      "comparison": "reports/tdc2_c14_full_original_vs_port_344968.json",
+      "hpc_verification": "results/c14-full-344968-a0/verified_hpc.json",
+      "port_pair_exact": false,
+      "seconds_sort_and_export": [
+        1257.065049637924,
+        1292.1747710850323
+      ],
+      "shared_input_stage_checks": null,
+      "original_accuracy": [
+        0.6529166666666667,
+        0.619801203243526
+      ],
+      "original_repeatability": 0.6855052531153271,
+      "port_accuracy": [
+        0.6389311920254742,
+        0.6200324412003244
+      ],
+      "port_repeatability": 0.6379372859968895,
+      "pooled_f1_range": [
+        0.8729086740879136,
+        0.9305319442628192
+      ],
+      "paired_f1_range": [
+        0.7959182858467102,
+        0.8644001483917236
+      ]
+    },
+    {
+      "dataset": "C46",
+      "window": "full",
+      "job": 344969,
+      "comparison": "reports/tdc2_c46_full_original_vs_port_344969.json",
+      "hpc_verification": "results/c46-full-344969-a0/verified_hpc.json",
+      "port_pair_exact": false,
+      "seconds_sort_and_export": [
+        925.0909426230937,
+        886.1801276010228
+      ],
+      "shared_input_stage_checks": null,
+      "original_accuracy": [
+        0.970523537175539,
+        0.9718351180871351
+      ],
+      "original_repeatability": 0.6753184416659029,
+      "port_accuracy": [
+        0.9666715607106152,
+        0.9674247982391783
+      ],
+      "port_repeatability": 0.5748075588448277,
+      "pooled_f1_range": [
+        0.8352318089305192,
+        0.9228936683109225
+      ],
+      "paired_f1_range": [
+        0.7289374470710754,
+        0.857615053653717
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "stage_counts": {
+    "detected": 334814,
+    "selected": 334814,
+    "clusters": 380,
+    "templates": 378,
+    "matched": 541833,
+    "merge_groups": 9,
+    "reference_detections": null,
+    "reference_chunk_matches": null,
+    "motion_correction": false
+  },
+  "units": 368,
+  "spikes": 541806,
+  "seconds_sort_and_export": 1570.4572584701236,
+  "pid": 1571175,
+  "torch": "2.6.0+cu124",
+  "spikeinterface": "0.105.4",
+  "node": "ws-l3-007"
+}

@@ -1,0 +1,101 @@
+{
+  "raw_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "dataset": "full C14",
+  "job": "356770",
+  "node": "ws-l1-011",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "torch": "2.6.0+cu124",
+  "spikeinterface": "0.105.4",
+  "motion_correction": false,
+  "trials": [
+    {
+      "device": "cpu",
+      "seconds": 37.46900022099726,
+      "candidates": 337162
+    },
+    {
+      "device": "gpu",
+      "seconds": 63.34331082506105,
+      "candidates": 262935
+    },
+    {
+      "device": "gpu",
+      "seconds": 63.160799904027954,
+      "candidates": 262935
+    },
+    {
+      "device": "cpu",
+      "seconds": 6.544892861042172,
+      "candidates": 337162
+    }
+  ],
+  "timing_scope": "Wall time for detection including dispatch, input reads, GPU transfers and returning peaks. Shared cached input; warm-up and comparison excluded.",
+  "noise_sha256": "5ab6400bda5c1960d29203f091dc25aa1bc89d3ffd47edc514fc178d5d8aa624",
+  "cpu_seconds": 22.006946541019715,
+  "gpu_seconds": 63.2520553645445,
+  "speed_ratio": 0.3479246075749746,
+  "cpu_workers": 4,
+  "gpu_workers": 1,
+  "channels": 374,
+  "frames": 32401361,
+  "matched": 262846,
+  "cpu_only": 74316,
+  "gpu_only": 89,
+  "equal": false,
+  "hybrid_accuracy": {
+    "matched_unit": 260,
+    "tp": 4538,
+    "fp": 1550,
+    "fn": 890,
+    "accuracy": 0.6503296073373459,
+    "precision": 0.7454007884362681,
+    "recall": 0.8360353721444362,
+    "f1": 0.7881208753039249,
+    "ground_truth_spikes": 5428,
+    "total_sorted_spikes": 546471,
+    "total_sorted_units": 345
+  },
+  "status": "complete",
+  "full_runs": {
+    "cpu": {
+      "seconds": 524.1162355998531,
+      "candidates": 325827,
+      "accuracy": {
+        "matched_unit": 284,
+        "tp": 4655,
+        "fp": 1872,
+        "fn": 773,
+        "accuracy": 0.6376712328767123,
+        "precision": 0.7131913589704305,
+        "recall": 0.85759027266028,
+        "f1": 0.7787536595566709,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 542624,
+        "total_sorted_units": 378
+      }
+    },
+    "gpu": {
+      "seconds": 521.9323301240802,
+      "candidates": 261881,
+      "accuracy": {
+        "matched_unit": 258,
+        "tp": 4655,
+        "fp": 1932,
+        "fn": 773,
+        "accuracy": 0.6324728260869565,
+        "precision": 0.7066950053134963,
+        "recall": 0.85759027266028,
+        "f1": 0.7748647523928422,
+        "ground_truth_spikes": 5428,
+        "total_sorted_spikes": 574046,
+        "total_sorted_units": 345
+      }
+    }
+  },
+  "full_speed_ratio": 1.0041842693960992,
+  "final_spikes_cpu": 542624,
+  "final_spikes_gpu": 574046,
+  "final_exact_sample_matches": 446940,
+  "final_pooled_times_equal": false,
+  "final_times_and_labels_equal": false
+}

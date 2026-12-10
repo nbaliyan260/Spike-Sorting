@@ -1,0 +1,12 @@
+{
+  "dataset": "C14",
+  "job": "363989",
+  "frames": 32401361,
+  "cut": 16200680,
+  "target": 802,
+  "events": 6583,
+  "input_sha256": "b82d09d5d2428a02823c3ba9ac07c59e495ea3d9a577cd84028562542a2d09b2",
+  "baseline_times_sha256": "c23466ba862e98981c6c6983d341c156a5303f8d2d8a4d4e555e4f4df4cfc6ce",
+  "baseline_labels_sha256": "c52f99b4204e2632007a83551e12abd4cec1309782d086a3125a77e948846e77",
+  "matches_frozen_export": true
+}

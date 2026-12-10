@@ -1,0 +1,162 @@
+{
+  "dataset": "C14",
+  "window": "first30s",
+  "left": {
+    "directory": "reports/tdc2_port_trace_20261210/runs/c14-first30s-363691/fixed-whitening-and-selection-1",
+    "score": {
+      "matched_unit": 462,
+      "tp": 95,
+      "fp": 9,
+      "fn": 8,
+      "accuracy": 0.8482142857142857
+    },
+    "units": 242,
+    "spikes": 12518,
+    "seconds": 99.8342556990101,
+    "stage_counts": {
+      "detected": 9332,
+      "selected": 9332,
+      "clusters": 244,
+      "templates": 243,
+      "matched": 12518,
+      "merge_groups": 0,
+      "reference_detections": 9332,
+      "reference_chunk_matches": 335,
+      "motion_correction": false
+    },
+    "stage_scores": {
+      "after_clustering": {
+        "matched_unit": 462,
+        "tp": 73,
+        "fp": 9,
+        "fn": 30,
+        "accuracy": 0.6517857142857143,
+        "precision": 0.8902439024390244,
+        "recall": 0.7087378640776699,
+        "f1": 0.7891891891891892,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 9245,
+        "total_sorted_units": 244
+      },
+      "before_merging": {
+        "matched_unit": 462,
+        "tp": 95,
+        "fp": 9,
+        "fn": 8,
+        "accuracy": 0.8482142857142857,
+        "precision": 0.9134615384615384,
+        "recall": 0.9223300970873787,
+        "f1": 0.9178743961352657,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 12518,
+        "total_sorted_units": 242
+      },
+      "after_merging": {
+        "matched_unit": 462,
+        "tp": 95,
+        "fp": 9,
+        "fn": 8,
+        "accuracy": 0.8482142857142857,
+        "precision": 0.9134615384615384,
+        "recall": 0.9223300970873787,
+        "f1": 0.9178743961352657,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 12518,
+        "total_sorted_units": 242
+      }
+    }
+  },
+  "right": {
+    "directory": "reports/tdc2_port_trace_20261210/runs/c14-first30s-363691/fixed-whitening-and-selection-2",
+    "score": {
+      "matched_unit": 462,
+      "tp": 95,
+      "fp": 9,
+      "fn": 8,
+      "accuracy": 0.8482142857142857
+    },
+    "units": 242,
+    "spikes": 13020,
+    "seconds": 99.21556419102126,
+    "stage_counts": {
+      "detected": 9332,
+      "selected": 9332,
+      "clusters": 244,
+      "templates": 243,
+      "matched": 13020,
+      "merge_groups": 0,
+      "reference_detections": 9332,
+      "reference_chunk_matches": 354,
+      "motion_correction": false
+    },
+    "stage_scores": {
+      "after_clustering": {
+        "matched_unit": 462,
+        "tp": 73,
+        "fp": 9,
+        "fn": 30,
+        "accuracy": 0.6517857142857143,
+        "precision": 0.8902439024390244,
+        "recall": 0.7087378640776699,
+        "f1": 0.7891891891891892,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 9245,
+        "total_sorted_units": 244
+      },
+      "before_merging": {
+        "matched_unit": 462,
+        "tp": 95,
+        "fp": 9,
+        "fn": 8,
+        "accuracy": 0.8482142857142857,
+        "precision": 0.9134615384615384,
+        "recall": 0.9223300970873787,
+        "f1": 0.9178743961352657,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 13020,
+        "total_sorted_units": 242
+      },
+      "after_merging": {
+        "matched_unit": 462,
+        "tp": 95,
+        "fp": 9,
+        "fn": 8,
+        "accuracy": 0.8482142857142857,
+        "precision": 0.9134615384615384,
+        "recall": 0.9223300970873787,
+        "f1": 0.9178743961352657,
+        "ground_truth_spikes": 103,
+        "total_sorted_spikes": 13020,
+        "total_sorted_units": 242
+      }
+    }
+  },
+  "stage_equal": {
+    "whitening_windows": true,
+    "whitening_matrix": true,
+    "prepared_signal_sha256": true,
+    "noise": true,
+    "candidates": true,
+    "selected_peaks": true,
+    "cluster_labels": true,
+    "cluster_ids": true,
+    "template_ids": true,
+    "template_shapes": false,
+    "matched_events": false,
+    "final_times": false,
+    "final_labels": false
+  },
+  "first_difference": "template_shapes",
+  "identical": {
+    "times": false,
+    "labels": false,
+    "native_vector": false,
+    "unit_ids": true
+  },
+  "agreement": {
+    "pooled_f1": 0.9773670608504973,
+    "paired_f1": 0.981523334980011,
+    "recovery": 0.8636363636363636,
+    "repeatability": 0.9335372916166494
+  }
+}

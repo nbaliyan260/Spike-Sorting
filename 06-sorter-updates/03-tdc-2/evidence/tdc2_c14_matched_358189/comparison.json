@@ -1,0 +1,34 @@
+{
+  "recording": "full C14",
+  "node": "ws-l1-021",
+  "seed": 42,
+  "hardware_gpu": "NVIDIA RTX 5000 Ada Generation, GPU-e1e37089-b2e5-d50d-0b50-6cb69ded016d, 570.195.03",
+  "cpu": {
+    "n": 30,
+    "mean_accuracy_percent": 64.67473717813205,
+    "accuracy_sd_pp": 1.4285070084649212,
+    "min_accuracy_percent": 62.02731092436975,
+    "max_accuracy_percent": 68.37779379956741,
+    "mean_seconds": 420.308413154562,
+    "mean_repeatability": 0.6633175825344244,
+    "exact_pairs": 0,
+    "pairs": 435
+  },
+  "gpu_detection": {
+    "n": 30,
+    "mean_accuracy_percent": 64.58274389834985,
+    "accuracy_sd_pp": 3.886859873360042,
+    "min_accuracy_percent": 51.57788719785139,
+    "max_accuracy_percent": 70.62129728087498,
+    "mean_seconds": 459.35804648180493,
+    "mean_repeatability": 0.662652118842223,
+    "exact_pairs": 0,
+    "pairs": 435
+  },
+  "gpu_minus_cpu": {
+    "accuracy_pp": -0.0919932797822014,
+    "repeatability": -0.0006654636922014401,
+    "seconds": 39.04963332724293
+  },
+  "interpretation": "Independent repeated runs on the same recording. The GPU condition changes peak detector implementation, device and detector worker count. Other sorter stages use the CPU. The 435 within-condition pair scores reuse the same 30 runs."
+}
