@@ -1,13 +1,8 @@
 # From Original Sorters to TorchBCI Ports
 
+We adapted four spike sorters to run in TorchBCI and tested them on two recordings, C14 and C46. For each sorter, we checked how accurately it recovered one known neuron, whether repeated runs gave the same result, and how long it took. The figure below compares accuracy across three versions: the original sorter, our first port, and the updated port.
+
 [![Full-recording accuracy on C14 and C46 for four original spike sorters, their earlier TorchBCI ports, and their updated ports. Each port appears beside the closest tested configuration.](figures/full-recording-accuracy.png)](figures/full-recording-accuracy.png)
-
-<h2 align="center">What improved in TorchBCI?</h2>
-
-- **[SpyKING CIRCUS 2](01-spyking-circus-2/README.md)** — Full C14 accuracy rose from **39.66% to 54.98%** after cleanup. Full C46 accuracy held at **97.13%**.
-- **[Lupin](02-lupin/README.md)** — The earlier C14 runs scored **59.43%** and **61.08%**. Both updated runs scored **72.54%**. On C46, both scored **97.76%**.
-- **[Tridesclous2 (TDC 2)](03-tdc-2/README.md)** — The main gain was repeatability. Both updated runs produced exactly the same spike times and labels on each recording, with **62.82%** accuracy on C14 and **96.67%** on C46.
-- **[DARTsort](04-dartsort/README.md)** — A second fit helped check which spikes belonged together. On C14, the weaker fit improved from **77.27% to 84.09%** and the stronger fit from **84.65% to 84.82%**. On C46 the gains were smaller, from **94.15% to 94.30%** and **94.21% to 94.24%**.
 
 > **How to read the opening figure**
 >
@@ -16,6 +11,13 @@
 > **Green = earlier port. Pink = updated port.** Read across a row to see what changed for the known neuron. A dash means we did not run a separate test under that setting. For SpyKING CIRCUS 2, the fixed-seed, controlled-detection row is the closest match to the port setup.
 >
 > **DARTsort uses the same two fits twice.** First, fit 2 checks fit 1. Then fit 1 checks fit 2. Each score tells us how much the review helped the fit being checked.
+
+<h2 align="center">What improved in TorchBCI?</h2>
+
+- **[SpyKING CIRCUS 2](01-spyking-circus-2/README.md)** — Full C14 accuracy rose from **39.66% to 54.98%** after cleanup. Full C46 accuracy held at **97.13%**.
+- **[Lupin](02-lupin/README.md)** — The earlier C14 runs scored **59.43%** and **61.08%**. Both updated runs scored **72.54%**. On C46, both scored **97.76%**.
+- **[Tridesclous2 (TDC 2)](03-tdc-2/README.md)** — The main gain was repeatability. Both updated runs produced exactly the same spike times and labels on each recording, with **62.82%** accuracy on C14 and **96.67%** on C46.
+- **[DARTsort](04-dartsort/README.md)** — A second fit helped check which spikes belonged together. On C14, the weaker fit improved from **77.27% to 84.09%** and the stronger fit from **84.65% to 84.82%**. On C46 the gains were smaller, from **94.15% to 94.30%** and **94.21% to 94.24%**.
 
 <h2 align="center">How we tested the ports</h2>
 
