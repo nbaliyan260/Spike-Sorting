@@ -111,7 +111,3 @@ All times are in **minutes**. Each column identifies the recording and run. The 
 - **Lupin:** Sorting and export of the final spike times and group labels. [C14 timers](02-lupin/evidence/lupin_port_seed42_20261210/c14_port_pair.json) · [C46 timers](02-lupin/evidence/lupin_port_seed42_20261210/c46_port_pair.json)
 - **TDC 2:** Sorting, recording intermediate results for verification, and export.
 - **DARTsort:** The two historical fits together took **66.50 min on C14** and **63.04 min on C46**, before the CPU review. Both reviewed scores for a recording reuse that same pair. [C14 fit timers](04-dartsort/evidence/historical/c14_full_dartsort_port_326893.json) · [C46 fit timers](04-dartsort/evidence/historical/c46_full_dartsort_port_326894.json)
-
-<h2 align="center">What remains open?</h2>
-
-Each recording supplies known spike times for one neuron. Testing additional recordings will show how widely these results apply. On the current recordings, the next checks are to measure how much signal preparation explains Lupin’s remaining C14 gap, test the TDC 2 cleanup rules on C46, and compare independent two-fit DARTsort port outputs.
