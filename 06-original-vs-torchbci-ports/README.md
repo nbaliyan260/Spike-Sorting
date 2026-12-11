@@ -1,88 +1,117 @@
 # From Original Sorters to TorchBCI Ports
 
-We adapted four spike sorters to run in TorchBCI and compared each port with its original on two recordings, C14 and C46. We measured accuracy, repeatability, and runtime.
+[![Full-recording accuracy on C14 and C46 for four original spike sorters, their earlier TorchBCI ports, and their updated ports. Each port appears beside the closest tested configuration.](figures/full-recording-accuracy.png)](figures/full-recording-accuracy.png)
 
-## Full-recording accuracy
+<h2 align="center">What improved in TorchBCI?</h2>
 
-Accuracy measures how well the sorter recovered the one neuron with independently recorded spike times. Each cell shows **run 1 / run 2**. For the DARTsort review, the two scores use the same fits with their roles reversed.
+- **[SpyKING CIRCUS 2](01-spyking-circus-2/README.md)** — Full C14 accuracy rose from **39.66% to 54.98%** after cleanup. Full C46 accuracy held at **97.13%**.
+- **[Lupin](02-lupin/README.md)** — The earlier C14 runs scored **59.43%** and **61.08%**. Both updated runs scored **72.54%**. On C46, both scored **97.76%**.
+- **[Tridesclous2 (TDC 2)](03-tdc-2/README.md)** — The main gain was repeatability. Both updated runs produced exactly the same spike times and labels on each recording, with **62.82%** accuracy on C14 and **96.67%** on C46.
+- **[DARTsort](04-dartsort/README.md)** — A second fit helped check which spikes belonged together. On C14, the weaker fit improved from **77.27% to 84.09%** and the stronger fit from **84.65% to 84.82%**. On C46 the gains were smaller, from **94.15% to 94.30%** and **94.21% to 94.24%**.
 
-### C14
+> **How to read the opening figure**
+>
+> **Yellow = original sorter.** On C14, each row gives the average, lowest and highest accuracy from **30 runs of one setting**. On C46, the two numbers are **two individual runs**.
+>
+> **Green = earlier port. Pink = updated port.** Read across a row to see what changed for the known neuron. A dash means we did not run a separate test under that setting. For SpyKING CIRCUS 2, the fixed-seed, controlled-detection row is the closest match to the port setup.
+>
+> **DARTsort uses the same two fits twice.** First, fit 2 checks fit 1. Then fit 1 checks fit 2. Each score tells us how much the review helped the fit being checked.
 
-| Sorter | Original | Earlier TorchBCI port | Updated TorchBCI port |
-| :--- | ---: | ---: | ---: |
-| SpyKING CIRCUS 2 | 49.24% / 44.70% | 39.66% / 39.66% | **54.98% / 54.98%** |
-| Lupin | 68.77% / 74.49% | 59.43% / 61.08% | **72.54% / 72.54%** |
-| TDC 2 | 65.29% / 61.98% | 63.89% / 62.00% | **62.82% / 62.82%** |
-| DARTsort | 82.67% / 79.70% | 84.65% / 77.27% | **84.82% / 84.09%** |
+<h2 align="center">How we tested the ports</h2>
 
-### C46
+1. **Run the originals.** We ran each sorter twice on full C14 and C46. A separate measurement gave us the firing times of one known neuron in each recording.
+2. **Check the port on short data.** We started with the first 30 seconds. To check individual stages, we gave both versions the same input and compared the spikes or groups they returned.
+3. **Score the full recordings.** For accuracy, we picked the group that best matched the known neuron. We counted matched, extra and missed spikes. For repeatability, we compared spike times and group assignments across the whole recording.
+4. **Trace a difference and test a change.** When two outputs differed, we worked back through the saved stages. After changing the port, we checked the revised output against the earlier result.
+5. **Measure time and variation.** In a separate benchmark on full C14, we ran each original setting 30 times. For Lupin and TDC 2, we could also compare the time for a full CPU run with the time for a GPU-assisted run.
 
-| Sorter | Original | Earlier TorchBCI port | Updated TorchBCI port |
-| :--- | ---: | ---: | ---: |
-| SpyKING CIRCUS 2 | 97.00% / 96.90% | 97.13% / 97.13% | **97.13% / 97.13%** |
-| Lupin | 97.80% / 97.78% | 97.61% / 97.76% | **97.76% / 97.76%** |
-| TDC 2 | 97.05% / 97.18% | 96.67% / 96.74% | **96.67% / 96.67%** |
-| DARTsort | 86.82% / 93.95% | 94.15% / 94.21% | **94.30% / 94.24%** |
+<h2 align="center">What we found and changed in each pipeline</h2>
 
-## Full-recording repeatability
+### SpyKING CIRCUS 2 · Cleaning the known neuron’s group
 
-Repeatability measures agreement across all spike groups between two runs. For SpyKING CIRCUS 2, Lupin and TDC 2, the updated runs also matched exactly on every saved spike time and group label on both recordings.
+- **Observation.** The earlier port gave the same answer twice. On C14, the group that best matched the known neuron still contained **7,280 extra spikes**.
+- **Matcher check.** When the original and port received the same signal and learned spike shapes, their matchers returned exactly the same events, times and labels.
+- **Change.** We kept the matcher and added a final cleanup. In groups with many spikes unusually close together, it sets aside events that fit the group’s shape poorly.
+- **Result.** On C14, cleanup removed **4,629 extra spikes** and cost **598 genuine matches**. On C46, the known neuron’s group did not trigger cleanup. Across all C14 groups, timing agreement with the original decreased even as accuracy for the known neuron improved. [Matcher check](01-spyking-circus-2/evidence/matching_comparison.txt) · [Whole-recording agreement](01-spyking-circus-2/evidence/c14_whole_output_overlap.json)
+
+### Lupin · Choosing the same examples in both runs
+
+- **Observation.** Even with seed 42, parallel workers could collect different examples for learning the first spike shape.
+- **Grouping check.** We gave both runs the same **726,451 detected spikes**. Spikes tied at the same time could still change order before clustering, changing which examples were selected.
+- **Change.** We fixed how the port selects noise windows and spike examples, and the order in which it averages waveforms.
+- **Result.** The earlier C14 runs placed **2,240** and **1,800** extra spikes in the known neuron’s group. The updated runs each placed **205** extras there. They recovered fewer genuine spikes, but removing so many extras raised accuracy. [Lupin validation](02-lupin/README.md)
+
+### TDC 2 · Finding the last source of run-to-run variation
+
+- **Observation.** Fixing the windows used for whitening and the order of selected peaks made the runs more alike. Template averaging still varied.
+- **Detector check.** Even after the two runs learned identical templates, the fine detector could choose different windows to set its threshold.
+- **Change.** We fixed all four choices: whitening windows, peak selection, template averaging order and fine-detector calibration windows. The two full runs then matched exactly on both recordings. [Stage checks](03-tdc-2/evidence/tdc2_port_trace_20261210/RESULTS.md)
+- **Separate accuracy experiment.** On one C14 group, checking whether another spike shape fit better raised accuracy from **62.82% to 64.07%** with the prespecified rule. A looser rule reached **68.13%**. Both rules still need testing on C46. [Experiment results](03-tdc-2/evidence/tdc2_rival_shapes_20261210/RESULTS.md)
+
+### DARTsort · Checking uncertain assignments with a second fit
+
+- **Observation.** Two earlier C14 fits found the same candidate spikes and estimated the same motion, yet placed some spikes in different groups.
+- **Grouping check.** In a replay, the first recorded label difference appeared during group refinement. The exact operation inside that stage remains open.
+- **Change.** We added an optional review. A second fit checks uncertain group assignments while preserving the first fit’s spike times.
+- **Result.** The weaker C14 fit gained **448 genuine matches** and **86 extra spikes** on balance. In a separate check using 15 pairs of original C14 fits, the review improved known-neuron accuracy in **14 of 15** pairs. [Fit comparisons and verification](04-dartsort/evidence/dartsort_consensus_20261210/README.md)
+
+<h2 align="center">Did the full port runs give the same result twice?</h2>
+
+For this table, each repeatability score compares **two runs of the same version on the same recording**, across all spike groups. **Exact** means we also checked every saved spike time and group label.
 
 | Sorter | Recording | Original | Earlier port | Updated port |
-| :--- | :--- | ---: | ---: | ---: |
-| SpyKING CIRCUS 2 | C14 | 0.5840 | 1.0000 | **1.0000** |
-| SpyKING CIRCUS 2 | C46 | 0.5824 | 1.0000 | **1.0000** |
-| Lupin | C14 | 0.6206 | 0.5848 | **1.0000** |
-| Lupin | C46 | 0.5381 | 0.5592 | **1.0000** |
-| TDC 2 | C14 | 0.6855 | 0.6379 | **1.0000** |
-| TDC 2 | C46 | 0.6753 | 0.5748 | **1.0000** |
-| DARTsort | C14 | 0.4993 | 0.5045 | Unmeasured |
-| DARTsort | C46 | 0.4433 | 0.4555 | Unmeasured |
+|---|---|---:|---:|---|
+| SpyKING CIRCUS 2 | C14 | 0.5840 | 1.0000 | **1.0000 · exact** |
+| SpyKING CIRCUS 2 | C46 | 0.5824 | 1.0000 | **1.0000 · exact** |
+| Lupin | C14 | 0.6206 | 0.5848 | **1.0000 · exact** |
+| Lupin | C46 | 0.5381 | 0.5592 | **1.0000 · exact** |
+| TDC 2 | C14 | 0.6855 | 0.6379 | **1.0000 · exact** |
+| TDC 2 | C46 | 0.6753 | 0.5748 | **1.0000 · exact** |
+| DARTsort | C14 | 0.4993 | 0.5045 | Independent two-fit repeat pending |
+| DARTsort | C46 | 0.4433 | 0.4555 | Independent two-fit repeat pending |
 
-DARTsort’s updated scores use the same two fits with their roles reversed. Measuring repeatability of the updated port requires independent two-fit outputs. In a separate controlled **single-fit** test, both C14 runs scored 79.31% and matched exactly. The equivalent C46 test remains open. [DARTsort validation](04-dartsort/evidence/dartsort_consensus_20261210/README.md)
+DARTsort also had a **controlled single-fit test** on C14. Two fresh runs each scored **79.31%** and produced identical spike times and labels. The equivalent C46 test remains open. [Single-fit verification](04-dartsort/evidence/dartsort_port_trace_20261210/verified-fits.json)
 
-**What changedon C14?** SpyKING CIRCUS 2 gained 15.32 percentage points over the earlier port. Lupin improved in both runs and repeated exactly. TDC 2’s clearest gain was repeatability. A separate experiment on one C14 group scored 64.07% with a prespecified rule and 68.13% with a looser rule. Both rules still need testing on C46. [TDC 2 experiment](03-tdc-2/evidence/tdc2_rival_shapes_20261210/RESULTS.md)
+<h2 align="center">What did 240 original runs tell us about speed and repeatability?</h2>
 
-## Original pipelines on full C14
+We ran **30 trials per setting** on full C14: **90** for SpyKING CIRCUS 2, **60** for Lupin, **60** for TDC 2 and **30** for DARTsort. Each run was compared with the other 29, giving **435 distinct pairs per setting**. The table reports the average time for a complete run, including CPU stages when a GPU was used.
 
-The full-recording comparison above used two original runs per sorter on each recording. The separate benchmark below covered **240 full-C14 runs**. Each row summarizes **30 runs** and **435 pair comparisons**. GPU-assisted runtimes include all CPU stages.
+- **Lupin saved 5 min 23 s per run.** CPU-only averaged **21 min 01 s**. Moving template scoring to the GPU brought the average to **15 min 38 s**.
+- **TDC 2 took 39 s longer per run with GPU detection.** The CPU configuration averaged **7 min 00 s**. The GPU-detection configuration averaged **7 min 39 s**.
+- **SpyKING CIRCUS 2 ran entirely on CPU.** Fixing the noise seed alone yielded zero exact pairs. Adding deterministic detection yielded **435 exact pairs out of 435**, with **36.97%** mean accuracy on the known neuron.
+- **DARTsort used CPU and GPU in every trial.** A full run averaged **32 min 18 s**. A matched CPU-only run is still needed to measure the GPU’s effect on runtime.
 
-| Sorter | Setting | Mean accuracy | Mean repeatability | Exact pairs¹ | Mean time² |
-| :--- | :--- | ---: | ---: | ---: | ---: |
-| SpyKING CIRCUS 2 | CPU · usual sampling | 43.44% | 0.6000 | 0 | 33:13 |
-| SpyKING CIRCUS 2 | CPU · fixed noise seed | 39.23% | 0.6813 | 0 | 35:12 |
-| SpyKING CIRCUS 2 | CPU · fixed seed + deterministic detection | 36.97% | **1.0000** | **435** | 28:38 |
-| Lupin | CPU | 65.72% | 0.6044 | 0 | 21:01 |
-| Lupin | GPU template scoring | 65.16% | 0.6084 | 0 | **15:38** |
-| TDC 2 | CPU detection | 64.67% | 0.6633 | 0 | **7:00** |
-| TDC 2 | GPU detection | 64.58% | 0.6627 | 0 | 7:39 |
-| DARTsort | CPU + GPU | 77.57% | 0.5131 | 0 | 32:18 |
+| Original pipeline on full C14 | Runs | Mean time per run | Mean accuracy | Mean repeatability | Exact pairs out of 435 |
+|---|---:|---:|---:|---:|---:|
+| SpyKING CIRCUS 2 · CPU, usual noise sampling | 30 | 33 min 13 s | 43.44% | 0.6000 | 0 |
+| SpyKING CIRCUS 2 · CPU, fixed noise seed | 30 | 35 min 12 s | 39.23% | 0.6813 | 0 |
+| SpyKING CIRCUS 2 · CPU, fixed seed and deterministic detection | 30 | 28 min 38 s | 36.97% | **1.0000** | **435** |
+| Lupin · CPU | 30 | 21 min 01 s | 65.72% | 0.6044 | 0 |
+| Lupin · GPU template scoring | 30 | **15 min 38 s** | 65.16% | 0.6084 | 0 |
+| TDC 2 · CPU detection | 30 | **7 min 00 s** | 64.67% | 0.6633 | 0 |
+| TDC 2 · GPU detection | 30 | 7 min 39 s | 64.58% | 0.6627 | 0 |
+| DARTsort · CPU + GPU | 30 | 32 min 18 s | 77.57% | 0.5131 | 0 |
 
-¹ Out of 435 pairs per setting. Times² are shown as minutes:seconds per full run.
+[Individual runs and timings](../05-repeatability-and-gpu/30-run-results/all-runs.csv) · [Repeatability evidence](../05-repeatability-and-gpu/30-run-results/README.md)
 
-**Runs per sorter:**SpyKING CIRCUS 2 **90**, Lupin **60**, TDC 2 **60**, and DARTsort **30**. In these configurations, Lupin’s GPU scoring saved **5 min 23 s** per run, while TDC 2’s GPU detector added **39 s** per run. SpyKING CIRCUS 2 ran entirely on CPU. A matched CPU-only timing for DARTsort remains open. [Every trial and timing](../05-repeatability-and-gpu/30-run-results/all-runs.csv) · [Repeatability evidence](../05-repeatability-and-gpu/30-run-results/README.md)
+<h2 align="center">How long did the updated ports take?</h2>
 
-## Updated TorchBCI port runtimes
+All times are in **minutes**. Each column identifies the recording and run. The DARTsort row lists the two underlying fits used together for one review.
 
-Times are in **minutes**. Paired values are runs 1 and 2. DARTsort shows the combined time of its two historical fits.
+| Port | Hardware | C14 run 1 | C14 run 2 | C46 run 1 | C46 run 2 |
+|---|---|---:|---:|---:|---:|
+| SpyKING CIRCUS 2 | CPU | 106.3 | 102.7 | 86.5 | 86.0 |
+| Lupin | CPU | 45.73 | 44.64 | 33.56 | 32.23 |
+| TDC 2 | CPU | 24.7 | 24.9 | 18.8 | 18.7 |
+| DARTsort · underlying fit | CPU + GPU | 33.27 | 33.23 | 31.53 | 31.51 |
 
-| Port | Hardware | C14 | C46 |
-| :--- | :--- | ---: | ---: |
-| SpyKING CIRCUS 2 | CPU | 106.3 / 102.7 | 86.5 / 86.0 |
-| Lupin | CPU | 45.73 / 44.65 | 33.57 / 32.23 |
-| TDC 2 | CPU | 24.7 / 24.9 | 18.8 / 18.7 |
-| DARTsort | CPU + GPU | ≈66 total | ≈63 total |
+**What each timer covered**
 
-**What the timers include**
+- **SpyKING CIRCUS 2:** Through the first cleanup screen. The final safeguard ran after the timer stopped.
+- **Lupin:** Sorting and export of the final spike times and group labels. [C14 timers](02-lupin/evidence/lupin_port_seed42_20261210/c14_port_pair.json) · [C46 timers](02-lupin/evidence/lupin_port_seed42_20261210/c46_port_pair.json)
+- **TDC 2:** Sorting, recording intermediate results for verification, and export.
+- **DARTsort:** The two historical fits together took **66.50 min on C14** and **63.04 min on C46**, before the CPU review. Both reviewed scores for a recording reuse that same pair. [C14 fit timers](04-dartsort/evidence/historical/c14_full_dartsort_port_326893.json) · [C46 fit timers](04-dartsort/evidence/historical/c46_full_dartsort_port_326894.json)
 
-- **SpyKING CIRCUS 2** — Through the first cleanup screen. The final safeguard ran after the timer stopped.
-- **Lupin** — Sorting and export. The original timings were 45:44 / 44:39 on C14 and 33:34 / 32:14 on C46 (minutes:seconds).
-- **TDC 2** — Sorting, stage tracing and export for each deterministic run.
-- **DARTsort** — Sum of the historical fit times before review. Separately, the controlled C14 single fits took 84 min 12 s and 83 min 15 s each with tracing.
+<h2 align="center">What remains open?</h2>
 
-## Code, figures and run evidence
-
-- [SpyKING CIRCUS 2](01-spyking-circus-2/) — CPU cleanup, accuracy and repeatability checks.
-- [Lupin](02-lupin/) — sampling controls, exact CPU repeats and GPU template-scoring results.
-- [Tridesclous2 (TDC 2)](03-tdc-2/) — deterministic CPU fits, GPU detection and the C14 rival-shape experiment.
-- [DARTsort](04-dartsort/) — single-fit repeatability, two-fit review and replayable outputs.
+Each recording supplies known spike times for one neuron. Testing additional recordings will show how widely these results apply. On the current recordings, the next checks are to measure how much signal preparation explains Lupin’s remaining C14 gap, test the TDC 2 cleanup rules on C46, and compare independent two-fit DARTsort port outputs.
